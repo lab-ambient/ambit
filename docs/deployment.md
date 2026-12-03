@@ -19,6 +19,8 @@ The install includes the native executable, static library, public headers, ONNX
 
 No Docker image, signed installer, mobile bundle or binary release is provided yet. CI defines Linux x64/macOS arm64 builds; actual passing runs establish support, not the presence of the workflow file alone.
 
+CLI failures return exit code 2 and a single JSON error object on stderr. Backend diagnostic logging is suppressed to preserve this machine-readable channel; failed ONNX operations still propagate their exception messages. The HTTP server writes its startup address to stderr.
+
 ## C/C++ embedding
 
 `runtime/include/ambit/runtime.hpp` exposes a C++ class using JSON request/results. `runtime/include/ambit/ambit.h` exposes an experimental C ABI. Link the static Ambit library, ONNX Runtime, OpenSSL Crypto and platform thread libraries. Returned C strings must be released with `ambit_string_free`; handles with `ambit_close`. Do not free a handle while another call uses it.

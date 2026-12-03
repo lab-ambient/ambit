@@ -83,6 +83,9 @@ ONNXTensorElementDataType dtype(const std::string& value) {
     if (value == "int64") return ONNX_TENSOR_ELEMENT_DATA_TYPE_INT64;
     fail("E_DTYPE", "only float32, bool and int64 are supported");
 }
+// Keep backend diagnostics off the machine-readable CLI error channel.
+// Failed ONNX operations still raise Ort::Exception with their status message.
+void ORT_API_CALL quiet_backend_log(void*, OrtLoggingLevel, const char*, const char*, const char*, const char*) {}
 struct Buffer {
     std::vector<float> floats;
     std::vector<int64_t> integers;
@@ -93,7 +96,7 @@ struct Runtime::Impl {
     fs::path root;
     json manifest;
     std::string digest;
-    Ort::Env env{ORT_LOGGING_LEVEL_WARNING, "ambit"};
+    Ort::Env env{ORT_LOGGING_LEVEL_WARNING, "ambit", quiet_backend_log, nullptr};
     Ort::SessionOptions options;
     std::unique_ptr<Ort::Session> session;
     std::mutex mutex;
