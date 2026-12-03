@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lab-ambient-ambit-sdk"
+version = "0.1.0.dev0"
+description = "Ambit SDK development scaffold by Lab Ambient"
+requires-python = ">=3.9"
+
+[project.scripts]
+ambit-sdk = "ambit_sdk.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ambit_sdk*"]

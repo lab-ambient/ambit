@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lab-ambient:ambit:model-package:0.1",
+  "title": "Ambit model package draft",
+  "type": "object",
+  "required": [
+    "package_format_version",
+    "name",
+    "package_version",
+    "profile",
+    "graph",
+    "opset",
+    "artifacts",
+    "inputs",
+    "outputs",
+    "modality_registry",
+    "preprocessing",
+    "runtime_compatibility",
+    "resources",
+    "temporal_policy"
+  ],
+  "properties": {
+    "package_format_version": {
+      "const": "0.1"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "package_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "profile": {
+      "enum": [
+        "end_to_end",
+        "feature_only"
+      ]
+    },
+    "graph": {
+      "type": "string",
+      "minLength": 1
+    },
+    "opset": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "size_bytes",
+          "sha256"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "inputs": {
+      "type": "object"
+    },
+    "outputs": {
+      "type": "object"
+    },
+    "modality_registry": {
+      "type": "object"
+    },
+    "preprocessing": {
+      "type": "object"
+    },
+    "runtime_compatibility": {
+      "type": "object"
+    },
+    "resources": {
+      "type": "object"
+    },
+    "temporal_policy": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}
