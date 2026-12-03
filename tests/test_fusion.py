@@ -56,3 +56,46 @@ def test_reject_invalid_valid_data():
     x[0, 0, 0] = float('nan')
     with pytest.raises(ValueError, match='finite'):
         model(x, torch.ones(1, 2, dtype=torch.bool), torch.ones(1, 2))
+
+
+@pytest.mark.parametrize('strategy', ['gated', 'latent'])
+def test_extreme_negative_valid_logits_not_overridden_by_padding(strategy):
+    model = FusionModel([1, 1], hidden_dim=1, output_tokens=1, strategy=strategy)
+    with torch.no_grad():
+        model.modality.zero_()
+        for projection in model.projections:
+            projection.weight.fill_(1)
+            projection.bias.zero_()
+        for gate in model.gates:
+            gate.weight.zero_()
+            gate.bias.fill_(-20000)
+        model.expand.weight.fill_(1)
+        model.expand.bias.zero_()
+        model.queries.fill_(1)
+    x = torch.tensor([[[-20000.0]]], requires_grad=True)
+    result, valid = model(x, torch.tensor([[True]]), torch.ones(1, 1),
+                          torch.zeros(1, 1, 1), torch.tensor([[False]]), torch.zeros(1, 1))
+    torch.testing.assert_close(result, x)
+    assert valid.item()
+    result.sum().backward()
+    torch.testing.assert_close(x.grad, torch.ones_like(x))
+
+
+@pytest.mark.parametrize('strategy', ['concat', 'gated', 'latent'])
+def test_all_empty_backward_finite(strategy):
+    model = FusionModel([2], strategy=strategy)
+    x = torch.full((2, 3, 2), float('nan'), requires_grad=True)
+    out, valid = model(x, torch.zeros(2, 3, dtype=torch.bool), torch.full((2, 3), float('nan')))
+    out.sum().backward()
+    assert not valid.any()
+    assert torch.isfinite(x.grad).all() and not x.grad.any()
+    for parameter in model.parameters():
+        if parameter.grad is not None:
+            assert torch.isfinite(parameter.grad).all()
+
+
+@pytest.mark.parametrize('query', [0.5, True, 2**63, float('nan')])
+def test_causal_query_type_and_range(query):
+    with pytest.raises(ValueError, match='int64'):
+        causal_mask(np.array([True]), np.array([0]), np.array([1]), np.array([1]),
+                    query_start=query, query_end=1, decision_time=1)

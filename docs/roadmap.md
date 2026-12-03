@@ -12,7 +12,7 @@
 
 ## Before a broader release
 
-1. Run CI on advertised targets and resolve platform differences; build reproducible distributable binaries.
+1. Maintain Linux/macOS CI and installed-wheel checks; build reproducible distributable binaries.
 2. Select licensed real continuous IMU and paired audio/video datasets. The current second synthetic task is not a substitute for a real cross-modal benchmark.
 3. Implement the full time/quality/availability contract across SDK and native code, including explicit clock mapping and supported missing-subset policies.
 4. Add dynamic-shape and variable-modality profiles with backend capability checks.

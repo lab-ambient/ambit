@@ -10,6 +10,8 @@
 #include <limits>
 #include <mutex>
 #include <set>
+#include <regex>
+#include <array>
 #include <sstream>
 #include <stdexcept>
 #include <vector>
@@ -86,6 +88,14 @@ ONNXTensorElementDataType dtype(const std::string& value) {
 // Keep backend diagnostics off the machine-readable CLI error channel.
 // Failed ONNX operations still raise Ort::Exception with their status message.
 void ORT_API_CALL quiet_backend_log(void*, OrtLoggingLevel, const char*, const char*, const char*, const char*) {}
+std::array<unsigned long, 3> version(const std::string& value) {
+    if (!std::regex_match(value, std::regex("[0-9]{1,8}\\.[0-9]{1,8}\\.[0-9]{1,8}"))) fail("E_VERSION", "invalid backend version");
+    std::istringstream stream(value);
+    std::array<unsigned long, 3> result{};
+    std::string part;
+    for (auto& item : result) { std::getline(stream, part, '.'); item = std::stoul(part); }
+    return result;
+}
 struct Buffer {
     std::vector<float> floats;
     std::vector<int64_t> integers;
@@ -112,6 +122,35 @@ struct Runtime::Impl {
         if (manifest.at("opset") != 18 || manifest.at("preprocessing").at("mode") != "in_graph" || manifest.at("temporal_policy").at("mode") != "prealigned_window") fail("E_UNSUPPORTED", "only opset 18, in-graph preprocessing and prealigned windows are supported");
         if (manifest.at("profile") != "end_to_end" && manifest.at("profile") != "feature_only") fail("E_MANIFEST", "invalid profile");
         if (manifest.at("resources").at("max_tensor_elements") != max_elements || manifest.at("resources").at("max_request_bytes") != max_json) fail("E_LIMIT", "unsupported resource profile");
+        if (version(manifest.at("runtime_compatibility").at("minimum_version")) > version(Ort::GetVersionString())) fail("E_VERSION", "backend is older than package minimum");
+        for (const auto& side : {"inputs", "outputs"}) {
+            const auto& specs = manifest.at(side);
+            if (!specs.is_object() || specs.empty()) fail("E_MANIFEST", "nonempty tensor maps required");
+            for (auto it = specs.begin(); it != specs.end(); ++it) {
+                const auto& spec = it.value();
+                if (it.key().empty() || it.key().find('\0') != std::string::npos || !spec.is_object() || spec.size() != 2) fail("E_MANIFEST", "invalid tensor specification");
+                count(spec.at("shape"));
+                auto kind = dtype(spec.at("dtype"));
+                if (std::string(side) == "outputs" && kind == ONNX_TENSOR_ELEMENT_DATA_TYPE_INT64) fail("E_DTYPE", "outputs support float32 or bool");
+            }
+        }
+        const auto& outputs = manifest.at("outputs");
+        if (!outputs.contains("valid") || outputs.at("valid").at("dtype") != "bool" || outputs.at("valid").at("shape").size() != 1) fail("E_GRAPH", "valid output must be bool[B]");
+        for (const auto& spec : outputs) {
+            if (spec.at("shape")[0] != outputs.at("valid").at("shape")[0]) fail("E_GRAPH", "output batch dimensions must agree");
+        }
+        const auto& validation = manifest.at("validation");
+        for (const auto& field : {"atol", "rtol"}) {
+            if (!validation.at(field).is_number()) fail("E_VALIDATION", "numeric tolerance required");
+            double value = validation.at(field).get<double>();
+            if (!std::isfinite(value) || value < 0 || value > 1e-3) fail("E_VALIDATION", "invalid tolerance");
+        }
+        if (!validation.at("cases").is_array() || validation.at("cases").empty()) fail("E_VALIDATION", "golden cases required");
+        std::set<std::string> cases;
+        for (const auto& item : validation.at("cases")) {
+            auto name = item.get<std::string>();
+            if (!std::regex_match(name, std::regex("[A-Za-z0-9_-]+")) || !cases.insert(name).second) fail("E_VALIDATION", "invalid or duplicate case name");
+        }
         std::set<std::string> declared;
         size_t total = 0;
         std::string graph_bytes;
@@ -123,6 +162,9 @@ struct Runtime::Impl {
             if (total > 512 * 1024 * 1024) fail("E_LIMIT", "package exceeds 512 MiB");
             if (!a.at("size_bytes").is_number_integer() || a.at("size_bytes").get<int64_t>() < 0 || a.at("size_bytes").get<size_t>() != bytes.size() || a.at("sha256") != sha256(bytes)) fail("E_INTEGRITY", "artifact size or hash mismatch");
             if (name == manifest.at("graph")) graph_bytes = std::move(bytes);
+        }
+        for (const auto& name : cases) {
+            if (!declared.count(name + ".request.json") || !declared.count(name + ".expected.json")) fail("E_VALIDATION", "golden files must be declared");
         }
         for (const auto& entry : fs::recursive_directory_iterator(root)) {
             if (entry.is_symlink()) fail("E_PATH", "symlink in package");
@@ -158,6 +200,7 @@ struct Runtime::Impl {
 
     json run(const json& request) {
         std::lock_guard<std::mutex> guard(mutex);
+        if (!request.is_object() || request.size() != 1 || !request.contains("inputs")) fail("E_INPUT", "request must contain only inputs");
         const auto& inputs = request.at("inputs");
         if (!inputs.is_object() || inputs.size() != names.size()) fail("E_INPUT", "exact graph inputs required");
         std::vector<Buffer> buffers(names.size());
@@ -165,7 +208,10 @@ struct Runtime::Impl {
         std::vector<const char*> input_ptrs, output_ptrs;
         auto memory = Ort::MemoryInfo::CreateCpu(OrtArenaAllocator, OrtMemTypeDefault);
         for (size_t i=0; i<names.size(); ++i) {
+            if (!inputs.contains(names[i])) fail("E_INPUT", "missing graph input");
             const auto& input = inputs.at(names[i]);
+            if (!input.is_object() || input.size() != 3 || !input.contains("shape") || !input.contains("dtype") || !input.contains("data")) fail("E_INPUT", "tensor requires shape, dtype and data");
+            count(input.at("shape"));
             const auto& spec = manifest.at("inputs").at(names[i]);
             if (input.at("shape") != spec.at("shape") || input.at("dtype") != spec.at("dtype")) fail("E_SHAPE", "input shape or dtype mismatch");
             auto shape = spec.at("shape").get<std::vector<int64_t>>();
@@ -225,7 +271,9 @@ struct Runtime::Impl {
     }
 };
 
-Runtime::Runtime(const std::string& directory) : impl_(std::make_unique<Impl>(directory)) {}
+Runtime::Runtime(const std::string& directory) try : impl_(std::make_unique<Impl>(directory)) {}
+catch (const json::exception&) { fail("E_MANIFEST", "missing or malformed manifest field"); }
+catch (const Ort::Exception& e) { fail("E_GRAPH", e.what()); }
 Runtime::~Runtime() = default;
 std::string Runtime::metadata() const { return impl_->manifest.dump(2); }
 std::string Runtime::infer(const std::string& request) { return impl_->run(parse(request)).dump(); }

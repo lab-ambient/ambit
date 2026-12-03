@@ -57,6 +57,20 @@ jobs:
           env -i PATH=/usr/bin:/bin "$PWD/dist/ambit/bin/ambit" validate artifacts/regression
       - name: Build SDK distribution
         run: python -m build sdk/python
+      - name: Test installed SDK outside the checkout
+        shell: bash
+        run: |
+          uv venv "$RUNNER_TEMP/ambit-wheel" --python 3.12
+          uv pip install --python "$RUNNER_TEMP/ambit-wheel/bin/python" sdk/python/dist/*.whl
+          cp scripts/check_installed_sdk.py "$RUNNER_TEMP/check_installed_sdk.py"
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/ambit-wheel/bin/python" -I check_installed_sdk.py
+          wheels=("$GITHUB_WORKSPACE"/sdk/python/dist/*.whl)
+          uv pip install --python "$RUNNER_TEMP/ambit-wheel/bin/python" "${wheels[0]}[train,export]"
+          cp "$GITHUB_WORKSPACE/examples/synthetic/train_export.py" "$RUNNER_TEMP/train_export.py"
+          "$RUNNER_TEMP/ambit-wheel/bin/python" -I train_export.py --output "$RUNNER_TEMP/wheel-models" --steps 10
+          "$GITHUB_WORKSPACE/dist/ambit/bin/ambit" validate "$RUNNER_TEMP/wheel-models/classification"
+          "$GITHUB_WORKSPACE/dist/ambit/bin/ambit" validate "$RUNNER_TEMP/wheel-models/regression"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

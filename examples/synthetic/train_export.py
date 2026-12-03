@@ -72,7 +72,7 @@ def main():
         empty = {k: v.clone() for k, v in missing.items()}
         empty['a_mask'][:] = False
         destination = args.output / task
-        export_package(model, sample, destination, name=f'synthetic-{task}', task={'type': task, 'synthetic': True}, cases={'missing': missing, 'empty': empty})
+        export_package(model, sample, destination, name=f'synthetic-{task}', task={'type': task, 'synthetic': True}, cases={'missing': missing, 'empty': empty}, model_card=f'# Synthetic {task}\n\nSynthetic engineering example; not validated on real-world sensing data.\nSeed: 42. Training steps: {args.steps}. Fusion: {args.strategy}.\n')
         reports[task] = {'metric': 'accuracy' if task == 'classification' else 'mse', 'value': metric, 'seed': 42, 'steps': args.steps, 'synthetic': True}
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / 'training-report.json').write_text(json.dumps(reports, indent=2) + '\n')

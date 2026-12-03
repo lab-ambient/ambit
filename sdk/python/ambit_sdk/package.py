@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+import math
 from pathlib import Path, PurePosixPath
 
 
@@ -41,7 +42,7 @@ def _path(root, value):
 def validate_package(directory):
     try:
         return _validate(Path(directory))
-    except (OSError, UnicodeError, json.JSONDecodeError) as error:
+    except (OSError, UnicodeError, json.JSONDecodeError, RecursionError) as error:
         raise PackageError(f'E_IO: {error}') from error
 
 
@@ -71,7 +72,10 @@ def _validate(root):
     artifacts = manifest.get('artifacts')
     if not isinstance(artifacts, list) or not artifacts:
         raise PackageError('E_MANIFEST: artifacts must be a nonempty list')
+    if manifest['package_format_version'] == '0.2':
+        _profile(manifest)
     declared = set()
+    total = 0
     for artifact in artifacts:
         if not isinstance(artifact, dict) or set(artifact) != {'path', 'size_bytes', 'sha256'}:
             raise PackageError('E_MANIFEST: invalid artifact record')
@@ -83,6 +87,9 @@ def _validate(root):
         size, digest = artifact['size_bytes'], artifact['sha256']
         if type(size) is not int or size < 0 or not isinstance(digest, str) or not re.fullmatch('[0-9a-f]{64}', digest):
             raise PackageError('E_MANIFEST: invalid size or hash')
+        total += size
+        if size > 128 * 1024 * 1024 or total > 512 * 1024 * 1024:
+            raise PackageError('E_LIMIT: artifact or package exceeds size limit')
         if target.stat().st_size != size:
             raise PackageError(f'E_INTEGRITY: size mismatch {name}')
         actual = hashlib.sha256()
@@ -91,6 +98,10 @@ def _validate(root):
                 actual.update(chunk)
         if actual.hexdigest() != digest:
             raise PackageError(f'E_INTEGRITY: hash mismatch {name}')
+    if manifest['package_format_version'] == '0.2':
+        for case in manifest['validation']['cases']:
+            if any(case + suffix not in declared for suffix in ('.request.json', '.expected.json')):
+                raise PackageError('E_VALIDATION: golden files must be declared')
     if manifest['graph'] not in declared:
         raise PackageError('E_MANIFEST: graph must be declared as an artifact')
     for entry in root.rglob('*'):
@@ -99,3 +110,44 @@ def _validate(root):
         if entry.is_file() and entry.relative_to(root).as_posix() not in declared | {'manifest.json'}:
             raise PackageError('E_ARTIFACT: undeclared file')
     return manifest
+
+
+def _profile(manifest):
+    def require(condition, message):
+        if not condition:
+            raise PackageError('E_MANIFEST: ' + message)
+
+    require(manifest['opset'] == 18, 'only opset 18 is supported')
+    require(manifest['preprocessing'].get('mode') == 'in_graph', 'unsupported preprocessing')
+    require(manifest['temporal_policy'].get('mode') == 'prealigned_window', 'unsupported temporal policy')
+    compatibility = manifest['runtime_compatibility']
+    require(compatibility.get('api') == '0.2' and compatibility.get('backend') == 'onnxruntime', 'incompatible runtime')
+    version = compatibility.get('minimum_version')
+    require(isinstance(version, str) and re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', version), 'invalid minimum backend version')
+    require(tuple(map(int, version.split('.'))) <= (1, 23, 2), 'minimum backend version exceeds supported profile')
+    require(manifest['resources'] == {'max_tensor_elements': 1048576, 'max_request_bytes': 16777216}, 'unsupported resources')
+    require(isinstance(manifest.get('task'), dict), 'task must be an object')
+    for side in ('inputs', 'outputs'):
+        require(bool(manifest[side]), 'tensor maps must not be empty')
+        for name, spec in manifest[side].items():
+            require(bool(name) and '\x00' not in name, 'invalid tensor name')
+            require(isinstance(spec, dict) and set(spec) == {'dtype', 'shape'}, 'invalid tensor specification')
+            allowed = ('float32', 'bool', 'int64') if side == 'inputs' else ('float32', 'bool')
+            require(spec['dtype'] in allowed, 'unsupported tensor dtype')
+            shape = spec['shape']
+            require(isinstance(shape, list) and 1 <= len(shape) <= 6, 'invalid tensor rank')
+            require(all(type(d) is int and 1 <= d <= 1048576 for d in shape), 'invalid tensor dimension')
+            require(math.prod(shape) <= 1048576, 'tensor exceeds element limit')
+    valid = manifest['outputs'].get('valid', {})
+    require(valid.get('dtype') == 'bool' and len(valid.get('shape', [])) == 1, 'valid output must be bool[B]')
+    batch = valid['shape'][0]
+    require(all(spec['shape'][0] == batch for spec in manifest['outputs'].values()), 'output batch dimensions must agree')
+    validation = manifest.get('validation')
+    require(isinstance(validation, dict), 'validation must be an object')
+    cases = validation.get('cases')
+    require(isinstance(cases, list) and bool(cases), 'golden cases required')
+    require(all(isinstance(c, str) and re.fullmatch(r'[A-Za-z0-9_-]+', c) for c in cases), 'invalid case name')
+    require(len(cases) == len(set(cases)), 'duplicate golden case')
+    for field in ('atol', 'rtol'):
+        value = validation.get(field)
+        require(type(value) in (float, int) and math.isfinite(value) and 0 <= value <= 1e-3, 'invalid tolerance')

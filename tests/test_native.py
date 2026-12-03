@@ -10,6 +10,7 @@ import socket
 import subprocess
 import time
 import urllib.request
+import urllib.error
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -102,12 +103,23 @@ def test_http_and_concurrency():
             except OSError: time.sleep(.05)
         else: pytest.fail('server startup timed out')
         body = (ARTIFACTS / 'classification/normal.request.json').read_bytes()
+        for payload, headers, expected_status in [
+            (b'{broken', {'Content-Type': 'application/json'}, 400),
+            (body, {'Content-Type': 'application/json', 'Origin': 'https://example.com'}, 403),
+        ]:
+            req = urllib.request.Request(base + '/v1/infer', data=payload, headers=headers)
+            with pytest.raises(urllib.error.HTTPError) as caught:
+                urllib.request.urlopen(req, timeout=10)
+            with caught.value as response:
+                assert response.code == expected_status
+                assert 'error' in json.load(response)
+        reference = json.loads(command('run', ARTIFACTS / 'classification', '--input', ARTIFACTS / 'classification/normal.request.json').stdout)
         def infer(_):
             req = urllib.request.Request(base + '/v1/infer', data=body, headers={'Content-Type': 'application/json'})
             with urllib.request.urlopen(req, timeout=10) as response: return json.load(response)
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
             results = list(executor.map(infer, range(12)))
-        assert all(item == results[0] for item in results)
+        assert all(item == reference for item in results)
     finally:
         process.terminate()
         process.wait(timeout=10)
@@ -129,3 +141,41 @@ def test_http_schema_outputs_match_graph():
     b = json.loads(command('inspect', ARTIFACTS / 'regression').stdout)
     assert a['outputs']['values']['shape'] == [1, 2]
     assert b['outputs']['values']['shape'] == [1, 1]
+
+
+@pytest.mark.parametrize('mutation', ['version', 'tolerance', 'duplicate_case', 'path_case', 'valid_rank', 'output_dtype', 'shape_bool', 'missing_field'])
+def test_manifest_rejected_by_sdk_and_runtime(tmp_path, mutation):
+    from ambit_sdk.package import validate_package, PackageError
+    package = tmp_path / 'package'
+    shutil.copytree(ARTIFACTS / 'classification', package)
+    path = package / 'manifest.json'
+    manifest = json.loads(path.read_text())
+    if mutation == 'version': manifest['runtime_compatibility']['minimum_version'] = '999.0.0'
+    if mutation == 'tolerance': manifest['validation']['atol'] = -1
+    if mutation == 'duplicate_case': manifest['validation']['cases'].append('normal')
+    if mutation == 'path_case': manifest['validation']['cases'] = ['../outside']
+    if mutation == 'valid_rank': manifest['outputs']['valid']['shape'] = [1, 1]
+    if mutation == 'output_dtype': manifest['outputs']['values']['dtype'] = 'int64'
+    if mutation == 'shape_bool': manifest['inputs'][next(iter(manifest['inputs']))]['shape'][0] = True
+    if mutation == 'missing_field': del manifest['runtime_compatibility']['minimum_version']
+    path.write_text(json.dumps(manifest))
+    with pytest.raises(PackageError):
+        validate_package(package)
+    result = command('inspect', package)
+    assert result.returncode == 2
+    assert json.loads(result.stderr)['error'].startswith('E_')
+
+
+@pytest.mark.parametrize('mutation', ['top_level_extra', 'tensor_extra', 'float_shape', 'missing_name'])
+def test_strict_request_structure(tmp_path, mutation):
+    request = json.loads((ARTIFACTS / 'classification/normal.request.json').read_text())
+    name = next(iter(request['inputs']))
+    if mutation == 'top_level_extra': request['ignored'] = True
+    if mutation == 'tensor_extra': request['inputs'][name]['ignored'] = True
+    if mutation == 'float_shape': request['inputs'][name]['shape'][0] = 1.0
+    if mutation == 'missing_name': request['inputs']['wrong_name'] = request['inputs'].pop(name)
+    path = tmp_path / 'request.json'
+    path.write_text(json.dumps(request))
+    result = command('run', ARTIFACTS / 'classification', '--input', path)
+    assert result.returncode == 2
+    assert json.loads(result.stderr)['error'].startswith('E_')
