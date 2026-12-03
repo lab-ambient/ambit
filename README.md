@@ -1,50 +1,91 @@
-# Ambit
+<p align="center">
+  <img src="docs/assets/ambit-banner.png" alt="Ambit by Lab Ambient — softly layered forms converging into a shared structure" width="100%">
+</p>
 
-**Train multimodal models. Package once. Run natively.**
+<h1 align="center">Ambit</h1>
 
-An open-source SDK and native inference runtime from **Lab Ambient**.
+<p align="center"><strong>Train multimodal models. Package once. Run natively.</strong></p>
 
-[![CI](https://github.com/lab-ambient/ambit/actions/workflows/ci.yml/badge.svg)](https://github.com/lab-ambient/ambit/actions/workflows/ci.yml)
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+<p align="center">
+  <a href="https://github.com/lab-ambient/ambit/actions/workflows/ci.yml"><img src="https://github.com/lab-ambient/ambit/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="Apache-2.0 license"></a>
+</p>
 
-> **Status: experimental alpha.** The SDK-to-runtime workflow is executable today. APIs and package formats may change before a stable release. See [implementation status](docs/roadmap.md) for supported capabilities and release criteria.
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="docs/README.md">Documentation</a> ·
+  <a href="docs/design.md">Architecture</a> ·
+  <a href="docs/roadmap.md">Roadmap</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a>
+</p>
 
-Ambit separates model development from deployment:
+Ambit is an open-source toolkit for **multimodal model development and native inference**, built by Lab Ambient. Train fusion models in Python, export a versioned ONNX package, and execute it through a C++ library, CLI, or local HTTP API.
+
+Task definitions belong to the model package. Classification and regression use the same Runtime, with no application classes hardcoded into the framework and no Python dependency on the inference path.
+
+> **Experimental alpha.** The end-to-end workflow is available today. APIs and package formats may change before a stable release. Examples use synthetic data; real-world benchmarks and production serving remain on the [roadmap](docs/roadmap.md).
+
+## From model to application
 
 ```text
-Python SDK                  Model package                 Native Runtime
-train / fuse / evaluate  →  ONNX + contract + vectors  →  C++ / CLI / local API
+Python SDK                     Model package                    Native Runtime
+Train · fuse · evaluate   →   ONNX · schema · golden cases   →   C++ · CLI · local API
 ```
 
-Application classes belong to each model, not the runtime. A classification package and a regression package run through the same native executable. The Runtime does not load Python.
+| Component | What it provides |
+| --- | --- |
+| **SDK** | Trainable concatenation, quality gating, and latent cross-attention; explicit validity masks; export validation |
+| **Model package** | A self-contained graph, fixed input/output schemas, SHA-256 artifact records, and reference outputs |
+| **Runtime** | ONNX Runtime CPU execution, package checks, native interfaces, and a loopback HTTP service |
 
-## Capabilities
+Missing inputs are represented explicitly. The included fusion models return invalid outputs when all inputs are absent, and the Runtime reports `unavailable`. Shared test cases check numerical agreement between Python export and native execution.
 
-- Three trainable, task-independent fusion strategies: pooled concatenation, quality gating and latent cross-attention.
-- Explicit masks, all-missing behavior, SDK causal-window filtering and numerical tests.
-- ONNX export with input/output bindings, artifact hashes and golden vectors.
-- Native CPU inference with ONNX Runtime 1.23.2, package validation and bounded fixed-shape JSON inputs.
-- `inspect`, `validate`, `run` and loopback-only `serve` commands.
-- C++ interface and experimental C ABI with explicit ownership.
-- Cross-language output checks, fault tests and a CI workflow for Linux x64 and macOS arm64.
+## Quick start
 
-## Quick start: train once, run natively
+This walkthrough trains two small synthetic models, exports their packages, and runs them natively. Build from source; prebuilt binaries and published package releases are not available yet.
 
-Build requirements: Git, Python 3.12, [uv](https://docs.astral.sh/uv/), a C++17 compiler and OpenSSL development libraries. SDK dependencies are locked in `sdk/python/uv.lock`.
+### 1. Prepare the environment
 
-On macOS: `brew install openssl@3`. On Ubuntu: `sudo apt-get install build-essential libssl-dev`.
+You need Git, Python 3.12, [uv](https://docs.astral.sh/uv/), a C++17 compiler, and OpenSSL 3 development libraries. CMake and Python tooling are supplied by the locked development environment.
+
+| Platform | Native prerequisites |
+| --- | --- |
+| macOS | Xcode Command Line Tools and `brew install openssl@3` |
+| Ubuntu | `sudo apt-get install build-essential libssl-dev` |
 
 ```bash
 git clone https://github.com/lab-ambient/ambit.git
 cd ambit
 uv sync --project sdk/python --all-extras --locked --python 3.12
-# Set PATH for the following build/development commands only:
 export PATH="$PWD/sdk/python/.venv/bin:$PATH"
+```
+
+### 2. Train, export, and build
+
+```bash
 python scripts/bootstrap_native.py
 python examples/synthetic/train_export.py --output artifacts
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel 4
+```
 
+The bootstrap script downloads checksum-pinned native dependencies. Training produces `artifacts/classification` and `artifacts/regression`, each with a graph, manifest, model card, and validation cases. Exports are immutable: use a new output directory for another training run.
+
+<details>
+<summary>CMake cannot find OpenSSL on macOS</summary>
+
+Configure with Homebrew's OpenSSL path, then repeat the build command:
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
+  -DOPENSSL_ROOT_DIR="$(brew --prefix openssl@3)"
+```
+
+</details>
+
+### 3. Validate and run
+
+```bash
 ./build/ambit inspect artifacts/classification
 ./build/ambit validate artifacts/classification
 ./build/ambit run artifacts/classification \
@@ -53,9 +94,7 @@ cmake --build build --parallel 4
   --input artifacts/regression/normal.request.json
 ```
 
-If CMake cannot find Homebrew OpenSSL, add `-DOPENSSL_ROOT_DIR="$(brew --prefix openssl@3)"` when configuring.
-
-Export refuses to overwrite existing output directories. Use a new output path for another training run. Synthetic example metrics are engineering checks only, not claims about real sensor accuracy.
+`validate` checks the package's reference cases. `run` returns JSON tensors, per-sample status, the actual backend, and the manifest hash. Both tasks execute through the same binary. See the [package contract](docs/model-package.md) for input and output details.
 
 ## Deploy without Python
 
@@ -64,48 +103,70 @@ cmake --install build --prefix "$PWD/dist/ambit"
 env -i PATH=/usr/bin:/bin ./dist/ambit/bin/ambit validate artifacts/classification
 ```
 
-Copy the install directory and model package to a compatible machine; OpenSSL 3 and system C++ libraries must also be available. Cross-platform binaries are not interchangeable. No prebuilt release is published yet. See [deployment](docs/deployment.md).
+The install includes the CLI, static library, public headers, ONNX Runtime library, and dependency notices. The target machine must have compatible OpenSSL 3 and system C++ libraries. Build for the target platform and architecture; see [native deployment](docs/deployment.md) for linking and installation constraints.
 
-## Local API
+## Local HTTP API
+
+Start the development server:
 
 ```bash
 ./build/ambit serve artifacts/classification --port 8080
+```
+
+In a second terminal, from the repository directory:
+
+```bash
 curl --fail http://127.0.0.1:8080/v1/health
 curl --fail http://127.0.0.1:8080/v1/infer \
   -H 'Content-Type: application/json' \
   --data-binary @artifacts/classification/normal.request.json
 ```
 
-The development server binds only to loopback. It has bounded payload/queue sizes but no authentication, process sandbox or hard inference deadline. Do not expose it to the public internet. See [security](SECURITY.md).
+| Endpoint | Purpose |
+| --- | --- |
+| `GET /v1/health` | Check service availability |
+| `GET /v1/model` | Inspect the loaded model's metadata |
+| `POST /v1/infer` | Run a request against the loaded model |
 
-## Package contract
+The server binds to `127.0.0.1` and is intended for local integration. Authentication, TLS, process isolation, and hard inference deadlines are outside the current implementation. See [deployment](docs/deployment.md#http-service) before designing a service around it.
 
-Format `0.2` bundles a self-contained ONNX graph, fixed tensor schemas, SHA-256 artifact records and golden cases. Runtime supports float32/bool/int64 inputs and float32/bool outputs. Every package supplies a `valid` output; all-missing examples return `unavailable`, not a fabricated class.
+## Supported profile
 
-Current profiles use **prealigned windows**: callers align clocks before inference. Native automatic clock synchronization, arbitrary dynamic shapes and device capture adapters are not implemented. The SDK includes a separate causal-filter helper; do not mistake that for native timestamp validation. [Full contract](docs/model-package.md).
+| Area | Current support |
+| --- | --- |
+| Execution | ONNX Runtime 1.23.2, CPU, opset 18 |
+| Package | Format `0.2`, self-contained graph, preprocessing inside the graph |
+| Tensors | Fixed shapes; float32/bool/int64 inputs; float32/bool outputs |
+| Time alignment | Caller-provided, prealigned windows; separate SDK causal-filter helper |
+| Native integration | C++ API and experimental C ABI with explicit ownership |
+| CI platforms | Ubuntu 24.04 x64 and macOS 15 arm64 |
 
-## Verify
+Dynamic shapes, automatic clock alignment, device capture, accelerator/mobile backends, and real paired-data benchmarks are planned. The [implementation status](docs/roadmap.md) separates available features from the broader [architecture](docs/design.md).
+
+## Development and validation
+
+After completing the build and export steps:
 
 ```bash
 python -m pytest tests conformance -q
 ctest --test-dir build --output-on-failure
 ```
 
-Native integration tests require the build and exported examples; missing prerequisites cause explicit skips. CI generates both, and treats skipped tests as a failure. [Contributing](CONTRIBUTING.md) · [Roadmap](docs/roadmap.md) · [Design](docs/design.md) · [Changelog](CHANGELOG.md).
+The suite covers masks and missing inputs, invalid requests, package integrity, cross-language output agreement, and native API behavior. CI also checks installation without Python on `PATH` and builds the SDK distribution. Native integration tests require generated packages and the compiled Runtime; CI treats skipped tests as failures.
+
+Contributions are welcome. Start with a focused bug fix, a reproducible failure case, or a documentation improvement. Discuss schema and backend changes in an issue before implementation. Read [Contributing](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md), and the [Security Policy](SECURITY.md).
 
 ## Documentation
 
 | Guide | Purpose |
 | --- | --- |
-| [Documentation index](docs/README.md) | Choose a path through the project |
-| [Model package](docs/model-package.md) | Understand the implemented deployment contract |
-| [Deployment](docs/deployment.md) | Build, install, embed, and serve the Runtime |
-| [Architecture](docs/design.md) | Review design decisions and target contracts |
-| [Implementation status](docs/roadmap.md) | Track current support and remaining release work |
-| [Contributing](CONTRIBUTING.md) | Set up development and validate changes |
+| [Documentation index](docs/README.md) | Find the right integration or development guide |
+| [Model package contract](docs/model-package.md) | Input/output representation, validation, and compatibility |
+| [Native deployment](docs/deployment.md) | Installation, embedding, and service boundaries |
+| [Architecture and design](docs/design.md) | Design decisions and proposed future contracts |
+| [Implementation status](docs/roadmap.md) | Supported capabilities and remaining release work |
+| [Changelog](CHANGELOG.md) | Changes and release status |
 
-## Scope and license
+## License
 
-Still planned: real paired-data benchmarks, full temporal/quality schema, dynamic-shape packages, public registry, accelerator/mobile backends and production serving. A second synthetic task demonstrates runtime independence; it does not validate real audio/video retrieval.
-
-Apache-2.0. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md). Models and datasets have separate licenses.
+Ambit is licensed under [Apache-2.0](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for dependencies. Models and datasets retain their own licenses.
