@@ -6,9 +6,9 @@ Updated December 3, 2026. Submission is not the same as approval, publication or
 | --- | --- | --- |
 | GitHub repository discovery | Updated | Descriptive About text, ten relevant topics and project homepage |
 | GitHub Pages | Published | https://lab-ambient.github.io/ambit/ — overview, guide, comparison and FAQ verified HTTP 200 |
-| LibHunt | Published; correction pending | https://www.libhunt.com/r/ambit — submission automatically approved. The site misclassifies the literal Apache-2.0 name; a correction to Apache License 2.0 was submitted for review. |
+| LibHunt | Published; website update pending | https://www.libhunt.com/r/ambit — submission automatically approved. The Apache License 2.0 label is now correctly recognized as OSI-approved. The new project website was submitted as a separate metadata update and awaits approval. |
 | IndexNow | Accepted for validation | HTTP 202 for the four public HTML pages; not evidence of indexing or ranking |
-| DevHunt | Awaiting account sign-in | Free developer-tool listing is relevant; browser requires authentication before the submission form |
+| DevHunt | Awaiting account sign-in | A sign-in link was sent to the maintainer-provided contact address; the platform requires opening it in the same browser before the submission form |
 | DEV Community | Not submitted | Sign-in required; AI-assisted promotional content is restricted by its guidelines |
 | Hacker News | Not submitted | Official rules prohibit generated post text and automated posting; maintainer must write and submit personally |
 | FindOpenSource.dev | Not submitted | Current directory asks for at least 100 stars; not an appropriate early-stage target |
