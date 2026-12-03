@@ -12,6 +12,7 @@
 </p>
 
 <p align="center">
+  <a href="https://lab-ambient.github.io/ambit/">Project website</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="docs/README.md">Documentation</a> ·
   <a href="docs/design.md">Architecture</a> ·
