@@ -1,0 +1,23 @@
+name: Bug report
+description: Report reproducible incorrect behavior
+title: "bug: "
+body:
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, architecture, commit, Python/native dependency versions
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Commands, expected behavior, actual behavior. Do not include private data.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      render: text

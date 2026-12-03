@@ -1,61 +1,98 @@
 # Ambit
 
-Multimodal model development and native deployment — by Lab Ambient.
+**Multimodal model development and native inference, by Lab Ambient.**
 
-**Status: development scaffold. No trained models or working inference backend are included yet.**
+[![CI](https://github.com/lab-ambient/ambit/actions/workflows/ci.yml/badge.svg)](https://github.com/lab-ambient/ambit/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-Ambit is one project with two independently installable components:
+> **Experimental alpha.** Working SDK → model package → C++ inference, with synthetic classification and regression examples. Not a finished implementation of the full design, a real-world sensing model, or a production service.
 
-- **Ambit SDK**: Python tools for model development, fusion, evaluation and export.
-- **Ambit Runtime**: a C++ runtime, CLI and optional service; ONNX Runtime is the planned first execution backend.
-- **Ambit Model Package**: the versioned contract between development and deployment.
-
-The fusion interface operates on representations, timestamps and availability, not fixed activity classes. Task heads and output semantics belong to each model package.
-
-## Repository
+Ambit separates model development from deployment:
 
 ```text
-sdk/python/       SDK package and model-package contract validator
-runtime/          C++ runtime interface and CLI scaffold
-schemas/          Versioned package schema
-conformance/      Contract tests
-examples/         Example-package documentation
-benchmarks/       Evaluation protocol
-docs/            Architecture and implementation roadmap
+Python SDK                  Model package                 Native Runtime
+train / fuse / evaluate  →  ONNX + contract + vectors  →  C++ / CLI / local API
 ```
 
-## Local checks
+Application classes belong to each model, not the runtime. A classification package and a regression package run through the same native executable. The Runtime does not load Python.
 
-Python 3.9+; no third-party dependencies for the contract checks:
+## What works today
+
+- Three trainable, task-independent fusion strategies: pooled concatenation, quality gating and latent cross-attention.
+- Explicit masks, all-missing behavior, SDK causal-window filtering and numerical tests.
+- ONNX export with input/output bindings, artifact hashes and golden vectors.
+- Native CPU inference with ONNX Runtime 1.23.2, package validation and bounded fixed-shape JSON inputs.
+- `inspect`, `validate`, `run` and loopback-only `serve` commands.
+- C++ interface and experimental C ABI with explicit ownership.
+- Cross-language output checks, fault tests and a CI workflow for Linux x64 and macOS arm64.
+
+## Quick start: train once, run natively
+
+Build requirements: Git, Python 3.12, [uv](https://docs.astral.sh/uv/), a C++17 compiler and OpenSSL development libraries. SDK dependencies are locked in `sdk/python/uv.lock`.
+
+On macOS: `brew install openssl@3`. On Ubuntu: `sudo apt-get install build-essential libssl-dev`.
 
 ```bash
-PYTHONPATH=sdk/python python3 -m unittest discover -s conformance -v
-PYTHONPATH=sdk/python python3 -m ambit_sdk --help
+git clone https://github.com/lab-ambient/ambit.git
+cd ambit
+uv sync --project sdk/python --all-extras --locked --python 3.12
+# Set PATH for the following build/development commands only:
+export PATH="$PWD/sdk/python/.venv/bin:$PATH"
+python scripts/bootstrap_native.py
+python examples/synthetic/train_export.py --output artifacts
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel 4
+
+./build/ambit inspect artifacts/classification
+./build/ambit validate artifacts/classification
+./build/ambit run artifacts/classification \
+  --input artifacts/classification/normal.request.json
+./build/ambit run artifacts/regression \
+  --input artifacts/regression/normal.request.json
 ```
 
-C++17 CLI scaffold:
+If CMake cannot find Homebrew OpenSSL, add `-DOPENSSL_ROOT_DIR="$(brew --prefix openssl@3)"` when configuring.
+
+Export refuses to overwrite existing output directories. Use a new output path for another training run. Synthetic example metrics are engineering checks only, not claims about real sensor accuracy.
+
+## Deploy without Python
 
 ```bash
-c++ -std=c++17 -Wall -Wextra -Werror -Iruntime/include runtime/src/cli.cpp -o /tmp/ambit
-/tmp/ambit --version
-/tmp/ambit --help
+cmake --install build --prefix "$PWD/dist/ambit"
+env -i PATH=/usr/bin:/bin ./dist/ambit/bin/ambit validate artifacts/classification
 ```
 
-CMake 3.16+ is an alternative:
+Copy the install directory and model package to a compatible machine; OpenSSL 3 and system C++ libraries must also be available. Cross-platform binaries are not interchangeable. No prebuilt release is published yet. See [deployment](docs/deployment.md).
+
+## Local API
 
 ```bash
-cmake -S . -B build
-cmake --build build
+./build/ambit serve artifacts/classification --port 8080
+curl --fail http://127.0.0.1:8080/v1/health
+curl --fail http://127.0.0.1:8080/v1/infer \
+  -H 'Content-Type: application/json' \
+  --data-binary @artifacts/classification/normal.request.json
 ```
 
-`ambit run` and `ambit serve` are reserved commands and currently fail explicitly. They do not execute inference. Package validation checks the distribution contract and hashes; it does not prove ONNX operator compatibility or numerical equivalence.
+The development server binds only to loopback. It has bounded payload/queue sizes but no authentication, process sandbox or hard inference deadline. Do not expose it to the public internet. See [security](SECURITY.md).
 
-## Design and next milestone
+## Package contract
 
-Read [the full design](docs/design.md), [the roadmap](docs/roadmap.md), and [the package contract](docs/model-package.md).
+Format `0.2` bundles a self-contained ONNX graph, fixed tensor schemas, SHA-256 artifact records and golden cases. Runtime supports float32/bool/int64 inputs and float32/bool outputs. Every package supplies a `valid` output; all-missing examples return `unavailable`, not a fabricated class.
 
-First milestone: export one small end-to-end model, run it with ONNX Runtime in a Python-free environment, and compare outputs against SDK golden vectors. A second task must use the same runtime without changing its core before claiming cross-task support.
+Current profiles use **prealigned windows**: callers align clocks before inference. Native automatic clock synchronization, arbitrary dynamic shapes and device capture adapters are not implemented. The SDK includes a separate causal-filter helper; do not mistake that for native timestamp validation. [Full contract](docs/model-package.md).
 
-## License
+## Verify
 
-License selection is pending. This repository is not yet a public open-source release. Code, model weights, datasets and dependencies require separate license review before publication.
+```bash
+python -m pytest tests conformance -q
+ctest --test-dir build --output-on-failure
+```
+
+Native integration tests require the build and exported examples; missing prerequisites cause explicit skips. CI generates both, and treats skipped tests as a failure. [Contributing](CONTRIBUTING.md) · [Roadmap](docs/roadmap.md) · [Design](docs/design.md) · [Changelog](CHANGELOG.md).
+
+## Scope and license
+
+Still planned: real paired-data benchmarks, full temporal/quality schema, dynamic-shape packages, public registry, accelerator/mobile backends and production serving. A second synthetic task demonstrates runtime independence; it does not validate real audio/video retrieval.
+
+Apache-2.0. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md). Models and datasets have separate licenses. The public name/package registry availability is not a trademark claim.

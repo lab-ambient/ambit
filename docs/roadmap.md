@@ -1,32 +1,24 @@
-# Ambit implementation roadmap
+# Implementation status
 
-## Current local foundation
+## Implemented experimental alpha
 
-- Single Git repository with independently installable SDK and native runtime directories.
-- Versioned package contract, Python manifest/artifact checks, negative contract tests.
-- Native C++17 CLI builds without Python; inference commands explicitly unavailable.
-- Full architecture migrated from the library design and named Ambit.
+- PyTorch concat, gated and latent fusion; explicit masks and all-empty zero outputs.
+- SDK causal-window helper (separate from native inference).
+- Synthetic classification and regression training/export examples; seeds and metrics reported.
+- ONNX opset-18 self-contained packages with fixed input shapes, hashed artifacts and golden vectors.
+- C++ ONNX Runtime CPU execution, inspect/validate/run, loopback service, C++ API and experimental C ABI.
+- Shared numerical cases, input/package fault tests, concurrency checks, install checks and CI configuration.
+- Apache-2.0 and contributor/security documentation.
 
-## M0 — Export feasibility
+## Before a broader release
 
-Choose one legal continuous dataset, one small model, one target platform and fixed dependency versions. Test ONNX export, masks, dynamic lengths, empty-input handling and operator support. Lock an opset and resource limits only after this experiment.
-
-## M1 — End-to-end package
-
-Implement trainable fusion adapters, training example, export and package builder. Include preprocessing, encoder, fusion and task head in the first deployable package. Generate positive and negative golden vectors.
-
-## M2 — Native execution
-
-Implement package/schema validation in C++, ONNX Runtime backend, task-independent input/output binding and actual CLI inspect/validate/run. Compare native and Python outputs. Test in an environment without Python.
-
-## M3 — Robust execution and API
-
-Implement bounded resources, error protocol, concurrency, optional loopback-only service and performance/fault tests. Test package damage, missing inputs, invalid timestamps and cancellation behavior.
-
-## M4 — Cross-task release
-
-A second task must export and run without modifying the runtime core. Publish only verified platforms and measured performance. Confirm code/model/data licenses before public release.
+1. Run CI on advertised targets and resolve platform differences; build reproducible distributable binaries.
+2. Select licensed real continuous IMU and paired audio/video datasets. The current second synthetic task is not a substitute for a real cross-modal benchmark.
+3. Implement the full time/quality/availability contract across SDK and native code, including explicit clock mapping and supported missing-subset policies.
+4. Add dynamic-shape and variable-modality profiles with backend capability checks.
+5. Measure end-to-end performance and long-running resource usage on representative workloads.
+6. Harden service error mapping, process isolation, deadlines and lifecycle management before production serving.
 
 ## Deferred
 
-Public model registry, pull/push, arbitrary LLM adapters, mobile backends, custom kernels and distributed serving. No schedule or performance multiplier is promised before M0.
+Public model registry, arbitrary models/LLMs, mobile/accelerator backends, distributed execution, online learning and custom kernels. No performance advantage over existing frameworks is claimed.

@@ -59,7 +59,7 @@ def _validate(root):
     for field in ('name', 'package_version', 'graph'):
         if not isinstance(manifest.get(field), str) or not manifest[field]:
             raise PackageError(f'E_MANIFEST: invalid {field}')
-    if manifest.get('package_format_version') != '0.1':
+    if manifest.get('package_format_version') not in ('0.1', '0.2'):
         raise PackageError('E_VERSION: unsupported package format')
     if manifest.get('profile') not in ('end_to_end', 'feature_only'):
         raise PackageError('E_MANIFEST: invalid profile')

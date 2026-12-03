@@ -7,3 +7,10 @@ __pycache__/
 artifacts/
 *.onnx
 *.bin
+.deps/
+.pytest_cache/
+dist/
+*.whl
+*.so
+*.dylib
+test-results.xml

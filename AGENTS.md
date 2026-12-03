@@ -8,4 +8,4 @@
 - Never silently ignore invalid shapes, absent modalities, incompatible versions or unsupported operators.
 - Keep pretrained weights and private datasets out of Git.
 - Add tests for contract changes; compare SDK/native behavior with shared vectors.
-- Do not select an open-source license or publish releases without the team's decision.
+- The team selected Apache-2.0. Preserve attribution and review third-party licenses. Publishing a tagged release is separate from pushing code.

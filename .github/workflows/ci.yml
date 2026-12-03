@@ -1,0 +1,66 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-14]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: sdk/python/uv.lock
+      - name: Install native build dependencies
+        shell: bash
+        run: |
+          if [[ "$RUNNER_OS" == "Linux" ]]; then
+            sudo apt-get update
+            sudo apt-get install -y libssl-dev
+          else
+            brew install openssl@3
+            echo "OPENSSL_ROOT_DIR=$(brew --prefix openssl@3)" >> "$GITHUB_ENV"
+          fi
+      - name: Install locked SDK tools
+        run: |
+          uv sync --project sdk/python --all-extras --locked --python 3.12
+          echo "$GITHUB_WORKSPACE/sdk/python/.venv/bin" >> "$GITHUB_PATH"
+      - name: Bootstrap and export models
+        run: |
+          python scripts/bootstrap_native.py
+          python examples/synthetic/train_export.py --output artifacts
+      - name: Native build
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --parallel 4
+      - name: Tests and cross-language conformance
+        run: |
+          python -m pytest tests conformance -q --junitxml=test-results.xml
+          python scripts/check_test_report.py test-results.xml
+          ctest --test-dir build --output-on-failure
+      - name: Installation without Python on PATH
+        run: |
+          cmake --install build --prefix "$PWD/dist/ambit"
+          env -i PATH=/usr/bin:/bin "$PWD/dist/ambit/bin/ambit" validate artifacts/classification
+          env -i PATH=/usr/bin:/bin "$PWD/dist/ambit/bin/ambit" validate artifacts/regression
+      - name: Build SDK distribution
+        run: python -m build sdk/python
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validation-${{ matrix.os }}
+          path: |
+            test-results.xml
+            artifacts/training-report.json

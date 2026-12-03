@@ -1,7 +1,7 @@
 # Ambit Runtime
 
-C++17 native deployment component. First backend: ONNX Runtime (not yet integrated).
+C++17 + ONNX Runtime 1.23.2 CPU backend, independent of Python at execution time.
 
-The current binary implements help/version only. Run/serve commands fail explicitly. It does not load Python or pretend to execute a model.
+Implemented: package validation, fixed-shape inference, golden-vector validation, CLI, local HTTP service, C++ API and experimental C ABI. See [deployment](../docs/deployment.md) for build/install requirements and limitations.
 
-Public C ABI, tensor ownership, error codes, package loading and backend binding are specified in ../docs/design.md and remain implementation work. Do not expose the internal CLI scaffold as a stable API.
+Supports package format 0.2, opset 18 and prealigned windows. This is an experimental development runtime, not a production sandbox or arbitrary-model deployment platform.

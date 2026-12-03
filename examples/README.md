@@ -1,6 +1,9 @@
-# Planned examples
+# Examples
 
-1. End-to-end IMU activity classification: only the example model defines activity classes.
-2. Paired audio/video retrieval: different task and modalities, same package contract and runtime.
+`synthetic/train_export.py` trains two small tasks on generated paired numeric streams: classification and regression. The same trainable fusion API, model package format and native runtime execute both. No activity classes are hardcoded into the framework.
 
-Datasets, model checkpoints and licenses are not selected yet. Do not fabricate paired recordings or commit private data.
+Run it with an installed export-enabled SDK. It refuses to overwrite existing output directories. The result includes normal, one-modality-missing and all-empty golden cases.
+
+The data is synthetic and labels are functions of observed values. Metrics only exercise the engineering pipeline; they do not establish wearable activity accuracy, audio/video retrieval performance or real-world generalization.
+
+Real continuous IMU classification and paired audio/video retrieval remain roadmap work pending dataset/license selection.
