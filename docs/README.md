@@ -1,0 +1,28 @@
+# Ambit documentation
+
+Ambit connects Python model development to native C++ inference through a versioned model package. Start with the [repository quick start](../README.md#quick-start-train-once-run-natively) to train the synthetic examples and execute them locally.
+
+## Use Ambit
+
+| Goal | Read |
+| --- | --- |
+| Understand package inputs, outputs, and validation | [Model package contract](model-package.md) |
+| Install the Runtime or embed its native API | [Native deployment](deployment.md) |
+| Train and export a complete example | [Synthetic training example](../examples/synthetic/train_export.py) |
+| Check current capabilities and limitations | [Implementation status](roadmap.md) |
+
+## Develop Ambit
+
+| Goal | Read |
+| --- | --- |
+| Build and test changes | [Contributing](../CONTRIBUTING.md) |
+| Understand architectural decisions | [Architecture and design](design.md) |
+| Inspect the machine-readable package schema | [Package schema](../schemas/model-package.schema.json) |
+| Review changes | [Changelog](../CHANGELOG.md) |
+| Report a security concern | [Security policy](../SECURITY.md) |
+
+## How to read the specifications
+
+The package and deployment guides describe the implemented experimental profile. The architecture document also includes future contracts, explicitly marked as proposed or target behavior. A design proposal does not establish runtime support.
+
+The project currently validates its execution path with synthetic classification and regression models. These examples demonstrate model development, export, and native execution; they do not establish real-world sensing accuracy. APIs and package formats may change before a stable release.

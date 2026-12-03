@@ -1,11 +1,13 @@
 # Ambit
 
-**Multimodal model development and native inference, by Lab Ambient.**
+**Train multimodal models. Package once. Run natively.**
+
+An open-source SDK and native inference runtime from **Lab Ambient**.
 
 [![CI](https://github.com/lab-ambient/ambit/actions/workflows/ci.yml/badge.svg)](https://github.com/lab-ambient/ambit/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-> **Experimental alpha.** Working SDK → model package → C++ inference, with synthetic classification and regression examples. Not a finished implementation of the full design, a real-world sensing model, or a production service.
+> **Status: experimental alpha.** The SDK-to-runtime workflow is executable today. APIs and package formats may change before a stable release. See [implementation status](docs/roadmap.md) for supported capabilities and release criteria.
 
 Ambit separates model development from deployment:
 
@@ -16,7 +18,7 @@ train / fuse / evaluate  →  ONNX + contract + vectors  →  C++ / CLI / local 
 
 Application classes belong to each model, not the runtime. A classification package and a regression package run through the same native executable. The Runtime does not load Python.
 
-## What works today
+## Capabilities
 
 - Three trainable, task-independent fusion strategies: pooled concatenation, quality gating and latent cross-attention.
 - Explicit masks, all-missing behavior, SDK causal-window filtering and numerical tests.
@@ -91,8 +93,19 @@ ctest --test-dir build --output-on-failure
 
 Native integration tests require the build and exported examples; missing prerequisites cause explicit skips. CI generates both, and treats skipped tests as a failure. [Contributing](CONTRIBUTING.md) · [Roadmap](docs/roadmap.md) · [Design](docs/design.md) · [Changelog](CHANGELOG.md).
 
+## Documentation
+
+| Guide | Purpose |
+| --- | --- |
+| [Documentation index](docs/README.md) | Choose a path through the project |
+| [Model package](docs/model-package.md) | Understand the implemented deployment contract |
+| [Deployment](docs/deployment.md) | Build, install, embed, and serve the Runtime |
+| [Architecture](docs/design.md) | Review design decisions and target contracts |
+| [Implementation status](docs/roadmap.md) | Track current support and remaining release work |
+| [Contributing](CONTRIBUTING.md) | Set up development and validate changes |
+
 ## Scope and license
 
 Still planned: real paired-data benchmarks, full temporal/quality schema, dynamic-shape packages, public registry, accelerator/mobile backends and production serving. A second synthetic task demonstrates runtime independence; it does not validate real audio/video retrieval.
 
-Apache-2.0. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md). Models and datasets have separate licenses. The public name/package registry availability is not a trademark claim.
+Apache-2.0. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md). Models and datasets have separate licenses.
