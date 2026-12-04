@@ -1,0 +1,37 @@
+name: reproduce-benchmarks
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paired-and-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: sdk/python/uv.lock
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev
+      - run: |
+          uv sync --project sdk/python --all-extras --locked --python 3.12
+          echo "$GITHUB_WORKSPACE/sdk/python/.venv/bin" >> "$GITHUB_PATH"
+      - run: |
+          python scripts/bootstrap_native.py
+          python examples/synthetic/train_export.py --output artifacts
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DAMBIT_BUILD_BENCHMARKS=ON
+          cmake --build build --parallel 4
+      - name: Frozen paired-sensor study
+        run: python benchmarks/fusion/study.py --out artifacts/fusion-study
+      - name: Same-library native timing and recovery
+        run: |
+          python benchmarks/native/run.py --out artifacts/native-study artifacts/classification artifacts/regression artifacts/fusion-study/ambit_concat_dropout-seed-7/package artifacts/fusion-study/ambit_gated_dropout-seed-7/package artifacts/fusion-study/ambit_latent_dropout-seed-7/package
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ambit-benchmark-records
+          path: |
+            artifacts/fusion-study/results.json
+            artifacts/fusion-study/training.json
+            artifacts/native-study/results.json
