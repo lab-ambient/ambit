@@ -9,7 +9,7 @@
   "arms": ["manual_concat_clean", "manual_concat_dropout", "ambit_concat_dropout", "ambit_gated_dropout", "ambit_latent_dropout"],
   "seeds": [7,19],
   "training": {"epochs": 16, "batch_size": 128, "learning_rate": 0.001, "weight_decay": 0.0001, "threads": 2, "optimizer": "AdamW", "dropout_probability_per_stream": 0.25},
-  "architecture": "Five independent Conv1D(9,24,5,pad2)-ReLU-Conv1D(24,24,3,pad1)-ReLU-AdaptiveAvgPool(8) encoders; fusion hidden32/output_tokens2; mean-token Linear(32,19) task head. Manual concat has the same active weights and equations as SDK concat.",
+  "architecture": "Five independent Conv1D(9,24,5,pad2)-ReLU-Conv1D(24,24,3,pad1)-ReLU-AvgPool(kernel16,stride16,ceil_mode=true,count_include_pad=false), yielding8 tokens encoders; fusion hidden32/output_tokens2; mean-token Linear(32,19) task head. Manual concat has the same active weights and equations as SDK concat.",
   "selection": "No model/seed/epoch selection. Report final epoch for every arm. All training completes before any test output is inspected. No hyperparameter adjustment after test.",
   "evaluation": "Clean; each of five single-stream losses; both arms lost; both legs lost; torso only; all empty. Missing streams use finite train-mean placeholders and false masks. Noise stress uses train-standardized Gaussian std0.1, independent fixed RNG. Report accuracy/macroF1/perclass recall, valid coverage, zero/unavailable behavior. All subsets are defined before test, not claimed exhaustive.",
   "manual_control": "Manual concat dropout and SDK concat dropout receive identical initialization, batches and external dropout masks. Their equivalence demonstrates implementation reuse, not unique learning superiority. Dropout benefits are training-recipe benefits.",
