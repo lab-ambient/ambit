@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "comparison": "Same native ORT library, exact model hash, CPU, intra/inter1, sequential, default graph optimization, same resident inputs and output work",
+  "arms": ["direct_ort_tensors", "direct_ort_json", "ambit_json"],
+  "scope": "direct_ort_tensors is a compute-path lower bound without transport or contract checks. direct_ort_json parses the identical request and emits the same schema but lacks Ambit package integrity and strict validation. Ambit JSON includes parsing, validation, tensor conversion, inference, output validation and serialization. Do not claim a kernel speedup.",
+  "workloads": "Synthetic classification and regression, plus real DSADS trained packages when exported. One package per separate worker; all arms loaded before shuffled/interleaved timing.",
+  "timing": {"rounds": 7, "warmup": 100, "repeats": 1000, "seed": 20261203},
+  "soak": "10000 alternating normal/missing/empty requests, inject an invalid-shape request every100 calls, verify failure then next valid output against reference, record current RSS before/after plus process peak. No hard deadline/concurrency scalability claim.",
+  "startup": "Separate constructor durations for direct ORT and Ambit. Ambit includes artifact integrity and contract checks. Warmed p50/p95 excludes model loading.",
+  "faults": "Run existing package/request/concurrency conformance tests; no security ranking against an unvalidated compute library. Preserve all measured costs and failures.",
+  "acceptance": "Numerical outputs match atol1e-5/rtol1e-4; validity/status identical. Performance descriptive only, no goal-driven threshold changes or dropping unfavorable models."
+}

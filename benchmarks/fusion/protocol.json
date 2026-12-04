@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "dataset": "UCI DSADS, DOI 10.24432/C5C59F, CC BY 4.0",
+  "archive_url": "https://archive.ics.uci.edu/static/public/256/daily+and+sports+activities.zip",
+  "archive_sha256": "f42ad7744ecf14151c9fa3a86dfb5b24de9d7cb7ffe956ef5de242983459c77e",
+  "streams": ["torso", "right_arm", "left_arm", "right_leg", "left_leg"],
+  "input": "Five synchronized [125,9] windows, train-only per-channel mean/std normalization inside exported graph; caller supplies masks; no clock alignment",
+  "subjects": {"train": [1,2,3,4], "validation": [5,6], "test": [7,8]},
+  "arms": ["manual_concat_clean", "manual_concat_dropout", "ambit_concat_dropout", "ambit_gated_dropout", "ambit_latent_dropout"],
+  "seeds": [7,19],
+  "training": {"epochs": 16, "batch_size": 128, "learning_rate": 0.001, "weight_decay": 0.0001, "threads": 2, "optimizer": "AdamW", "dropout_probability_per_stream": 0.25},
+  "architecture": "Five independent Conv1D(9,24,5,pad2)-ReLU-Conv1D(24,24,3,pad1)-ReLU-AdaptiveAvgPool(8) encoders; fusion hidden32/output_tokens2; mean-token Linear(32,19) task head. Manual concat has the same active weights and equations as SDK concat.",
+  "selection": "No model/seed/epoch selection. Report final epoch for every arm. All training completes before any test output is inspected. No hyperparameter adjustment after test.",
+  "evaluation": "Clean; each of five single-stream losses; both arms lost; both legs lost; torso only; all empty. Missing streams use finite train-mean placeholders and false masks. Noise stress uses train-standardized Gaussian std0.1, independent fixed RNG. Report accuracy/macroF1/perclass recall, valid coverage, zero/unavailable behavior. All subsets are defined before test, not claimed exhaustive.",
+  "manual_control": "Manual concat dropout and SDK concat dropout receive identical initialization, batches and external dropout masks. Their equivalence demonstrates implementation reuse, not unique learning superiority. Dropout benefits are training-recipe benefits.",
+  "provenance_limit": "These DSADS test subjects appeared in prior Kerneloom studies. This is a different paired-sensor model study, not a fresh external cohort. Simulated outages assume unchanged labels; no clinical, audio/video, device-drift or universal-robustness claim.",
+  "native": "Export every arm at batch1, validate clean/missing/all-empty cases with native ORT1.23.2. Preserve conversion/conformance failures. Python ORT version recorded separately; only same native ORT version is used for timing comparisons. Weights and private datasets stay out of Git."
+}
