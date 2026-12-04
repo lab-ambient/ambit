@@ -1,0 +1,286 @@
+{
+  "fusion": [
+    {
+      "record": "fusion-linux",
+      "arm": "manual_concat_clean",
+      "seed": 7,
+      "clean": 0.7635964912280702,
+      "single_loss_mean": 0.5731578947368421,
+      "empty_coverage": 0.0,
+      "native_pass": true
+    },
+    {
+      "record": "fusion-linux",
+      "arm": "manual_concat_dropout",
+      "seed": 7,
+      "clean": 0.837280701754386,
+      "single_loss_mean": 0.8046491228070176,
+      "empty_coverage": 0.0,
+      "native_pass": true
+    },
+    {
+      "record": "fusion-linux",
+      "arm": "ambit_concat_dropout",
+      "seed": 7,
+      "clean": 0.837280701754386,
+      "single_loss_mean": 0.8046491228070176,
+      "empty_coverage": 0.0,
+      "native_pass": true
+    },
+    {
+      "record": "fusion-linux",
+      "arm": "ambit_gated_dropout",
+      "seed": 7,
+      "clean": 0.8078947368421052,
+      "single_loss_mean": 0.7733333333333333,
+      "empty_coverage": 0.0,
+      "native_pass": true
+    },
+    {
+      "record": "fusion-linux",
+      "arm": "ambit_latent_dropout",
+      "seed": 7,
+      "clean": 0.8122807017543859,
+      "single_loss_mean": 0.7920175438596491,
+      "empty_coverage": 0.0,
+      "native_pass": true
+    },
+    {
+      "record": "fusion-linux",
+      "arm": "manual_concat_clean",
+      "seed": 19,
+      "clean": 0.7947368421052632,
+      "single_loss_mean": 0.5964912280701754,
+      "empty_coverage": 0.0,
+      "native_pass": true
+    },
+    {
+      "record": "fusion-linux",
+      "arm": "manual_concat_dropout",
+      "seed": 19,
+      "clean": 0.8232456140350877,
+      "single_loss_mean": 0.8057894736842105,
+      "empty_coverage": 0.0,
+      "native_pass": true
+    },
+    {
+      "record": "fusion-linux",
+      "arm": "ambit_concat_dropout",
+      "seed": 19,
+      "clean": 0.8232456140350877,
+      "single_loss_mean": 0.8057894736842105,
+      "empty_coverage": 0.0,
+      "native_pass": true
+    },
+    {
+      "record": "fusion-linux",
+      "arm": "ambit_gated_dropout",
+      "seed": 19,
+      "clean": 0.8355263157894737,
+      "single_loss_mean": 0.8080701754385966,
+      "empty_coverage": 0.0,
+      "native_pass": true
+    },
+    {
+      "record": "fusion-linux",
+      "arm": "ambit_latent_dropout",
+      "seed": 19,
+      "clean": 0.7912280701754386,
+      "single_loss_mean": 0.7937719298245614,
+      "empty_coverage": 0.0,
+      "native_pass": true
+    },
+    {
+      "record": "fusion-macos",
+      "arm": "manual_concat_clean",
+      "seed": 7,
+      "clean": 0.7635964912280702,
+      "single_loss_mean": 0.5731578947368421,
+      "empty_coverage": 0.0,
+      "native_pass": true
+    },
+    {
+      "record": "fusion-macos",
+      "arm": "manual_concat_dropout",
+      "seed": 7,
+      "clean": 0.837280701754386,
+      "single_loss_mean": 0.8046491228070176,
+      "empty_coverage": 0.0,
+      "native_pass": true
+    },
+    {
+      "record": "fusion-macos",
+      "arm": "ambit_concat_dropout",
+      "seed": 7,
+      "clean": 0.837280701754386,
+      "single_loss_mean": 0.8046491228070176,
+      "empty_coverage": 0.0,
+      "native_pass": true
+    },
+    {
+      "record": "fusion-macos",
+      "arm": "ambit_gated_dropout",
+      "seed": 7,
+      "clean": 0.8078947368421052,
+      "single_loss_mean": 0.7735087719298245,
+      "empty_coverage": 0.0,
+      "native_pass": true
+    },
+    {
+      "record": "fusion-macos",
+      "arm": "ambit_latent_dropout",
+      "seed": 7,
+      "clean": 0.8122807017543859,
+      "single_loss_mean": 0.7919298245614035,
+      "empty_coverage": 0.0,
+      "native_pass": true
+    },
+    {
+      "record": "fusion-macos",
+      "arm": "manual_concat_clean",
+      "seed": 19,
+      "clean": 0.7947368421052632,
+      "single_loss_mean": 0.5964035087719298,
+      "empty_coverage": 0.0,
+      "native_pass": true
+    },
+    {
+      "record": "fusion-macos",
+      "arm": "manual_concat_dropout",
+      "seed": 19,
+      "clean": 0.8232456140350877,
+      "single_loss_mean": 0.8057894736842105,
+      "empty_coverage": 0.0,
+      "native_pass": true
+    },
+    {
+      "record": "fusion-macos",
+      "arm": "ambit_concat_dropout",
+      "seed": 19,
+      "clean": 0.8232456140350877,
+      "single_loss_mean": 0.8057894736842105,
+      "empty_coverage": 0.0,
+      "native_pass": true
+    },
+    {
+      "record": "fusion-macos",
+      "arm": "ambit_gated_dropout",
+      "seed": 19,
+      "clean": 0.8381578947368421,
+      "single_loss_mean": 0.8114035087719298,
+      "empty_coverage": 0.0,
+      "native_pass": true
+    },
+    {
+      "record": "fusion-macos",
+      "arm": "ambit_latent_dropout",
+      "seed": 19,
+      "clean": 0.7912280701754386,
+      "single_loss_mean": 0.793859649122807,
+      "empty_coverage": 0.0,
+      "native_pass": true
+    }
+  ],
+  "native": [
+    {
+      "record": "native-linux",
+      "model": "synthetic-classification",
+      "ambit_p50_ms": 0.050896,
+      "direct_p50_ms": 0.025027,
+      "json_p50_ms": 0.046666,
+      "successful_requests": 10000,
+      "rejected_requests": 100,
+      "rss_delta_bytes": 512000
+    },
+    {
+      "record": "native-linux",
+      "model": "synthetic-regression",
+      "ambit_p50_ms": 0.050917,
+      "direct_p50_ms": 0.024581,
+      "json_p50_ms": 0.046018,
+      "successful_requests": 10000,
+      "rejected_requests": 100,
+      "rss_delta_bytes": 524288
+    },
+    {
+      "record": "native-linux",
+      "model": "ambit_concat_dropout-seed-7",
+      "ambit_p50_ms": 1.286556,
+      "direct_p50_ms": 0.120406,
+      "json_p50_ms": 1.233615,
+      "successful_requests": 10000,
+      "rejected_requests": 100,
+      "rss_delta_bytes": 389120
+    },
+    {
+      "record": "native-linux",
+      "model": "ambit_gated_dropout-seed-7",
+      "ambit_p50_ms": 1.300446,
+      "direct_p50_ms": 0.13225,
+      "json_p50_ms": 1.246464,
+      "successful_requests": 10000,
+      "rejected_requests": 100,
+      "rss_delta_bytes": 434176
+    },
+    {
+      "record": "native-linux",
+      "model": "ambit_latent_dropout-seed-7",
+      "ambit_p50_ms": 1.292186,
+      "direct_p50_ms": 0.116061,
+      "json_p50_ms": 1.223955,
+      "successful_requests": 10000,
+      "rejected_requests": 100,
+      "rss_delta_bytes": 417792
+    },
+    {
+      "record": "native-macos",
+      "model": "synthetic-classification",
+      "ambit_p50_ms": 0.029375,
+      "direct_p50_ms": 0.014292,
+      "json_p50_ms": 0.027,
+      "successful_requests": 10000,
+      "rejected_requests": 100,
+      "rss_delta_bytes": 360448
+    },
+    {
+      "record": "native-macos",
+      "model": "synthetic-regression",
+      "ambit_p50_ms": 0.0285,
+      "direct_p50_ms": 0.013833,
+      "json_p50_ms": 0.026209,
+      "successful_requests": 10000,
+      "rejected_requests": 100,
+      "rss_delta_bytes": 425984
+    },
+    {
+      "record": "native-macos",
+      "model": "ambit_concat_dropout-seed-7",
+      "ambit_p50_ms": 0.720917,
+      "direct_p50_ms": 0.093666,
+      "json_p50_ms": 0.719583,
+      "successful_requests": 10000,
+      "rejected_requests": 100,
+      "rss_delta_bytes": 606208
+    },
+    {
+      "record": "native-macos",
+      "model": "ambit_gated_dropout-seed-7",
+      "ambit_p50_ms": 0.720375,
+      "direct_p50_ms": 0.100083,
+      "json_p50_ms": 0.711584,
+      "successful_requests": 10000,
+      "rejected_requests": 100,
+      "rss_delta_bytes": 458752
+    },
+    {
+      "record": "native-macos",
+      "model": "ambit_latent_dropout-seed-7",
+      "ambit_p50_ms": 0.710584,
+      "direct_p50_ms": 0.090708,
+      "json_p50_ms": 0.704125,
+      "successful_requests": 10000,
+      "rejected_requests": 100,
+      "rss_delta_bytes": 753664
+    }
+  ]
+}

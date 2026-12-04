@@ -80,6 +80,45 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
 - **Keep task definitions in the model.** Classification and regression use the same binary, with no application classes hardcoded into the Runtime.
 - **Integrate through familiar interfaces.** Use C++, the experimental C ABI, CLI or loopback HTTP. The SDK and native Runtime are independently installable.
 
+## Measured with real paired sensors
+
+**Ten trained models per platform. Five synchronized sensor units. Two held-out subjects.**
+The DSADS study evaluates five fusion/training controls × two seeds, with all outcomes retained.
+
+| Test accuracy, mean of two seeds | Manual concat, clean training | Ambit concat, sensor-dropout training |
+|---|---:|---:|
+| All five inputs present | 77.92% | **83.03% · +5.11 percentage points** |
+| One unit missing, averaged across all five losses | 58.48% | **80.52% · +22.04 percentage points** |
+
+These rounded results reproduce on macOS ARM and Linux x86_64. **The hand-written dropout
+control matches Ambit concat:** the gain comes from conventional dropout training, not a
+proprietary learning algorithm. Gated and latent variants use fewer active parameters with
+accuracy trade-offs. The task study has 2,280 windows from subjects 7–8; these public subjects
+were used in earlier Kerneloom studies, so this is not a new external cohort.
+
+**Native execution, with the overhead included:**
+
+| Five-input trained models, seed 7 | macOS ARM | Linux x86_64 |
+|---|---:|---:|
+| Ambit JSON p50 across concat/gated/latent | 0.711–0.721 ms | 1.287–1.300 ms |
+| Minimal direct-ORT JSON p50 | 0.704–0.720 ms | 1.224–1.246 ms |
+| Direct-ORT resident tensors p50 | 0.091–0.100 ms | 0.116–0.132 ms |
+
+All native arms use the **same graph and ORT 1.23.2 library**, one thread, seven shuffled rounds,
+with no network or loading in warmed timings. These are repeated normal reference requests,
+not a full-dataset latency distribution. The minimal JSON adapter lacks Ambit's strict checks.
+There is no inference-kernel speedup claim.
+
+Each platform also runs five packages through 10,000 alternating requests and 100 malformed
+requests each: **100,000 correct responses and 1,000 rejected bad requests across both platforms**,
+with recovery checked after errors. Worker RSS increases by 0.34–0.72 MiB across these finite
+soaks; this is not an isolated framework-memory comparison or proof of leak-free production use.
+All 20 model/platform exports pass three native golden cases each; full task accuracy above
+is evaluated in PyTorch, separately from native conformance.
+
+[Visualizations and complete tables](https://lab-ambient.github.io/ambit/benchmarks.html) ·
+[Protocols, reproduction commands and raw records](benchmarks/README.md)
+
 ## From development to native execution
 
 [![Python SDK exports an ONNX graph, tensor schema, artifact hashes and golden cases into a model package, which the native Runtime executes through C++, CLI or local HTTP.](docs/assets/ambit-contract.svg)](docs/model-package.md)
@@ -95,7 +134,7 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
 **Output:** JSON tensors, per-sample status, actual backend and manifest hash.
 
 Partial-input accuracy depends on the model and its training. Automatic clock alignment,
-device capture and real paired-data benchmarks remain future work. Ambit uses ONNX Runtime;
+device capture and paired audio/video retrieval remain future work. A real five-unit sensor study is now included. Ambit uses ONNX Runtime;
 it is not a new inference engine or a pretrained sensing model.
 
 <details>
@@ -146,19 +185,19 @@ The server binds to `127.0.0.1` and is intended for local integration. Authentic
 | Native integration | C++ API and experimental C ABI with explicit ownership                 |
 | CI platforms       | Ubuntu 24.04 x64 and macOS 15 arm64                                    |
 
-Dynamic shapes, automatic clock alignment, device capture, accelerator/mobile backends, and real paired-data benchmarks are planned. The [implementation status](docs/roadmap.md) separates available features from the broader [architecture](docs/design.md).
+Dynamic shapes, automatic clock alignment, device capture, accelerator/mobile backends, and paired audio/video retrieval benchmarks are planned. The [implementation status](docs/roadmap.md) separates available features from the broader [architecture](docs/design.md).
 
 ## Evidence, with a clear scope
 
-At [c2976a6](https://github.com/lab-ambient/ambit/commit/c2976a617ef736f98a6f6b8a403b9eabb55d4add),
-**64 Python/conformance tests and 4 CTest cases** passed in the
-[verified Linux/macOS CI run](https://github.com/lab-ambient/ambit/actions/runs/47200294399).
-The workflow checks missing inputs, malformed requests, package integrity, cross-language
-agreement, installed-wheel export and native validation with no Python on `PATH`.
-The CI badge above tracks the current branch.
+The current suite contains **77 Python/conformance tests and 4 CTest cases**.
+[Linux/macOS CI](https://github.com/lab-ambient/ambit/actions/workflows/ci.yml) checks missing
+inputs, malformed requests, package integrity, cross-language agreement, installed-wheel
+export and native validation without Python on `PATH`. It also builds the matched native
+benchmark and exercises its recovery checks. Evidence tests recompute accuracy and timing
+summaries and verify both hashes of every lossless raw record.
 
-Synthetic examples establish engineering behavior, **not real-world accuracy or a speedup
-over other frameworks**. APIs and package formats may change before a stable release.
+Synthetic examples establish engineering behavior. The separate [paired-sensor study](benchmarks/README.md)
+adds scoped real-data measurements; neither establishes universal accuracy or a speedup over other frameworks. APIs and package formats may change before a stable release.
 See the [implementation status](docs/roadmap.md) and [comparison](https://lab-ambient.github.io/ambit/compare.html).
 
 ## Built to work together

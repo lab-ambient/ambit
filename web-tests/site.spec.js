@@ -6,7 +6,13 @@ import path from "node:path";
 for (const width of [320, 390, 768, 1440]) {
   test(`pages and metadata at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    for (const route of ["/", "/guide.html", "/compare.html", "/faq.html"]) {
+    for (const route of [
+      "/",
+      "/guide.html",
+      "/compare.html",
+      "/faq.html",
+      "/benchmarks.html",
+    ]) {
       await page.goto(route);
       await page.evaluate(() => document.fonts.ready);
       await expect(page.locator("h1")).toHaveCount(1);
@@ -110,7 +116,13 @@ test("motion is pausable, suspends offscreen and honors reduced motion", async (
 
 test("local links and shared brand assets resolve", async () => {
   const root = path.resolve("../docs");
-  for (const file of ["index.html", "guide.html", "compare.html", "faq.html"]) {
+  for (const file of [
+    "index.html",
+    "guide.html",
+    "compare.html",
+    "faq.html",
+    "benchmarks.html",
+  ]) {
     const html = fs.readFileSync(path.join(root, file), "utf8");
     for (const [, url] of html.matchAll(/(?:href|src)="([^"#]+)"/g)) {
       if (/^(https?:|mailto:)/.test(url)) continue;
@@ -118,5 +130,55 @@ test("local links and shared brand assets resolve", async () => {
     }
     expect(html).toContain("assets/ambit-mark.svg");
     expect(html).toContain("assets/ambit-social.png");
+  }
+});
+
+test("benchmark visualizations retain both platforms and the matched manual control", async ({
+  page,
+}) => {
+  const summary = JSON.parse(
+    fs.readFileSync("../benchmarks/summary.json", "utf8"),
+  );
+  expect(summary.fusion).toHaveLength(20);
+  expect(summary.native).toHaveLength(10);
+  await page.goto("/");
+  const section = page.locator(".benchmark-section");
+  await expect(section.locator(".benchmark-bar-row")).toHaveCount(10);
+  for (const platform of ["macos", "linux"]) {
+    const card = section.locator(
+      `.benchmark-platform[data-platform="${platform}"]`,
+    );
+    for (const arm of [
+      "manual_concat_clean",
+      "manual_concat_dropout",
+      "ambit_concat_dropout",
+      "ambit_gated_dropout",
+      "ambit_latent_dropout",
+    ]) {
+      const rows = summary.fusion.filter(
+        (r) => r.record === "fusion-" + platform && r.arm === arm,
+      );
+      const mean =
+        rows.reduce((s, r) => s + r.single_loss_mean, 0) / rows.length;
+      await expect(card).toContainText((100 * mean).toFixed(2) + "%");
+    }
+  }
+  await expect(section).toContainText(
+    "manual-dropout control matches Ambit concat",
+  );
+  await section
+    .getByRole("link", { name: "Explore every result and runtime cost" })
+    .click();
+  await expect(page.locator("table")).toHaveCount(6);
+  await expect(page.locator("main")).toContainText(
+    "not a per-framework memory comparison",
+  );
+  for (const row of summary.native) {
+    await expect(page.locator("main")).toContainText(
+      row.ambit_p50_ms.toFixed(6),
+    );
+    await expect(page.locator("main")).toContainText(
+      row.direct_p50_ms.toFixed(6),
+    );
   }
 });

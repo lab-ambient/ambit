@@ -1,0 +1,907 @@
+{
+  "protocol": {
+    "version": 1,
+    "comparison": "Same native ORT library, exact model hash, CPU, intra/inter1, sequential, default graph optimization, same resident inputs and output work",
+    "arms": [
+      "direct_ort_tensors",
+      "direct_ort_json",
+      "ambit_json"
+    ],
+    "scope": "direct_ort_tensors is a compute-path lower bound without transport or contract checks. direct_ort_json parses the identical request and emits the same schema but lacks Ambit package integrity and strict validation. Ambit JSON includes parsing, validation, tensor conversion, inference, output validation and serialization. Do not claim a kernel speedup.",
+    "workloads": "Synthetic classification and regression, plus real DSADS trained packages when exported. One package per separate worker; all arms loaded before shuffled/interleaved timing.",
+    "timing": {
+      "rounds": 7,
+      "warmup": 100,
+      "repeats": 1000,
+      "seed": 20261203
+    },
+    "soak": "10000 alternating normal/missing/empty requests, inject an invalid-shape request every100 calls, verify failure then next valid output against reference, record current RSS before/after plus process peak. No hard deadline/concurrency scalability claim.",
+    "startup": "Separate constructor durations for direct ORT and Ambit. Ambit includes artifact integrity and contract checks. Warmed p50/p95 excludes model loading.",
+    "faults": "Run existing package/request/concurrency conformance tests; no security ranking against an unvalidated compute library. Preserve all measured costs and failures.",
+    "acceptance": "Numerical outputs match atol1e-5/rtol1e-4; validity/status identical. Performance descriptive only, no goal-driven threshold changes or dropping unfavorable models."
+  },
+  "protocol_sha256": "2643a38eb2c5448d377df644fb76c3014e0d2356f805d491256e2483f1193c89",
+  "source_commit": "29165ff458208ef9177241bdd02944ac4fbff587",
+  "environment": {
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64"
+  },
+  "runs": [
+    {
+      "arms": {
+        "ambit_json": {
+          "p50_ms": 0.050896,
+          "p95_ms": 0.060548,
+          "rounds": [
+            {
+              "p50_ms": 0.050984,
+              "p95_ms": 0.059804
+            },
+            {
+              "p50_ms": 0.050946,
+              "p95_ms": 0.059766
+            },
+            {
+              "p50_ms": 0.050896,
+              "p95_ms": 0.060548
+            },
+            {
+              "p50_ms": 0.050905,
+              "p95_ms": 0.06235
+            },
+            {
+              "p50_ms": 0.050834,
+              "p95_ms": 0.060649
+            },
+            {
+              "p50_ms": 0.05073,
+              "p95_ms": 0.062248
+            },
+            {
+              "p50_ms": 0.050857,
+              "p95_ms": 0.059397
+            }
+          ]
+        },
+        "direct_ort_json": {
+          "p50_ms": 0.046666,
+          "p95_ms": 0.055644,
+          "rounds": [
+            {
+              "p50_ms": 0.046539,
+              "p95_ms": 0.054498
+            },
+            {
+              "p50_ms": 0.04682,
+              "p95_ms": 0.057342
+            },
+            {
+              "p50_ms": 0.046829,
+              "p95_ms": 0.055644
+            },
+            {
+              "p50_ms": 0.046963,
+              "p95_ms": 0.059964
+            },
+            {
+              "p50_ms": 0.046503,
+              "p95_ms": 0.055485
+            },
+            {
+              "p50_ms": 0.046666,
+              "p95_ms": 0.055658
+            },
+            {
+              "p50_ms": 0.046194,
+              "p95_ms": 0.054048
+            }
+          ]
+        },
+        "direct_ort_tensors": {
+          "p50_ms": 0.025027,
+          "p95_ms": 0.025591,
+          "rounds": [
+            {
+              "p50_ms": 0.025052,
+              "p95_ms": 0.025621
+            },
+            {
+              "p50_ms": 0.025082,
+              "p95_ms": 0.025677
+            },
+            {
+              "p50_ms": 0.025027,
+              "p95_ms": 0.025591
+            },
+            {
+              "p50_ms": 0.024877,
+              "p95_ms": 0.025519
+            },
+            {
+              "p50_ms": 0.024838,
+              "p95_ms": 0.025378
+            },
+            {
+              "p50_ms": 0.025075,
+              "p95_ms": 0.025814
+            },
+            {
+              "p50_ms": 0.02462,
+              "p95_ms": 0.025153
+            }
+          ]
+        }
+      },
+      "conformance_cases": 3,
+      "constructor_ms": {
+        "ambit": 3.509517,
+        "direct_ort": 14.415377
+      },
+      "graph_bytes": 16001,
+      "graph_sha256": "6ddf3ea70ddc9dc59be4f3b151f46fa7e8af10cb4335c4b8bb1a260d07c2cb54",
+      "limits": "Compute-only ORT excludes JSON/checks. All sessions coexist; process RSS is not an isolated per-framework comparison. Startup is descriptive single observation. No hard deadlines or scalability claim.",
+      "manifest_sha256": "41f5b6c4c6e1aeafed3bbe86a84ccd7fc9f7f3be0e6b0eeffa12f618d21a6101",
+      "onnxruntime": "1.23.2",
+      "package": "synthetic-classification",
+      "request_bytes": 1209,
+      "schema_version": 1,
+      "soak": {
+        "invalid_requests_rejected": 100,
+        "process_peak_rss_bytes": 31748096,
+        "rss_after_bytes": 31862784,
+        "rss_before_bytes": 31350784,
+        "rss_snapshots": [
+          {
+            "completed": 0,
+            "rss_bytes": 31350784
+          },
+          {
+            "completed": 1000,
+            "rss_bytes": 31526912
+          },
+          {
+            "completed": 2000,
+            "rss_bytes": 31526912
+          },
+          {
+            "completed": 3000,
+            "rss_bytes": 31526912
+          },
+          {
+            "completed": 4000,
+            "rss_bytes": 31526912
+          },
+          {
+            "completed": 5000,
+            "rss_bytes": 31526912
+          },
+          {
+            "completed": 6000,
+            "rss_bytes": 31526912
+          },
+          {
+            "completed": 7000,
+            "rss_bytes": 31526912
+          },
+          {
+            "completed": 8000,
+            "rss_bytes": 31526912
+          },
+          {
+            "completed": 9000,
+            "rss_bytes": 31526912
+          },
+          {
+            "completed": 10000,
+            "rss_bytes": 31526912
+          }
+        ],
+        "seconds": 0.5976199050000001,
+        "successful_requests": 10000
+      },
+      "threads": 1
+    },
+    {
+      "arms": {
+        "ambit_json": {
+          "p50_ms": 0.050917,
+          "p95_ms": 0.059701,
+          "rounds": [
+            {
+              "p50_ms": 0.051058,
+              "p95_ms": 0.060902
+            },
+            {
+              "p50_ms": 0.050917,
+              "p95_ms": 0.059627
+            },
+            {
+              "p50_ms": 0.050914,
+              "p95_ms": 0.059701
+            },
+            {
+              "p50_ms": 0.050936,
+              "p95_ms": 0.059815
+            },
+            {
+              "p50_ms": 0.050785,
+              "p95_ms": 0.061777
+            },
+            {
+              "p50_ms": 0.05102,
+              "p95_ms": 0.05947
+            },
+            {
+              "p50_ms": 0.050805,
+              "p95_ms": 0.059223
+            }
+          ]
+        },
+        "direct_ort_json": {
+          "p50_ms": 0.046018,
+          "p95_ms": 0.054246,
+          "rounds": [
+            {
+              "p50_ms": 0.045683,
+              "p95_ms": 0.056249
+            },
+            {
+              "p50_ms": 0.045927,
+              "p95_ms": 0.053716
+            },
+            {
+              "p50_ms": 0.046018,
+              "p95_ms": 0.054198
+            },
+            {
+              "p50_ms": 0.046001,
+              "p95_ms": 0.054132
+            },
+            {
+              "p50_ms": 0.046039,
+              "p95_ms": 0.054715
+            },
+            {
+              "p50_ms": 0.046191,
+              "p95_ms": 0.054246
+            },
+            {
+              "p50_ms": 0.046093,
+              "p95_ms": 0.054752
+            }
+          ]
+        },
+        "direct_ort_tensors": {
+          "p50_ms": 0.024581,
+          "p95_ms": 0.025704,
+          "rounds": [
+            {
+              "p50_ms": 0.024581,
+              "p95_ms": 0.028025
+            },
+            {
+              "p50_ms": 0.024582,
+              "p95_ms": 0.025579
+            },
+            {
+              "p50_ms": 0.024721,
+              "p95_ms": 0.028289
+            },
+            {
+              "p50_ms": 0.024787,
+              "p95_ms": 0.025704
+            },
+            {
+              "p50_ms": 0.024507,
+              "p95_ms": 0.02589
+            },
+            {
+              "p50_ms": 0.024141,
+              "p95_ms": 0.024796
+            },
+            {
+              "p50_ms": 0.02447,
+              "p95_ms": 0.025524
+            }
+          ]
+        }
+      },
+      "conformance_cases": 3,
+      "constructor_ms": {
+        "ambit": 3.40088,
+        "direct_ort": 14.690058
+      },
+      "graph_bytes": 15927,
+      "graph_sha256": "80d8ee7fac7cdc438e9a1dc1f1c468833dbcd4b15c62cf3ae7329b7cdf838824",
+      "limits": "Compute-only ORT excludes JSON/checks. All sessions coexist; process RSS is not an isolated per-framework comparison. Startup is descriptive single observation. No hard deadlines or scalability claim.",
+      "manifest_sha256": "ffab6348aab172ce610ea913a679ff58d232530330556680c7be7f8b9b327410",
+      "onnxruntime": "1.23.2",
+      "package": "synthetic-regression",
+      "request_bytes": 1214,
+      "schema_version": 1,
+      "soak": {
+        "invalid_requests_rejected": 100,
+        "process_peak_rss_bytes": 31727616,
+        "rss_after_bytes": 31842304,
+        "rss_before_bytes": 31318016,
+        "rss_snapshots": [
+          {
+            "completed": 0,
+            "rss_bytes": 31318016
+          },
+          {
+            "completed": 1000,
+            "rss_bytes": 31506432
+          },
+          {
+            "completed": 2000,
+            "rss_bytes": 31506432
+          },
+          {
+            "completed": 3000,
+            "rss_bytes": 31506432
+          },
+          {
+            "completed": 4000,
+            "rss_bytes": 31506432
+          },
+          {
+            "completed": 5000,
+            "rss_bytes": 31506432
+          },
+          {
+            "completed": 6000,
+            "rss_bytes": 31506432
+          },
+          {
+            "completed": 7000,
+            "rss_bytes": 31506432
+          },
+          {
+            "completed": 8000,
+            "rss_bytes": 31506432
+          },
+          {
+            "completed": 9000,
+            "rss_bytes": 31506432
+          },
+          {
+            "completed": 10000,
+            "rss_bytes": 31506432
+          }
+        ],
+        "seconds": 0.595740856,
+        "successful_requests": 10000
+      },
+      "threads": 1
+    },
+    {
+      "arms": {
+        "ambit_json": {
+          "p50_ms": 1.286556,
+          "p95_ms": 1.324832,
+          "rounds": [
+            {
+              "p50_ms": 1.286556,
+              "p95_ms": 1.322557
+            },
+            {
+              "p50_ms": 1.287866,
+              "p95_ms": 1.324123
+            },
+            {
+              "p50_ms": 1.290769,
+              "p95_ms": 1.331938
+            },
+            {
+              "p50_ms": 1.286893,
+              "p95_ms": 1.329422
+            },
+            {
+              "p50_ms": 1.283654,
+              "p95_ms": 1.324832
+            },
+            {
+              "p50_ms": 1.28453,
+              "p95_ms": 1.322071
+            },
+            {
+              "p50_ms": 1.286007,
+              "p95_ms": 1.327507
+            }
+          ]
+        },
+        "direct_ort_json": {
+          "p50_ms": 1.233615,
+          "p95_ms": 1.275757,
+          "rounds": [
+            {
+              "p50_ms": 1.235225,
+              "p95_ms": 1.277717
+            },
+            {
+              "p50_ms": 1.233363,
+              "p95_ms": 1.271789
+            },
+            {
+              "p50_ms": 1.235242,
+              "p95_ms": 1.27462
+            },
+            {
+              "p50_ms": 1.233615,
+              "p95_ms": 1.275757
+            },
+            {
+              "p50_ms": 1.233353,
+              "p95_ms": 1.27845
+            },
+            {
+              "p50_ms": 1.230962,
+              "p95_ms": 1.275314
+            },
+            {
+              "p50_ms": 1.233867,
+              "p95_ms": 1.279317
+            }
+          ]
+        },
+        "direct_ort_tensors": {
+          "p50_ms": 0.120406,
+          "p95_ms": 0.130656,
+          "rounds": [
+            {
+              "p50_ms": 0.121197,
+              "p95_ms": 0.132237
+            },
+            {
+              "p50_ms": 0.121449,
+              "p95_ms": 0.131525
+            },
+            {
+              "p50_ms": 0.119654,
+              "p95_ms": 0.130208
+            },
+            {
+              "p50_ms": 0.119409,
+              "p95_ms": 0.129536
+            },
+            {
+              "p50_ms": 0.120402,
+              "p95_ms": 0.130511
+            },
+            {
+              "p50_ms": 0.120683,
+              "p95_ms": 0.130656
+            },
+            {
+              "p50_ms": 0.120406,
+              "p95_ms": 0.131033
+            }
+          ]
+        }
+      },
+      "conformance_cases": 3,
+      "constructor_ms": {
+        "ambit": 8.90116,
+        "direct_ort": 19.430563
+      },
+      "graph_bytes": 181800,
+      "graph_sha256": "f46f3198a0f9a54f0e5a67e653d70e871afc84896f999de7f9e0f8ec12a2ca24",
+      "limits": "Compute-only ORT excludes JSON/checks. All sessions coexist; process RSS is not an isolated per-framework comparison. Startup is descriptive single observation. No hard deadlines or scalability claim.",
+      "manifest_sha256": "28994f29fb79c09cef6e0789a69d09a03a6932314cf2c14084433c0c877f86a9",
+      "onnxruntime": "1.23.2",
+      "package": "ambit_concat_dropout-seed-7",
+      "request_bytes": 119672,
+      "schema_version": 1,
+      "soak": {
+        "invalid_requests_rejected": 100,
+        "process_peak_rss_bytes": 34447360,
+        "rss_after_bytes": 34619392,
+        "rss_before_bytes": 34230272,
+        "rss_snapshots": [
+          {
+            "completed": 0,
+            "rss_bytes": 34230272
+          },
+          {
+            "completed": 1000,
+            "rss_bytes": 34463744
+          },
+          {
+            "completed": 2000,
+            "rss_bytes": 34463744
+          },
+          {
+            "completed": 3000,
+            "rss_bytes": 34463744
+          },
+          {
+            "completed": 4000,
+            "rss_bytes": 34463744
+          },
+          {
+            "completed": 5000,
+            "rss_bytes": 34463744
+          },
+          {
+            "completed": 6000,
+            "rss_bytes": 34463744
+          },
+          {
+            "completed": 7000,
+            "rss_bytes": 34463744
+          },
+          {
+            "completed": 8000,
+            "rss_bytes": 34463744
+          },
+          {
+            "completed": 9000,
+            "rss_bytes": 34463744
+          },
+          {
+            "completed": 10000,
+            "rss_bytes": 34463744
+          }
+        ],
+        "seconds": 13.213999535000001,
+        "successful_requests": 10000
+      },
+      "threads": 1
+    },
+    {
+      "arms": {
+        "ambit_json": {
+          "p50_ms": 1.300446,
+          "p95_ms": 1.338427,
+          "rounds": [
+            {
+              "p50_ms": 1.297919,
+              "p95_ms": 1.342024
+            },
+            {
+              "p50_ms": 1.300165,
+              "p95_ms": 1.338427
+            },
+            {
+              "p50_ms": 1.301645,
+              "p95_ms": 1.336865
+            },
+            {
+              "p50_ms": 1.300446,
+              "p95_ms": 1.331119
+            },
+            {
+              "p50_ms": 1.301831,
+              "p95_ms": 1.342206
+            },
+            {
+              "p50_ms": 1.300652,
+              "p95_ms": 1.344016
+            },
+            {
+              "p50_ms": 1.299757,
+              "p95_ms": 1.336021
+            }
+          ]
+        },
+        "direct_ort_json": {
+          "p50_ms": 1.246464,
+          "p95_ms": 1.283848,
+          "rounds": [
+            {
+              "p50_ms": 1.24596,
+              "p95_ms": 1.282375
+            },
+            {
+              "p50_ms": 1.249313,
+              "p95_ms": 1.290343
+            },
+            {
+              "p50_ms": 1.246122,
+              "p95_ms": 1.281245
+            },
+            {
+              "p50_ms": 1.247914,
+              "p95_ms": 1.285767
+            },
+            {
+              "p50_ms": 1.248538,
+              "p95_ms": 1.282682
+            },
+            {
+              "p50_ms": 1.246179,
+              "p95_ms": 1.284353
+            },
+            {
+              "p50_ms": 1.246464,
+              "p95_ms": 1.283848
+            }
+          ]
+        },
+        "direct_ort_tensors": {
+          "p50_ms": 0.13225,
+          "p95_ms": 0.142951,
+          "rounds": [
+            {
+              "p50_ms": 0.132377,
+              "p95_ms": 0.142509
+            },
+            {
+              "p50_ms": 0.13216,
+              "p95_ms": 0.142807
+            },
+            {
+              "p50_ms": 0.131921,
+              "p95_ms": 0.143197
+            },
+            {
+              "p50_ms": 0.131056,
+              "p95_ms": 0.141844
+            },
+            {
+              "p50_ms": 0.132492,
+              "p95_ms": 0.142951
+            },
+            {
+              "p50_ms": 0.132693,
+              "p95_ms": 0.143052
+            },
+            {
+              "p50_ms": 0.13225,
+              "p95_ms": 0.143136
+            }
+          ]
+        }
+      },
+      "conformance_cases": 3,
+      "constructor_ms": {
+        "ambit": 11.759591,
+        "direct_ort": 24.316321
+      },
+      "graph_bytes": 154504,
+      "graph_sha256": "f554f825901b5a7d6bf84698bb08f8118a44e1b44e40a2402a0cddf8ec96d850",
+      "limits": "Compute-only ORT excludes JSON/checks. All sessions coexist; process RSS is not an isolated per-framework comparison. Startup is descriptive single observation. No hard deadlines or scalability claim.",
+      "manifest_sha256": "990b0e3e693e7934dfc722d583d5568115dbd0628545b47f784993a1d49a5005",
+      "onnxruntime": "1.23.2",
+      "package": "ambit_gated_dropout-seed-7",
+      "request_bytes": 119672,
+      "schema_version": 1,
+      "soak": {
+        "invalid_requests_rejected": 100,
+        "process_peak_rss_bytes": 34713600,
+        "rss_after_bytes": 34889728,
+        "rss_before_bytes": 34455552,
+        "rss_snapshots": [
+          {
+            "completed": 0,
+            "rss_bytes": 34455552
+          },
+          {
+            "completed": 1000,
+            "rss_bytes": 34746368
+          },
+          {
+            "completed": 2000,
+            "rss_bytes": 34746368
+          },
+          {
+            "completed": 3000,
+            "rss_bytes": 34746368
+          },
+          {
+            "completed": 4000,
+            "rss_bytes": 34746368
+          },
+          {
+            "completed": 5000,
+            "rss_bytes": 34746368
+          },
+          {
+            "completed": 6000,
+            "rss_bytes": 34746368
+          },
+          {
+            "completed": 7000,
+            "rss_bytes": 34746368
+          },
+          {
+            "completed": 8000,
+            "rss_bytes": 34746368
+          },
+          {
+            "completed": 9000,
+            "rss_bytes": 34746368
+          },
+          {
+            "completed": 10000,
+            "rss_bytes": 34746368
+          }
+        ],
+        "seconds": 13.378894767,
+        "successful_requests": 10000
+      },
+      "threads": 1
+    },
+    {
+      "arms": {
+        "ambit_json": {
+          "p50_ms": 1.292186,
+          "p95_ms": 1.325876,
+          "rounds": [
+            {
+              "p50_ms": 1.292186,
+              "p95_ms": 1.322074
+            },
+            {
+              "p50_ms": 1.295735,
+              "p95_ms": 1.331543
+            },
+            {
+              "p50_ms": 1.293482,
+              "p95_ms": 1.327632
+            },
+            {
+              "p50_ms": 1.289596,
+              "p95_ms": 1.325685
+            },
+            {
+              "p50_ms": 1.288428,
+              "p95_ms": 1.325876
+            },
+            {
+              "p50_ms": 1.316884,
+              "p95_ms": 1.348246
+            },
+            {
+              "p50_ms": 1.287484,
+              "p95_ms": 1.32093
+            }
+          ]
+        },
+        "direct_ort_json": {
+          "p50_ms": 1.223955,
+          "p95_ms": 1.252539,
+          "rounds": [
+            {
+              "p50_ms": 1.223955,
+              "p95_ms": 1.254847
+            },
+            {
+              "p50_ms": 1.223876,
+              "p95_ms": 1.252539
+            },
+            {
+              "p50_ms": 1.221954,
+              "p95_ms": 1.249249
+            },
+            {
+              "p50_ms": 1.221758,
+              "p95_ms": 1.251585
+            },
+            {
+              "p50_ms": 1.224398,
+              "p95_ms": 1.252058
+            },
+            {
+              "p50_ms": 1.258182,
+              "p95_ms": 1.285856
+            },
+            {
+              "p50_ms": 1.253746,
+              "p95_ms": 1.277317
+            }
+          ]
+        },
+        "direct_ort_tensors": {
+          "p50_ms": 0.116061,
+          "p95_ms": 0.127048,
+          "rounds": [
+            {
+              "p50_ms": 0.116026,
+              "p95_ms": 0.127466
+            },
+            {
+              "p50_ms": 0.116836,
+              "p95_ms": 0.12738
+            },
+            {
+              "p50_ms": 0.116641,
+              "p95_ms": 0.128561
+            },
+            {
+              "p50_ms": 0.116287,
+              "p95_ms": 0.126859
+            },
+            {
+              "p50_ms": 0.115764,
+              "p95_ms": 0.126133
+            },
+            {
+              "p50_ms": 0.115886,
+              "p95_ms": 0.127048
+            },
+            {
+              "p50_ms": 0.116061,
+              "p95_ms": 0.126576
+            }
+          ]
+        }
+      },
+      "conformance_cases": 3,
+      "constructor_ms": {
+        "ambit": 8.432392,
+        "direct_ort": 19.339712
+      },
+      "graph_bytes": 135984,
+      "graph_sha256": "d1edbb723a64027a54d9095a66c8b54564ff8e880d36622f8cf620c03c70b064",
+      "limits": "Compute-only ORT excludes JSON/checks. All sessions coexist; process RSS is not an isolated per-framework comparison. Startup is descriptive single observation. No hard deadlines or scalability claim.",
+      "manifest_sha256": "ed35c02a090575f5a35df9eb65f8fd500f33e9b21c18b9062159b9660fa4fff0",
+      "onnxruntime": "1.23.2",
+      "package": "ambit_latent_dropout-seed-7",
+      "request_bytes": 119672,
+      "schema_version": 1,
+      "soak": {
+        "invalid_requests_rejected": 100,
+        "process_peak_rss_bytes": 34017280,
+        "rss_after_bytes": 34324480,
+        "rss_before_bytes": 33906688,
+        "rss_snapshots": [
+          {
+            "completed": 0,
+            "rss_bytes": 33906688
+          },
+          {
+            "completed": 1000,
+            "rss_bytes": 34181120
+          },
+          {
+            "completed": 2000,
+            "rss_bytes": 34181120
+          },
+          {
+            "completed": 3000,
+            "rss_bytes": 34181120
+          },
+          {
+            "completed": 4000,
+            "rss_bytes": 34181120
+          },
+          {
+            "completed": 5000,
+            "rss_bytes": 34181120
+          },
+          {
+            "completed": 6000,
+            "rss_bytes": 34181120
+          },
+          {
+            "completed": 7000,
+            "rss_bytes": 34181120
+          },
+          {
+            "completed": 8000,
+            "rss_bytes": 34181120
+          },
+          {
+            "completed": 9000,
+            "rss_bytes": 34181120
+          },
+          {
+            "completed": 10000,
+            "rss_bytes": 34181120
+          }
+        ],
+        "seconds": 13.269038622,
+        "successful_requests": 10000
+      },
+      "threads": 1
+    }
+  ],
+  "raw": {
+    "file": "raw-native-linux.json.gz",
+    "sha256": "b26bb6d8a1c849520d32e8ed019586afef45e39c7952ec4fe4f8c59d652b4515",
+    "uncompressed_sha256": "ca2f850a4f9b95f7af18a8c8ab2fd6ccd75ed4fae08563b9046c428c8d2bd234"
+  }
+}

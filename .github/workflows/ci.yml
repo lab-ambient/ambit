@@ -43,13 +43,17 @@ jobs:
           python examples/synthetic/train_export.py --output artifacts
       - name: Native build
         run: |
-          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DAMBIT_BUILD_BENCHMARKS=ON
           cmake --build build --parallel 4
       - name: Tests and cross-language conformance
         run: |
           python -m pytest tests conformance -q --junitxml=test-results.xml
           python scripts/check_test_report.py test-results.xml
           ctest --test-dir build --output-on-failure
+      - name: Matched native benchmark conformance and recovery smoke
+        run: |
+          ./build/ambit_native_benchmark artifacts/classification artifacts/native-smoke.json
+          python -c "import json; r=json.load(open('artifacts/native-smoke.json')); assert r['soak']['successful_requests']==10000 and r['soak']['invalid_requests_rejected']==100"
       - name: Installation without Python on PATH
         run: |
           cmake --install build --prefix "$PWD/dist/ambit"

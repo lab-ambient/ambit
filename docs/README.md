@@ -1,6 +1,6 @@
 # Ambit documentation
 
-Ambit connects Python model development to native C++ inference through a versioned model package. Start with the [repository quick start](../README.md#quick-start-train-once-run-natively) to train the synthetic examples and execute them locally.
+Ambit connects Python model development to native C++ inference through a versioned model package. Start with the [repository quick start](../README.md#quick-start) to train the synthetic examples and execute them locally.
 
 ## Use Ambit
 
@@ -25,4 +25,11 @@ Ambit connects Python model development to native C++ inference through a versio
 
 The package and deployment guides describe the implemented experimental profile. The architecture document also includes future contracts, explicitly marked as proposed or target behavior. A design proposal does not establish runtime support.
 
-The project currently validates its execution path with synthetic classification and regression models. These examples demonstrate model development, export, and native execution; they do not establish real-world sensing accuracy. APIs and package formats may change before a stable release.
+The project validates its execution path with synthetic classification/regression and a real
+[paired-sensor study with native ORT controls](../benchmarks/README.md). The synthetic examples demonstrate the workflow; the DSADS results establish scoped paired-sensor accuracy, without generalizing to arbitrary sensing tasks. APIs and package formats may change before a stable release.
+
+## Reproducible measurements
+
+[Full results](https://lab-ambient.github.io/ambit/benchmarks.html) cover every arm and seed,
+including the equivalent hand-written dropout control, native JSON overhead and recovery/RSS
+observations. [Run the studies](../benchmarks/README.md) without a GPU or private data.

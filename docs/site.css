@@ -1216,3 +1216,88 @@ pre {
     max-height: 390px;
   }
 }
+
+.benchmark-section {
+  padding-block: 90px;
+  border-top: 1px solid var(--line);
+}
+.benchmark-section .section-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+.benchmark-section .section-intro p {
+  color: var(--muted);
+  max-width: 50ch;
+}
+.benchmark-platforms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px;
+  margin-top: 42px;
+}
+.benchmark-platform {
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.benchmark-platform h3 {
+  font-size: 19px;
+  margin-bottom: 28px;
+}
+.benchmark-bar-row {
+  margin-top: 20px;
+  font-size: 13px;
+}
+.benchmark-bar-row > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+.benchmark-bar-row strong {
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+.benchmark-track {
+  height: 5px;
+  margin-top: 9px;
+  background: var(--line);
+}
+.benchmark-track i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.benchmark-boundary {
+  max-width: 95ch;
+  margin-top: 28px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.benchmark-section > .text-link {
+  display: inline-block;
+  margin-top: 20px;
+}
+@media (max-width: 800px) {
+  .benchmark-section {
+    padding-block: 60px;
+  }
+  .benchmark-section .section-intro,
+  .benchmark-platforms {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+@media (max-width: 420px) {
+  .benchmark-platform {
+    padding: 20px 16px;
+  }
+}
+
+.benchmark-bar-row.best strong {
+  color: var(--result);
+}
+.benchmark-bar-row.best .benchmark-track i {
+  background: var(--result);
+}

@@ -258,7 +258,7 @@ The complete release target includes two independently trained real-data example
 
 Both must share the core contracts, missing-input semantics, and conformance protocol, and execute through the same Runtime without core changes. Different configurations and checkpoints are expected; a common runtime does not imply a common embedding space.
 
-The alpha instead includes synthetic classification and regression. These establish an executable cross-task path, not real-world sensing quality or audio/video retrieval validation. If the second real task requires core changes, document the incompatibility and revise the contract before expanding scope.
+The alpha includes synthetic classification/regression and a real DSADS paired-sensor classification study. These establish an executable cross-task path and scoped sensor evidence, not a second real task or audio/video retrieval validation. If the second real task requires core changes, document the incompatibility and revise the contract before expanding scope.
 
 ## 13. Verification and release gates
 

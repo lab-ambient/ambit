@@ -5,6 +5,7 @@
 Ambit combines a Python/PyTorch fusion SDK, versioned ONNX model packages and a C++ Runtime using ONNX Runtime CPU. It is not a foundation model or a replacement inference engine. Task classes belong to each model package.
 
 ## Sources
+- [Measured paired-sensor and native runtime results](https://lab-ambient.github.io/ambit/benchmarks.html)
 - [Project overview](https://lab-ambient.github.io/ambit/)
 - [Quick start](https://lab-ambient.github.io/ambit/guide.html)
 - [FAQ](https://lab-ambient.github.io/ambit/faq.html)
@@ -15,4 +16,4 @@ Ambit combines a Python/PyTorch fusion SDK, versioned ONNX model packages and a 
 - [Verified CI at c2976a6](https://github.com/lab-ambient/ambit/actions/runs/47200294399)
 
 ## Important boundaries
-Fixed shapes, prealigned windows, CPU inference. No production service hardening, automatic clock synchronization, mobile/GPU backend or real paired-data accuracy benchmark is claimed. Synthetic examples validate engineering behavior. The design document includes proposed capabilities, not all implemented features.
+Fixed shapes, prealigned windows, CPU inference. A scoped DSADS paired-sensor study and matched ORT runtime measurements are published. No unique learning algorithm or faster-kernel claim. Production service hardening, automatic clock synchronization and mobile/GPU backends remain future work. Synthetic examples validate engineering behavior. The design document includes proposed capabilities, not all implemented features.

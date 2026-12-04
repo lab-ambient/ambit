@@ -2,6 +2,14 @@
 
 ## 0.1.0-alpha.1 — unreleased
 
+### Reproducible paired-sensor and runtime evidence
+
+- Fixed DSADS protocol: five fusion/training controls, two seeds, subject-separated training and test, complete missing-input metrics.
+- Hand-written dropout control with matching initialization, computation and gradients; all model/seed outcomes retained.
+- Native ORT compute-only and JSON controls using the same graph/library as Ambit, with seven timing rounds and full raw samples.
+- 10,000-request recovery/RSS soaks per package, including invalid requests and post-error output checks.
+- Linux reproduction workflow, evidence-integrity tests, full result tables and homepage visualizations.
+
 ### Correctness and integration hardening
 
 - Fix masked-softmax underflow when valid logits fall below the old padding sentinel.

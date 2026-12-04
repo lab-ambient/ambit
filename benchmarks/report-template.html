@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Measured fusion and native runtime results · Ambit</title><meta name="description" content="Reproducible Ambit benchmarks: ten paired-sensor models, missing-input quality, matched native ORT baselines, latency and recovery under invalid requests."><meta property="og:image" content="https://lab-ambient.github.io/ambit/assets/ambit-social.png"><link rel="canonical" href="https://lab-ambient.github.io/ambit/benchmarks.html"><link rel="stylesheet" href="site.css"><link rel="icon" type="image/svg+xml" href="assets/ambit-favicon.svg"></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><nav aria-label="Main navigation"><a class="brand" href="./"><img class="brand-mark" src="assets/ambit-mark.svg" width="29" height="29" alt="">Ambit</a><div class="nav-links"><a href="guide.html">Docs</a><a href="compare.html">Approach</a><a href="faq.html">FAQ</a></div><a class="nav-github" href="https://github.com/lab-ambient/ambit">GitHub ↗</a></nav></header><main id="main" class="reading-main"><h1>Measure the handoff.<br>Keep every outcome.</h1><p>Five fusion/training controls, two seeds, real paired sensors. The same model graph compared through direct native ORT and Ambit. Results establish a concrete engineering path, not a new inference kernel or universal accuracy advantage.</p><p><strong>Read the controls.</strong> Sensor-dropout gains belong to a training recipe. The hand-written dropout control matches SDK concat’s active parameters and equations. Gated and latent fusion are established methods, not claimed inventions. Native timing includes all contract costs, even when slower.</p><p><a href="https://github.com/lab-ambient/ambit/tree/main/benchmarks">Reproduce every experiment ↗</a></p><!-- RESULTS --><h2>Evidence boundaries</h2><p>DSADS supplies five synchronized body-location units and 19 activities. Train subjects1–4, validation5–6, test7–8; normalization fits training only. Masks are caller-supplied. Simulated missing inputs assume labels remain unchanged. Test subjects were used in prior Kerneloom studies, so this is not a fresh external cohort. No test-driven model or threshold selection is performed.</p><p>Each host retrains its models under the same protocol. Cross-host checkpoints can differ; compare native arms only within the same graph/hash. Each package’s seven rounds use one CPU thread and shuffled arm order; CPU frequency is uncontrolled. A finite 10,000-request soak does not establish production availability, bounded memory for every workload or concurrency scalability.</p><p>Audio/video retrieval, real outage distributions, mobile hardware, automatic alignment and production serving remain outside this evidence.</p><p>Dataset: Billur Barshan and Kerem Altun (2010), <a href="https://doi.org/10.24432/C5C59F">Daily and Sports Activities, DOI10.24432/C5C59F</a>, CC BY4.0. We normalize, train and simulate missing inputs; raw data is not redistributed.</p></main><footer class="site-footer">
+      <a class="footer-brand" href="./">Ambit</a>
+      <div>
+        <p>Multimodal models. Native execution.</p>
+        <p>
+          Open source by
+          <a href="https://github.com/lab-ambient">Lab Ambient</a>.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="compare.html">Approach</a><a href="faq.html">FAQ</a>
+        <a href="guide.html">Documentation</a
+        ><a href="https://github.com/lab-ambient/ambit/issues">Contribute</a
+        ><a href="https://github.com/lab-ambient/ambit/blob/main/SECURITY.md"
+          >Security</a
+        ><a href="https://lab-ambient.github.io/kerneloom/">Kerneloom</a>
+      </div>
+      <p class="footer-bottom">
+        Apache-2.0 · Experimental alpha<span>Built to work together.</span>
+      </p>
+    </footer></body></html>

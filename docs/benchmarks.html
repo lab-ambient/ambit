@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Measured fusion and native runtime results · Ambit</title>
+    <meta
+      name="description"
+      content="Reproducible Ambit benchmarks: ten paired-sensor models, missing-input quality, matched native ORT baselines, latency and recovery under invalid requests."
+    />
+    <meta
+      property="og:image"
+      content="https://lab-ambient.github.io/ambit/assets/ambit-social.png"
+    />
+    <link
+      rel="canonical"
+      href="https://lab-ambient.github.io/ambit/benchmarks.html"
+    />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="icon" type="image/svg+xml" href="assets/ambit-favicon.svg" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="./"
+          ><img
+            class="brand-mark"
+            src="assets/ambit-mark.svg"
+            width="29"
+            height="29"
+            alt=""
+          />Ambit</a
+        >
+        <div class="nav-links">
+          <a href="guide.html">Docs</a><a href="compare.html">Approach</a
+          ><a href="faq.html">FAQ</a>
+        </div>
+        <a class="nav-github" href="https://github.com/lab-ambient/ambit"
+          >GitHub ↗</a
+        >
+      </nav>
+    </header>
+    <main id="main" class="reading-main">
+      <h1>Measure the handoff.<br />Keep every outcome.</h1>
+      <p>
+        Five fusion/training controls, two seeds, real paired sensors. The same
+        model graph compared through direct native ORT and Ambit. Results
+        establish a concrete engineering path, not a new inference kernel or
+        universal accuracy advantage.
+      </p>
+      <p>
+        <strong>Read the controls.</strong> Sensor-dropout gains belong to a
+        training recipe. The hand-written dropout control matches SDK concat’s
+        active parameters and equations. Gated and latent fusion are established
+        methods, not claimed inventions. Native timing includes all contract
+        costs, even when slower.
+      </p>
+      <p>
+        <a href="https://github.com/lab-ambient/ambit/tree/main/benchmarks"
+          >Reproduce every experiment ↗</a
+        >
+      </p>
+      <h2>fusion-linux</h2>
+      <p>Linux-7.0.0-1018-aws-x86_64-with-glibc2.39</p>
+      <div
+        class="table-wrap"
+        tabindex="0"
+        aria-label="Scrollable experiment results"
+      >
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Model / training</th>
+              <th scope="col">Seed</th>
+              <th scope="col">Clean accuracy</th>
+              <th scope="col">Mean single loss</th>
+              <th scope="col">Both arms lost</th>
+              <th scope="col">Both legs lost</th>
+              <th scope="col">Torso only</th>
+              <th scope="col">Active parameters</th>
+              <th scope="col">Native golden cases</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>manual_concat_clean</td>
+              <td>7</td>
+              <td>76.36%</td>
+              <td>57.32%</td>
+              <td>46.54%</td>
+              <td>32.50%</td>
+              <td>12.19%</td>
+              <td>29691</td>
+              <td>PASS</td>
+            </tr>
+            <tr>
+              <td>manual_concat_dropout</td>
+              <td>7</td>
+              <td>83.73%</td>
+              <td>80.46%</td>
+              <td>74.43%</td>
+              <td>68.16%</td>
+              <td>42.94%</td>
+              <td>29691</td>
+              <td>PASS</td>
+            </tr>
+            <tr>
+              <td>ambit_concat_dropout</td>
+              <td>7</td>
+              <td>83.73%</td>
+              <td>80.46%</td>
+              <td>74.43%</td>
+              <td>68.16%</td>
+              <td>42.94%</td>
+              <td>29691</td>
+              <td>PASS</td>
+            </tr>
+            <tr>
+              <td>ambit_gated_dropout</td>
+              <td>7</td>
+              <td>80.79%</td>
+              <td>77.33%</td>
+              <td>72.02%</td>
+              <td>55.26%</td>
+              <td>29.87%</td>
+              <td>21349</td>
+              <td>PASS</td>
+            </tr>
+            <tr>
+              <td>ambit_latent_dropout</td>
+              <td>7</td>
+              <td>81.23%</td>
+              <td>79.20%</td>
+              <td>75.00%</td>
+              <td>69.21%</td>
+              <td>41.14%</td>
+              <td>19131</td>
+              <td>PASS</td>
+            </tr>
+            <tr>
+              <td>manual_concat_clean</td>
+              <td>19</td>
+              <td>79.47%</td>
+              <td>59.65%</td>
+              <td>48.99%</td>
+              <td>36.80%</td>
+              <td>18.82%</td>
+              <td>29691</td>
+              <td>PASS</td>
+            </tr>
+            <tr>
+              <td>manual_concat_dropout</td>
+              <td>19</td>
+              <td>82.32%</td>
+              <td>80.58%</td>
+              <td>75.92%</td>
+              <td>71.05%</td>
+              <td>42.50%</td>
+              <td>29691</td>
+              <td>PASS</td>
+            </tr>
+            <tr>
+              <td>ambit_concat_dropout</td>
+              <td>19</td>
+              <td>82.32%</td>
+              <td>80.58%</td>
+              <td>75.92%</td>
+              <td>71.05%</td>
+              <td>42.50%</td>
+              <td>29691</td>
+              <td>PASS</td>
+            </tr>
+            <tr>
+              <td>ambit_gated_dropout</td>
+              <td>19</td>
+              <td>83.55%</td>
+              <td>80.81%</td>
+              <td>72.72%</td>
+              <td>62.50%</td>
+              <td>37.02%</td>
+              <td>21349</td>
+              <td>PASS</td>
+            </tr>
+            <tr>
+              <td>ambit_latent_dropout</td>
+              <td>19</td>
+              <td>79.12%</td>
+              <td>79.38%</td>
+              <td>72.85%</td>
+              <td>70.22%</td>
+              <td>45.70%</td>
+              <td>19131</td>
+              <td>PASS</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Task accuracy is measured on 2,280 test windows in PyTorch. Native
+        golden checks cover three cases per model, not the complete test set.
+        All-empty input has zero coverage; accuracy is undefined. Noise,
+        macro-F1, per-class confusion matrices, every individual loss and
+        training costs are in the complete record.
+      </p>
+      <p>
+        <a
+          href="https://github.com/lab-ambient/ambit/blob/main/benchmarks/results/fusion-linux.json"
+          >Complete record</a
+        >
+        ·
+        <a
+          href="https://github.com/lab-ambient/ambit/blob/main/benchmarks/results/raw-fusion-linux.json.gz"
+          >Lossless raw evidence</a
+        >
+      </p>
+      <h2>fusion-macos</h2>
+      <p>macOS-27.2.1-arm64-arm-64bit</p>
+      <div
+        class="table-wrap"
+        tabindex="0"
+        aria-label="Scrollable experiment results"
+      >
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Model / training</th>
+              <th scope="col">Seed</th>
+              <th scope="col">Clean accuracy</th>
+              <th scope="col">Mean single loss</th>
+              <th scope="col">Both arms lost</th>
+              <th scope="col">Both legs lost</th>
+              <th scope="col">Torso only</th>
+              <th scope="col">Active parameters</th>
+              <th scope="col">Native golden cases</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>manual_concat_clean</td>
+              <td>7</td>
+              <td>76.36%</td>
+              <td>57.32%</td>
+              <td>46.54%</td>
+              <td>32.50%</td>
+              <td>12.19%</td>
+              <td>29691</td>
+              <td>PASS</td>
+            </tr>
+            <tr>
+              <td>manual_concat_dropout</td>
+              <td>7</td>
+              <td>83.73%</td>
+              <td>80.46%</td>
+              <td>74.43%</td>
+              <td>68.20%</td>
+              <td>42.94%</td>
+              <td>29691</td>
+              <td>PASS</td>
+            </tr>
+            <tr>
+              <td>ambit_concat_dropout</td>
+              <td>7</td>
+              <td>83.73%</td>
+              <td>80.46%</td>
+              <td>74.43%</td>
+              <td>68.20%</td>
+              <td>42.94%</td>
+              <td>29691</td>
+              <td>PASS</td>
+            </tr>
+            <tr>
+              <td>ambit_gated_dropout</td>
+              <td>7</td>
+              <td>80.79%</td>
+              <td>77.35%</td>
+              <td>72.02%</td>
+              <td>55.18%</td>
+              <td>29.82%</td>
+              <td>21349</td>
+              <td>PASS</td>
+            </tr>
+            <tr>
+              <td>ambit_latent_dropout</td>
+              <td>7</td>
+              <td>81.23%</td>
+              <td>79.19%</td>
+              <td>75.00%</td>
+              <td>69.21%</td>
+              <td>41.23%</td>
+              <td>19131</td>
+              <td>PASS</td>
+            </tr>
+            <tr>
+              <td>manual_concat_clean</td>
+              <td>19</td>
+              <td>79.47%</td>
+              <td>59.64%</td>
+              <td>48.99%</td>
+              <td>36.80%</td>
+              <td>18.82%</td>
+              <td>29691</td>
+              <td>PASS</td>
+            </tr>
+            <tr>
+              <td>manual_concat_dropout</td>
+              <td>19</td>
+              <td>82.32%</td>
+              <td>80.58%</td>
+              <td>75.92%</td>
+              <td>71.05%</td>
+              <td>42.50%</td>
+              <td>29691</td>
+              <td>PASS</td>
+            </tr>
+            <tr>
+              <td>ambit_concat_dropout</td>
+              <td>19</td>
+              <td>82.32%</td>
+              <td>80.58%</td>
+              <td>75.92%</td>
+              <td>71.05%</td>
+              <td>42.50%</td>
+              <td>29691</td>
+              <td>PASS</td>
+            </tr>
+            <tr>
+              <td>ambit_gated_dropout</td>
+              <td>19</td>
+              <td>83.82%</td>
+              <td>81.14%</td>
+              <td>72.85%</td>
+              <td>62.68%</td>
+              <td>35.92%</td>
+              <td>21349</td>
+              <td>PASS</td>
+            </tr>
+            <tr>
+              <td>ambit_latent_dropout</td>
+              <td>19</td>
+              <td>79.12%</td>
+              <td>79.39%</td>
+              <td>72.85%</td>
+              <td>70.22%</td>
+              <td>45.70%</td>
+              <td>19131</td>
+              <td>PASS</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Task accuracy is measured on 2,280 test windows in PyTorch. Native
+        golden checks cover three cases per model, not the complete test set.
+        All-empty input has zero coverage; accuracy is undefined. Noise,
+        macro-F1, per-class confusion matrices, every individual loss and
+        training costs are in the complete record.
+      </p>
+      <p>
+        <a
+          href="https://github.com/lab-ambient/ambit/blob/main/benchmarks/results/fusion-macos.json"
+          >Complete record</a
+        >
+        ·
+        <a
+          href="https://github.com/lab-ambient/ambit/blob/main/benchmarks/results/raw-fusion-macos.json.gz"
+          >Lossless raw evidence</a
+        >
+      </p>
+      <h2>native-linux</h2>
+      <p>Linux-7.0.0-1018-aws-x86_64-with-glibc2.39</p>
+      <div
+        class="table-wrap"
+        tabindex="0"
+        aria-label="Scrollable experiment results"
+      >
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Package</th>
+              <th scope="col">Arm</th>
+              <th scope="col">p50 ms</th>
+              <th scope="col">p95 ms</th>
+              <th scope="col">Request bytes</th>
+              <th scope="col">Native ORT</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>synthetic-classification</td>
+              <td>ambit_json</td>
+              <td>0.050896</td>
+              <td>0.060548</td>
+              <td>1209</td>
+              <td>1.23.2</td>
+            </tr>
+            <tr>
+              <td>synthetic-classification</td>
+              <td>direct_ort_json</td>
+              <td>0.046666</td>
+              <td>0.055644</td>
+              <td>1209</td>
+              <td>1.23.2</td>
+            </tr>
+            <tr>
+              <td>synthetic-classification</td>
+              <td>direct_ort_tensors</td>
+              <td>0.025027</td>
+              <td>0.025591</td>
+              <td>1209</td>
+              <td>1.23.2</td>
+            </tr>
+            <tr>
+              <td>synthetic-regression</td>
+              <td>ambit_json</td>
+              <td>0.050917</td>
+              <td>0.059701</td>
+              <td>1214</td>
+              <td>1.23.2</td>
+            </tr>
+            <tr>
+              <td>synthetic-regression</td>
+              <td>direct_ort_json</td>
+              <td>0.046018</td>
+              <td>0.054246</td>
+              <td>1214</td>
+              <td>1.23.2</td>
+            </tr>
+            <tr>
+              <td>synthetic-regression</td>
+              <td>direct_ort_tensors</td>
+              <td>0.024581</td>
+              <td>0.025704</td>
+              <td>1214</td>
+              <td>1.23.2</td>
+            </tr>
+            <tr>
+              <td>ambit_concat_dropout-seed-7</td>
+              <td>ambit_json</td>
+              <td>1.286556</td>
+              <td>1.324832</td>
+              <td>119672</td>
+              <td>1.23.2</td>
+            </tr>
+            <tr>
+              <td>ambit_concat_dropout-seed-7</td>
+              <td>direct_ort_json</td>
+              <td>1.233615</td>
+              <td>1.275757</td>
+              <td>119672</td>
+              <td>1.23.2</td>
+            </tr>
+            <tr>
+              <td>ambit_concat_dropout-seed-7</td>
+              <td>direct_ort_tensors</td>
+              <td>0.120406</td>
+              <td>0.130656</td>
+              <td>119672</td>
+              <td>1.23.2</td>
+            </tr>
+            <tr>
+              <td>ambit_gated_dropout-seed-7</td>
+              <td>ambit_json</td>
+              <td>1.300446</td>
+              <td>1.338427</td>
+              <td>119672</td>
+              <td>1.23.2</td>
+            </tr>
+            <tr>
+              <td>ambit_gated_dropout-seed-7</td>
+              <td>direct_ort_json</td>
+              <td>1.246464</td>
+              <td>1.283848</td>
+              <td>119672</td>
+              <td>1.23.2</td>
+            </tr>
+            <tr>
+              <td>ambit_gated_dropout-seed-7</td>
+              <td>direct_ort_tensors</td>
+              <td>0.132250</td>
+              <td>0.142951</td>
+              <td>119672</td>
+              <td>1.23.2</td>
+            </tr>
+            <tr>
+              <td>ambit_latent_dropout-seed-7</td>
+              <td>ambit_json</td>
+              <td>1.292186</td>
+              <td>1.325876</td>
+              <td>119672</td>
+              <td>1.23.2</td>
+            </tr>
+            <tr>
+              <td>ambit_latent_dropout-seed-7</td>
+              <td>direct_ort_json</td>
+              <td>1.223955</td>
+              <td>1.252539</td>
+              <td>119672</td>
+              <td>1.23.2</td>
+            </tr>
+            <tr>
+              <td>ambit_latent_dropout-seed-7</td>
+              <td>direct_ort_tensors</td>
+              <td>0.116061</td>
+              <td>0.127048</td>
+              <td>119672</td>
+              <td>1.23.2</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div
+        class="table-wrap"
+        tabindex="0"
+        aria-label="Scrollable experiment results"
+      >
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Package</th>
+              <th scope="col">Correct responses</th>
+              <th scope="col">Bad requests rejected</th>
+              <th scope="col">RSS change during soak</th>
+              <th scope="col">Worker peak RSS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>synthetic-classification</td>
+              <td>10000</td>
+              <td>100</td>
+              <td>+0.49 MiB</td>
+              <td>30.28 MiB</td>
+            </tr>
+            <tr>
+              <td>synthetic-regression</td>
+              <td>10000</td>
+              <td>100</td>
+              <td>+0.50 MiB</td>
+              <td>30.26 MiB</td>
+            </tr>
+            <tr>
+              <td>ambit_concat_dropout-seed-7</td>
+              <td>10000</td>
+              <td>100</td>
+              <td>+0.37 MiB</td>
+              <td>32.85 MiB</td>
+            </tr>
+            <tr>
+              <td>ambit_gated_dropout-seed-7</td>
+              <td>10000</td>
+              <td>100</td>
+              <td>+0.41 MiB</td>
+              <td>33.11 MiB</td>
+            </tr>
+            <tr>
+              <td>ambit_latent_dropout-seed-7</td>
+              <td>10000</td>
+              <td>100</td>
+              <td>+0.40 MiB</td>
+              <td>32.44 MiB</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Compute-only ORT excludes transport and validation; the minimal JSON
+        adapter omits Ambit’s strict contract checks. Warming excludes loading;
+        no network is timed. Worker RSS includes both loaded sessions, so this
+        is not a per-framework memory comparison or proof against all leaks.
+      </p>
+      <p>
+        <a
+          href="https://github.com/lab-ambient/ambit/blob/main/benchmarks/results/native-linux.json"
+          >Complete record</a
+        >
+        ·
+        <a
+          href="https://github.com/lab-ambient/ambit/blob/main/benchmarks/results/raw-native-linux.json.gz"
+          >Lossless raw evidence</a
+        >
+      </p>
+      <h2>native-macos</h2>
+      <p>macOS-27.2.1-arm64-arm-64bit</p>
+      <div
+        class="table-wrap"
+        tabindex="0"
+        aria-label="Scrollable experiment results"
+      >
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Package</th>
+              <th scope="col">Arm</th>
+              <th scope="col">p50 ms</th>
+              <th scope="col">p95 ms</th>
+              <th scope="col">Request bytes</th>
+              <th scope="col">Native ORT</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>synthetic-classification</td>
+              <td>ambit_json</td>
+              <td>0.029375</td>
+              <td>0.031458</td>
+              <td>1210</td>
+              <td>1.23.2</td>
+            </tr>
+            <tr>
+              <td>synthetic-classification</td>
+              <td>direct_ort_json</td>
+              <td>0.027000</td>
+              <td>0.029250</td>
+              <td>1210</td>
+              <td>1.23.2</td>
+            </tr>
+            <tr>
+              <td>synthetic-classification</td>
+              <td>direct_ort_tensors</td>
+              <td>0.014292</td>
+              <td>0.015167</td>
+              <td>1210</td>
+              <td>1.23.2</td>
+            </tr>
+            <tr>
+              <td>synthetic-regression</td>
+              <td>ambit_json</td>
+              <td>0.028500</td>
+              <td>0.031333</td>
+              <td>1213</td>
+              <td>1.23.2</td>
+            </tr>
+            <tr>
+              <td>synthetic-regression</td>
+              <td>direct_ort_json</td>
+              <td>0.026209</td>
+              <td>0.028709</td>
+              <td>1213</td>
+              <td>1.23.2</td>
+            </tr>
+            <tr>
+              <td>synthetic-regression</td>
+              <td>direct_ort_tensors</td>
+              <td>0.013833</td>
+              <td>0.014875</td>
+              <td>1213</td>
+              <td>1.23.2</td>
+            </tr>
+            <tr>
+              <td>ambit_concat_dropout-seed-7</td>
+              <td>ambit_json</td>
+              <td>0.720917</td>
+              <td>0.745959</td>
+              <td>119672</td>
+              <td>1.23.2</td>
+            </tr>
+            <tr>
+              <td>ambit_concat_dropout-seed-7</td>
+              <td>direct_ort_json</td>
+              <td>0.719583</td>
+              <td>0.746583</td>
+              <td>119672</td>
+              <td>1.23.2</td>
+            </tr>
+            <tr>
+              <td>ambit_concat_dropout-seed-7</td>
+              <td>direct_ort_tensors</td>
+              <td>0.093666</td>
+              <td>0.096666</td>
+              <td>119672</td>
+              <td>1.23.2</td>
+            </tr>
+            <tr>
+              <td>ambit_gated_dropout-seed-7</td>
+              <td>ambit_json</td>
+              <td>0.720375</td>
+              <td>0.748000</td>
+              <td>119672</td>
+              <td>1.23.2</td>
+            </tr>
+            <tr>
+              <td>ambit_gated_dropout-seed-7</td>
+              <td>direct_ort_json</td>
+              <td>0.711584</td>
+              <td>0.735125</td>
+              <td>119672</td>
+              <td>1.23.2</td>
+            </tr>
+            <tr>
+              <td>ambit_gated_dropout-seed-7</td>
+              <td>direct_ort_tensors</td>
+              <td>0.100083</td>
+              <td>0.103041</td>
+              <td>119672</td>
+              <td>1.23.2</td>
+            </tr>
+            <tr>
+              <td>ambit_latent_dropout-seed-7</td>
+              <td>ambit_json</td>
+              <td>0.710584</td>
+              <td>0.736209</td>
+              <td>119672</td>
+              <td>1.23.2</td>
+            </tr>
+            <tr>
+              <td>ambit_latent_dropout-seed-7</td>
+              <td>direct_ort_json</td>
+              <td>0.704125</td>
+              <td>0.727541</td>
+              <td>119672</td>
+              <td>1.23.2</td>
+            </tr>
+            <tr>
+              <td>ambit_latent_dropout-seed-7</td>
+              <td>direct_ort_tensors</td>
+              <td>0.090708</td>
+              <td>0.093625</td>
+              <td>119672</td>
+              <td>1.23.2</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div
+        class="table-wrap"
+        tabindex="0"
+        aria-label="Scrollable experiment results"
+      >
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Package</th>
+              <th scope="col">Correct responses</th>
+              <th scope="col">Bad requests rejected</th>
+              <th scope="col">RSS change during soak</th>
+              <th scope="col">Worker peak RSS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>synthetic-classification</td>
+              <td>10000</td>
+              <td>100</td>
+              <td>+0.34 MiB</td>
+              <td>28.42 MiB</td>
+            </tr>
+            <tr>
+              <td>synthetic-regression</td>
+              <td>10000</td>
+              <td>100</td>
+              <td>+0.41 MiB</td>
+              <td>28.41 MiB</td>
+            </tr>
+            <tr>
+              <td>ambit_concat_dropout-seed-7</td>
+              <td>10000</td>
+              <td>100</td>
+              <td>+0.58 MiB</td>
+              <td>32.28 MiB</td>
+            </tr>
+            <tr>
+              <td>ambit_gated_dropout-seed-7</td>
+              <td>10000</td>
+              <td>100</td>
+              <td>+0.44 MiB</td>
+              <td>32.41 MiB</td>
+            </tr>
+            <tr>
+              <td>ambit_latent_dropout-seed-7</td>
+              <td>10000</td>
+              <td>100</td>
+              <td>+0.72 MiB</td>
+              <td>31.98 MiB</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Compute-only ORT excludes transport and validation; the minimal JSON
+        adapter omits Ambit’s strict contract checks. Warming excludes loading;
+        no network is timed. Worker RSS includes both loaded sessions, so this
+        is not a per-framework memory comparison or proof against all leaks.
+      </p>
+      <p>
+        <a
+          href="https://github.com/lab-ambient/ambit/blob/main/benchmarks/results/native-macos.json"
+          >Complete record</a
+        >
+        ·
+        <a
+          href="https://github.com/lab-ambient/ambit/blob/main/benchmarks/results/raw-native-macos.json.gz"
+          >Lossless raw evidence</a
+        >
+      </p>
+      <h2>Evidence boundaries</h2>
+      <p>
+        DSADS supplies five synchronized body-location units and 19 activities.
+        Train subjects1–4, validation5–6, test7–8; normalization fits training
+        only. Masks are caller-supplied. Simulated missing inputs assume labels
+        remain unchanged. Test subjects were used in prior Kerneloom studies, so
+        this is not a fresh external cohort. No test-driven model or threshold
+        selection is performed.
+      </p>
+      <p>
+        Each host retrains its models under the same protocol. Cross-host
+        checkpoints can differ; compare native arms only within the same
+        graph/hash. Each package’s seven rounds use one CPU thread and shuffled
+        arm order; CPU frequency is uncontrolled. A finite 10,000-request soak
+        does not establish production availability, bounded memory for every
+        workload or concurrency scalability.
+      </p>
+      <p>
+        Audio/video retrieval, real outage distributions, mobile hardware,
+        automatic alignment and production serving remain outside this evidence.
+      </p>
+      <p>
+        Dataset: Billur Barshan and Kerem Altun (2010),
+        <a href="https://doi.org/10.24432/C5C59F"
+          >Daily and Sports Activities, DOI10.24432/C5C59F</a
+        >, CC BY4.0. We normalize, train and simulate missing inputs; raw data
+        is not redistributed.
+      </p>
+    </main>
+    <footer class="site-footer">
+      <a class="footer-brand" href="./">Ambit</a>
+      <div>
+        <p>Multimodal models. Native execution.</p>
+        <p>
+          Open source by
+          <a href="https://github.com/lab-ambient">Lab Ambient</a>.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="compare.html">Approach</a><a href="faq.html">FAQ</a>
+        <a href="guide.html">Documentation</a
+        ><a href="https://github.com/lab-ambient/ambit/issues">Contribute</a
+        ><a href="https://github.com/lab-ambient/ambit/blob/main/SECURITY.md"
+          >Security</a
+        ><a href="https://lab-ambient.github.io/kerneloom/">Kerneloom</a>
+      </div>
+      <p class="footer-bottom">
+        Apache-2.0 · Experimental alpha<span>Built to work together.</span>
+      </p>
+    </footer>
+  </body>
+</html>
