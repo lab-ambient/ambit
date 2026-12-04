@@ -1,0 +1,32 @@
+name: Website checks
+on:
+  push:
+    branches: [main]
+    paths:
+      ["docs/**", "README.md", "web-tests/**", ".github/workflows/website.yml"]
+  pull_request:
+    paths:
+      ["docs/**", "README.md", "web-tests/**", ".github/workflows/website.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: website-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: web-tests
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web-tests/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test

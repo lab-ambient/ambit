@@ -1,12 +1,217 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Multimodal Model Training to Native Inference — Ambit Guide</title><meta name="description" content="Build Ambit, train synthetic multimodal models, export ONNX packages, and validate C++ inference without Python on the execution path."><link rel="canonical" href="https://lab-ambient.github.io/ambit/guide.html"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:title" content="Multimodal Model Training to Native Inference — Ambit Guide"><meta property="og:description" content="Build Ambit, train synthetic multimodal models, export ONNX packages, and validate C++ inference without Python on the execution path."><meta property="og:url" content="https://lab-ambient.github.io/ambit/guide.html"><meta property="og:image" content="https://lab-ambient.github.io/ambit/assets/ambit-banner.png"><meta property="og:image:width" content="2172"><meta property="og:image:height" content="724"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://lab-ambient.github.io/ambit/assets/ambit-banner.png"><link rel="preload" href="assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="site.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Multimodal Model Training to Native Inference \u2014 Ambit Guide", "url": "https://lab-ambient.github.io/ambit/guide.html", "description": "Build Ambit, train synthetic multimodal models, export ONNX packages, and validate C++ inference without Python on the execution path.", "isPartOf": {"@type": "WebSite", "name": "Ambit by Lab Ambient", "url": "https://lab-ambient.github.io/ambit/"}}</script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><nav aria-label="Main navigation"><a class="brand" href="./" aria-label="Ambit home">ambit<span class="brand-divider"></span><small>Lab Ambient</small></a><div class="nav-links"><a href="guide.html">Documentation</a><a href="compare.html">Approach</a><a href="faq.html">FAQ</a></div><a class="nav-github" href="https://github.com/lab-ambient/ambit">GitHub <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5"/></svg></a></nav></header><main id="main" class="reading-main"><h1>From Python training to native multimodal inference</h1><p class="lead">Build Ambit from source, train two synthetic examples, and verify their exported models in C++.</p><p>This walkthrough uses synthetic classification and regression. It demonstrates the workflow, not real-world model quality. You need Git, Python 3.12, uv, a C++17 compiler and OpenSSL 3 development libraries.</p><h2>1. Install the development environment</h2><p>On macOS, install Xcode Command Line Tools and <code>brew install openssl@3</code>. On Ubuntu, install <code>build-essential libssl-dev</code>. Install <a href="https://docs.astral.sh/uv/getting-started/installation/">uv using its official instructions</a>.</p><pre><code>git clone https://github.com/lab-ambient/ambit.git
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Multimodal Model Training to Native Inference — Ambit Guide</title>
+    <meta
+      name="description"
+      content="Build Ambit, train synthetic multimodal models, export ONNX packages, and validate C++ inference without Python on the execution path."
+    />
+    <link
+      rel="canonical"
+      href="https://lab-ambient.github.io/ambit/guide.html"
+    />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Multimodal Model Training to Native Inference — Ambit Guide"
+    />
+    <meta
+      property="og:description"
+      content="Build Ambit, train synthetic multimodal models, export ONNX packages, and validate C++ inference without Python on the execution path."
+    />
+    <meta
+      property="og:url"
+      content="https://lab-ambient.github.io/ambit/guide.html"
+    />
+    <meta
+      property="og:image"
+      content="https://lab-ambient.github.io/ambit/assets/ambit-social.png"
+    />
+    <meta property="og:image:width" content="1440" />
+    <meta property="og:image:height" content="430" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://lab-ambient.github.io/ambit/assets/ambit-social.png"
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/manrope.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="site.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Multimodal Model Training to Native Inference \u2014 Ambit Guide",
+        "url": "https://lab-ambient.github.io/ambit/guide.html",
+        "description": "Build Ambit, train synthetic multimodal models, export ONNX packages, and validate C++ inference without Python on the execution path.",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Ambit by Lab Ambient",
+          "url": "https://lab-ambient.github.io/ambit/"
+        }
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="assets/ambit-favicon.svg" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="assets/favicon-32.png"
+    />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f8f8f5" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="./" aria-label="Ambit home"
+          ><img
+            class="brand-mark"
+            src="assets/ambit-mark.svg"
+            alt=""
+            width="29"
+            height="29"
+          />Ambit</a
+        >
+        <div class="nav-links">
+          <a href="guide.html">Docs</a><a href="compare.html">Approach</a
+          ><a href="faq.html">FAQ</a>
+        </div>
+        <a class="nav-github" href="https://github.com/lab-ambient/ambit"
+          >GitHub
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M5 12h14M13 6l6 6-6 6"
+              stroke="currentColor"
+              stroke-width="1.5"
+            /></svg
+        ></a>
+      </nav>
+    </header>
+    <main id="main" class="reading-main">
+      <h1>From Python training to native multimodal inference</h1>
+      <p class="lead">
+        Build Ambit from source, train two synthetic examples, and verify their
+        exported models in C++.
+      </p>
+      <p>
+        This walkthrough uses synthetic classification and regression. It
+        demonstrates the workflow, not real-world model quality. You need Git,
+        Python 3.12, uv, a C++17 compiler and OpenSSL 3 development libraries.
+      </p>
+      <h2>1. Install the development environment</h2>
+      <p>
+        On macOS, install Xcode Command Line Tools and
+        <code>brew install openssl@3</code>. On Ubuntu, install
+        <code>build-essential libssl-dev</code>. Install
+        <a href="https://docs.astral.sh/uv/getting-started/installation/"
+          >uv using its official instructions</a
+        >.
+      </p>
+      <pre
+        tabindex="0"
+        aria-label="Code example"
+      ><code>git clone https://github.com/lab-ambient/ambit.git
 cd ambit
 uv sync --project sdk/python --all-extras --locked --python 3.12
-export PATH="$PWD/sdk/python/.venv/bin:$PATH"</code></pre><h2>2. Train, export, and build</h2><pre><code>python scripts/bootstrap_native.py
+export PATH="$PWD/sdk/python/.venv/bin:$PATH"</code></pre>
+      <h2>2. Train, export, and build</h2>
+      <pre
+        tabindex="0"
+        aria-label="Code example"
+      ><code>python scripts/bootstrap_native.py
 python examples/synthetic/train_export.py --output artifacts
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --parallel 4</code></pre><p>The exporter creates classification and regression packages with manifests, graphs, model cards and golden cases. It refuses to overwrite an existing output directory. If macOS cannot find OpenSSL, configure CMake with <code>-DOPENSSL_ROOT_DIR="$(brew --prefix openssl@3)"</code>.</p><h2>3. Validate and infer</h2><pre><code>./build/ambit validate artifacts/classification
+cmake --build build --parallel 4</code></pre>
+      <p>
+        The exporter creates classification and regression packages with
+        manifests, graphs, model cards and golden cases. It refuses to overwrite
+        an existing output directory. If macOS cannot find OpenSSL, configure
+        CMake with <code>-DOPENSSL_ROOT_DIR="$(brew --prefix openssl@3)"</code>.
+      </p>
+      <h2>3. Validate and infer</h2>
+      <pre
+        tabindex="0"
+        aria-label="Code example"
+      ><code>./build/ambit validate artifacts/classification
 ./build/ambit run artifacts/classification \
   --input artifacts/classification/normal.request.json
-./build/ambit validate artifacts/regression</code></pre><p>The validation command compares native results against the package’s reference values. Inference returns JSON tensors, validity-derived status, backend identity and the manifest hash.</p><h2>4. Install the native Runtime</h2><pre><code>cmake --install build --prefix "$PWD/dist/ambit"
+./build/ambit validate artifacts/regression</code></pre>
+      <p>
+        The validation command compares native results against the package’s
+        reference values. Inference returns JSON tensors, validity-derived
+        status, backend identity and the manifest hash.
+      </p>
+      <h2>4. Install the native Runtime</h2>
+      <pre
+        tabindex="0"
+        aria-label="Code example"
+      ><code>cmake --install build --prefix "$PWD/dist/ambit"
 env -i PATH=/usr/bin:/bin ./dist/ambit/bin/ambit \
-  validate artifacts/classification</code></pre><p>The native process does not need Python. ONNX Runtime, OpenSSL 3 and system C++ dependencies still apply. This is a developer installation, not a signed mobile application or universal binary.</p><h2>5. Integrate your own model</h2><p>Use the SDK exporter with ordered input tensors and a model returning float32 values plus bool validity of shape [B]. Choose the feature_only profile when encoders live outside the package, supply your model card, and add missing/empty-input golden cases. The exporter preserves the caller’s model state and rejects invalid package contracts.</p><p><a href="https://github.com/lab-ambient/ambit/blob/main/docs/model-package.md">Read the export and model-package contract</a> and <a href="https://github.com/lab-ambient/ambit/blob/main/examples/synthetic/train_export.py">inspect the complete training example</a>.</p><h2>Current boundaries</h2><p>CPU execution, fixed shapes and prealigned windows are the supported profile. Automatic clock synchronization, real-data benchmarks and production server controls are not implemented. See the <a href="https://github.com/lab-ambient/ambit/blob/main/docs/roadmap.md">implementation status</a>.</p></main><footer class="site-footer"><a class="footer-brand" href="./">ambit</a><div><p>An open-source project by Lab Ambient.</p><p>Multimodal model development & native inference.</p></div><div class="footer-links"><a href="https://github.com/lab-ambient/ambit/tree/main/docs">Technical docs</a><a href="https://github.com/lab-ambient/ambit/issues">Issues</a><a href="https://github.com/lab-ambient/ambit/blob/main/SECURITY.md">Security</a><a href="sitemap.xml">Sitemap</a></div><p class="footer-bottom">Apache-2.0 · Experimental alpha<span>Updated December 3, 2026</span></p></footer></body></html>
+  validate artifacts/classification</code></pre>
+      <p>
+        The native process does not need Python. ONNX Runtime, OpenSSL 3 and
+        system C++ dependencies still apply. This is a developer installation,
+        not a signed mobile application or universal binary.
+      </p>
+      <h2>5. Integrate your own model</h2>
+      <p>
+        Use the SDK exporter with ordered input tensors and a model returning
+        float32 values plus bool validity of shape [B]. Choose the feature_only
+        profile when encoders live outside the package, supply your model card,
+        and add missing/empty-input golden cases. The exporter preserves the
+        caller’s model state and rejects invalid package contracts.
+      </p>
+      <p>
+        <a
+          href="https://github.com/lab-ambient/ambit/blob/main/docs/model-package.md"
+          >Read the export and model-package contract</a
+        >
+        and
+        <a
+          href="https://github.com/lab-ambient/ambit/blob/main/examples/synthetic/train_export.py"
+          >inspect the complete training example</a
+        >.
+      </p>
+      <h2>Current boundaries</h2>
+      <p>
+        CPU execution, fixed shapes and prealigned windows are the supported
+        profile. Automatic clock synchronization, real-data benchmarks and
+        production server controls are not implemented. See the
+        <a href="https://github.com/lab-ambient/ambit/blob/main/docs/roadmap.md"
+          >implementation status</a
+        >.
+      </p>
+    </main>
+    <footer class="site-footer">
+      <a class="footer-brand" href="./">Ambit</a>
+      <div>
+        <p>Multimodal models. Native execution.</p>
+        <p>
+          Open source by
+          <a href="https://github.com/lab-ambient">Lab Ambient</a>.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="compare.html">Approach</a><a href="faq.html">FAQ</a>
+        <a href="guide.html">Documentation</a
+        ><a href="https://github.com/lab-ambient/ambit/issues">Contribute</a
+        ><a href="https://github.com/lab-ambient/ambit/blob/main/SECURITY.md"
+          >Security</a
+        ><a href="https://lab-ambient.github.io/kerneloom/">Kerneloom</a>
+      </div>
+      <p class="footer-bottom">
+        Apache-2.0 · Experimental alpha<span>Built to work together.</span>
+      </p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,397 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T03:16:35.386631+00:00",
+  "title": "Design System: Ambit",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0010 106.47)",
+          "oklch(26% 0.0020 106.47)",
+          "oklch(38% 0.0032 106.47)",
+          "oklch(49% 0.0040 106.47)",
+          "oklch(61% 0.0040 106.47)",
+          "oklch(72% 0.0032 106.47)",
+          "oklch(84% 0.0020 106.47)",
+          "oklch(95% 0.0006 106.47)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0040 240.57)",
+          "oklch(26% 0.0079 240.57)",
+          "oklch(38% 0.0126 240.57)",
+          "oklch(49% 0.0158 240.57)",
+          "oklch(61% 0.0158 240.57)",
+          "oklch(72% 0.0126 240.57)",
+          "oklch(84% 0.0079 240.57)",
+          "oklch(95% 0.0024 240.57)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "tonalRamp": [
+          "oklch(15% 0.0044 242.02)",
+          "oklch(26% 0.0088 242.02)",
+          "oklch(38% 0.0141 242.02)",
+          "oklch(49% 0.0176 242.02)",
+          "oklch(61% 0.0176 242.02)",
+          "oklch(72% 0.0141 242.02)",
+          "oklch(84% 0.0088 242.02)",
+          "oklch(95% 0.0026 242.02)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "tonalRamp": [
+          "oklch(15% 0.0017 233.65)",
+          "oklch(26% 0.0034 233.65)",
+          "oklch(38% 0.0055 233.65)",
+          "oklch(49% 0.0068 233.65)",
+          "oklch(61% 0.0068 233.65)",
+          "oklch(72% 0.0055 233.65)",
+          "oklch(84% 0.0034 233.65)",
+          "oklch(95% 0.0010 233.65)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Accent",
+        "tonalRamp": [
+          "oklch(15% 0.0100 243.47)",
+          "oklch(26% 0.0200 243.47)",
+          "oklch(38% 0.0319 243.47)",
+          "oklch(49% 0.0399 243.47)",
+          "oklch(61% 0.0399 243.47)",
+          "oklch(72% 0.0319 243.47)",
+          "oklch(84% 0.0200 243.47)",
+          "oklch(95% 0.0060 243.47)"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Accent Hover",
+        "tonalRamp": [
+          "oklch(15% 0.0094 243.15)",
+          "oklch(26% 0.0188 243.15)",
+          "oklch(38% 0.0301 243.15)",
+          "oklch(49% 0.0376 243.15)",
+          "oklch(61% 0.0376 243.15)",
+          "oklch(72% 0.0301 243.15)",
+          "oklch(84% 0.0188 243.15)",
+          "oklch(95% 0.0056 243.15)"
+        ]
+      },
+      "result": {
+        "role": "secondary",
+        "displayName": "Result",
+        "tonalRamp": [
+          "oklch(15% 0.0308 28.96)",
+          "oklch(26% 0.0615 28.96)",
+          "oklch(38% 0.0984 28.96)",
+          "oklch(49% 0.1231 28.96)",
+          "oklch(61% 0.1231 28.96)",
+          "oklch(72% 0.0984 28.96)",
+          "oklch(84% 0.0615 28.96)",
+          "oklch(95% 0.0185 28.96)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "tonalRamp": [
+          "oklch(15% 0.0010 236.50)",
+          "oklch(26% 0.0021 236.50)",
+          "oklch(38% 0.0034 236.50)",
+          "oklch(49% 0.0042 236.50)",
+          "oklch(61% 0.0042 236.50)",
+          "oklch(72% 0.0034 236.50)",
+          "oklch(84% 0.0021 236.50)",
+          "oklch(95% 0.0006 236.50)"
+        ]
+      },
+      "surface-deep": {
+        "role": "neutral",
+        "displayName": "Surface Deep",
+        "tonalRamp": [
+          "oklch(15% 0.0059 246.15)",
+          "oklch(26% 0.0119 246.15)",
+          "oklch(38% 0.0190 246.15)",
+          "oklch(49% 0.0237 246.15)",
+          "oklch(61% 0.0237 246.15)",
+          "oklch(72% 0.0190 246.15)",
+          "oklch(84% 0.0119 246.15)",
+          "oklch(95% 0.0036 246.15)"
+        ]
+      },
+      "thread-muted": {
+        "role": "neutral",
+        "displayName": "Thread Muted",
+        "tonalRamp": [
+          "oklch(15% 0.0057 241.49)",
+          "oklch(26% 0.0113 241.49)",
+          "oklch(38% 0.0181 241.49)",
+          "oklch(49% 0.0226 241.49)",
+          "oklch(61% 0.0226 241.49)",
+          "oklch(72% 0.0181 241.49)",
+          "oklch(84% 0.0113 241.49)",
+          "oklch(95% 0.0034 241.49)"
+        ]
+      },
+      "thread-accent": {
+        "role": "secondary",
+        "displayName": "Thread Accent",
+        "tonalRamp": [
+          "oklch(15% 0.0180 29.87)",
+          "oklch(26% 0.0360 29.87)",
+          "oklch(38% 0.0575 29.87)",
+          "oklch(49% 0.0719 29.87)",
+          "oklch(61% 0.0719 29.87)",
+          "oklch(72% 0.0575 29.87)",
+          "oklch(84% 0.0360 29.87)",
+          "oklch(95% 0.0108 29.87)"
+        ]
+      },
+      "export-paper": {
+        "role": "neutral",
+        "displayName": "Export Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0010 121.56)",
+          "oklch(26% 0.0021 121.56)",
+          "oklch(38% 0.0033 121.56)",
+          "oklch(49% 0.0041 121.56)",
+          "oklch(61% 0.0041 121.56)",
+          "oklch(72% 0.0033 121.56)",
+          "oklch(84% 0.0021 121.56)",
+          "oklch(95% 0.0006 121.56)"
+        ]
+      },
+      "on-accent": {
+        "role": "neutral",
+        "displayName": "On Accent",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.88)",
+          "oklch(26% 0.0000 89.88)",
+          "oklch(38% 0.0000 89.88)",
+          "oklch(49% 0.0000 89.88)",
+          "oklch(61% 0.0000 89.88)",
+          "oklch(72% 0.0000 89.88)",
+          "oklch(84% 0.0000 89.88)",
+          "oklch(95% 0.0000 89.88)"
+        ]
+      },
+      "code-text": {
+        "role": "neutral",
+        "displayName": "Code Text",
+        "tonalRamp": [
+          "oklch(15% 0.0019 241.67)",
+          "oklch(26% 0.0038 241.67)",
+          "oklch(38% 0.0061 241.67)",
+          "oklch(49% 0.0076 241.67)",
+          "oklch(61% 0.0076 241.67)",
+          "oklch(72% 0.0061 241.67)",
+          "oklch(84% 0.0038 241.67)",
+          "oklch(95% 0.0011 241.67)"
+        ]
+      },
+      "code-muted": {
+        "role": "neutral",
+        "displayName": "Code Muted",
+        "tonalRamp": [
+          "oklch(15% 0.0056 239.49)",
+          "oklch(26% 0.0112 239.49)",
+          "oklch(38% 0.0180 239.49)",
+          "oklch(49% 0.0225 239.49)",
+          "oklch(61% 0.0225 239.49)",
+          "oklch(72% 0.0180 239.49)",
+          "oklch(84% 0.0112 239.49)",
+          "oklch(95% 0.0034 239.49)"
+        ]
+      },
+      "missing-surface": {
+        "role": "secondary",
+        "displayName": "Missing Surface",
+        "tonalRamp": [
+          "oklch(15% 0.0027 39.44)",
+          "oklch(26% 0.0053 39.44)",
+          "oklch(38% 0.0085 39.44)",
+          "oklch(49% 0.0106 39.44)",
+          "oklch(61% 0.0106 39.44)",
+          "oklch(72% 0.0085 39.44)",
+          "oklch(84% 0.0053 39.44)",
+          "oklch(95% 0.0016 39.44)"
+        ]
+      },
+      "missing-ink": {
+        "role": "secondary",
+        "displayName": "Missing Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0273 27.79)",
+          "oklch(26% 0.0545 27.79)",
+          "oklch(38% 0.0872 27.79)",
+          "oklch(49% 0.1090 27.79)",
+          "oklch(61% 0.1090 27.79)",
+          "oklch(72% 0.0872 27.79)",
+          "oklch(84% 0.0545 27.79)",
+          "oklch(95% 0.0164 27.79)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Broad proposition",
+        "purpose": "Homepage headline; separate mobile sizing is recorded in DESIGN.md."
+      },
+      "body": {
+        "displayName": "Reading text",
+        "purpose": "Self-hosted Manrope website body."
+      },
+      "export": {
+        "displayName": "Portable SVG identity",
+        "purpose": "Arial/Helvetica README banner name; intentionally separate from website font loading."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "action-background",
+        "value": "background 0.2s",
+        "purpose": "Primary button hover; disabled for reduced motion."
+      },
+      {
+        "name": "input-packets",
+        "value": "signal-travel 5s linear infinite",
+        "purpose": "Concept signal packets on exact SVG routes."
+      },
+      {
+        "name": "output-packets",
+        "value": "signal-travel 4s linear infinite",
+        "purpose": "Desktop output packet loop."
+      },
+      {
+        "name": "signal-end-offset",
+        "value": "-880",
+        "purpose": "Final stroke dash offset in the signal-travel keyframe."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "intermediate",
+        "value": "1050px"
+      },
+      {
+        "name": "mobile",
+        "value": "720px"
+      },
+      {
+        "name": "narrow",
+        "value": "380px"
+      }
+    ],
+    "focus": {
+      "value": "2px solid var(--result); outline-offset: 5px",
+      "purpose": "Keyboard-visible focus on buttons, links and tabindex targets."
+    },
+    "motionAccessibility": {
+      "pause": "User pause state retained; IntersectionObserver and document visibility also suspend packet animations.",
+      "reducedMotion": "Remove animations and transitions, hide packets, disable smooth scroll; disabled Reduced motion indicator."
+    },
+    "previewNotes": "Tonal ramps are synthesized OKLCH panel previews, not additional production palette tokens. Component snippets are static specimens with CSS hover/focus states; docs/site.js owns application interactions. CSS variables use implementation names and literal fallbacks."
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "description": "Slate action with inline arrow.",
+      "html": "<a class=\"ds-primary\" href=\"#quickstart\">Run the quick start<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg></a>",
+      "css": ".ds-primary{font-family:Manrope,sans-serif;display:inline-flex;align-items:center;gap:26px;padding:15px 21px;border-radius:4px;background:var(--accent,#43596b);color:white;font-size:14px;text-decoration:none;transition:background .2s}.ds-primary:hover{background:var(--accent-hover,#2d4151);color:white}.ds-primary:focus-visible{outline:2px solid var(--result,#a3483d);outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-primary{transition:none}}",
+      "refersTo": "button-primary"
+    },
+    {
+      "name": "Text action",
+      "kind": "button",
+      "description": "Underlined source or secondary navigation action.",
+      "html": "<a class=\"ds-text\" href=\"#package\">Inspect the package format<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg></a>",
+      "css": ".ds-text{font-family:Manrope,sans-serif;display:inline-flex;align-items:center;gap:14px;color:var(--ink,#222a30);font-size:14px;font-weight:600;text-underline-offset:5px}.ds-text:hover{color:var(--accent-hover,#2d4151)}.ds-text:focus-visible{outline:2px solid var(--result,#a3483d);outline-offset:5px}"
+    },
+    {
+      "name": "Motion control",
+      "kind": "button",
+      "description": "Outlined playback control; the live site supplies the motion controller.",
+      "html": "<button class=\"ds-motion\" type=\"button\" aria-pressed=\"false\">Pause signals</button>",
+      "css": ".ds-motion{font-family:Manrope,sans-serif;background:transparent;color:var(--accent,#43596b);border:1px solid #aab7c2;padding:8px 12px;border-radius:4px;min-height:36px;font-size:12px;cursor:pointer}.ds-motion:hover{background:var(--surface,#edf0f2)}.ds-motion:focus-visible{outline:2px solid var(--result,#a3483d);outline-offset:5px}",
+      "refersTo": "button-motion"
+    },
+    {
+      "name": "Input availability",
+      "kind": "button",
+      "description": "Present and Missing specimens; live toggles also update the mask, route and status.",
+      "html": "<div class=\"ds-inputs\"><button class=\"ds-input\" aria-pressed=\"true\">Present</button><button class=\"ds-input\" aria-pressed=\"false\">Missing</button></div>",
+      "css": ".ds-inputs{display:flex;gap:12px}.ds-input{font-family:Manrope,sans-serif;min-width:88px;min-height:44px;border:1px solid #bdc9d2;background:var(--surface,#edf0f2);color:var(--accent,#43596b);border-radius:4px;font-size:12px;cursor:pointer}.ds-input[aria-pressed=\"false\"]{background:#f2e9e6;color:#8f4038;border-color:#ddc8c2}.ds-input:hover{border-color:var(--accent,#43596b)}.ds-input:focus-visible{outline:2px solid var(--result,#a3483d);outline-offset:5px}",
+      "refersTo": "button-present"
+    },
+    {
+      "name": "Identity navigation",
+      "kind": "nav",
+      "description": "Junction and wordmark with quiet documentation links.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Example navigation\"><a class=\"ds-brand\" href=\"#home\"><svg viewBox=\"0 0 64 64\" width=\"29\" height=\"29\" fill=\"none\" aria-hidden=\"true\"><g stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 15h12c17 0 9 34 26 34h12\"/><path d=\"M7 49h12c17 0 9-34 26-34h12\"/><path d=\"M7 32h18m14 0h18\"/></g><circle cx=\"32\" cy=\"32\" r=\"7\" fill=\"#f8f8f5\" stroke=\"currentColor\" stroke-width=\"3\"/></svg>Ambit</a><div class=\"ds-links\"><a href=\"#docs\">Docs</a><a href=\"#approach\">Approach</a><a href=\"#faq\">FAQ</a></div></nav>",
+      "css": ".ds-nav{font-family:Manrope,sans-serif;display:flex;align-items:center;gap:34px;min-height:96px;border-bottom:1px solid var(--line,#d8dde0);color:var(--ink,#222a30)}.ds-brand{display:flex;align-items:center;gap:14px;font-size:25px;font-weight:650;letter-spacing:-.035em}.ds-brand svg{color:var(--accent,#43596b)}.ds-nav a{color:inherit;text-decoration:none}.ds-links{display:flex;gap:30px;margin-left:auto;font-size:14px}.ds-nav a:hover{color:var(--accent-hover,#2d4151)}.ds-nav a:focus-visible{outline:2px solid var(--result,#a3483d);outline-offset:5px}"
+    },
+    {
+      "name": "Package container",
+      "kind": "card",
+      "description": "Pale slate artifact inventory with thin divided rows.",
+      "html": "<section class=\"ds-package\"><div class=\"ds-package-top\">Model package <code>format 0.2</code></div><h3>Your model.<br>Its complete contract.</h3><dl><div><dt>ONNX graph</dt><dd>Self-contained computation</dd></div><div><dt>Golden cases</dt><dd>Cross-language agreement</dd></div></dl><a href=\"#format\">Inspect the package format</a></section>",
+      "css": ".ds-package{font-family:Manrope,sans-serif;background:var(--surface,#edf0f2);color:var(--ink,#222a30);padding:28px 34px;border-radius:12px;max-width:500px}.ds-package-top{display:flex;justify-content:space-between;font-size:13px;color:var(--accent,#43596b)}.ds-package h3{font-size:25px;font-weight:500;line-height:1.3;letter-spacing:-.025em;margin:35px 0}.ds-package dl{margin:0 0 24px}.ds-package dl div{display:flex;justify-content:space-between;gap:20px;border-top:1px solid #cbd3d8;padding:14px 0;font-size:13px}.ds-package dt{font-weight:600}.ds-package dd{margin:0;color:var(--muted,#616b73);text-align:right}.ds-package a{font-size:12px;font-weight:600;color:inherit;text-underline-offset:5px}.ds-package a:hover{color:var(--accent-hover,#2d4151)}.ds-package a:focus-visible{outline:2px solid var(--result,#a3483d);outline-offset:5px}",
+      "refersTo": "package"
+    },
+    {
+      "name": "Native terminal",
+      "kind": "custom",
+      "description": "Dark code surface with selected tab and copy action; live site implements keyboard selection and copying.",
+      "html": "<section class=\"ds-terminal\"><div class=\"ds-code-head\"><div role=\"tablist\" aria-label=\"Native integration specimen\"><button role=\"tab\" aria-selected=\"true\">CLI</button><button role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">C++</button><button role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">HTTP</button></div><button class=\"ds-copy\">Copy code</button></div><pre tabindex=\"0\"><code>./build/ambit validate artifacts/classification</code></pre><footer>Native execution; build the Runtime first.</footer></section>",
+      "css": ".ds-terminal{font-family:Manrope,sans-serif;background:var(--deep,#232e38);color:#e8edf1;border-radius:12px;overflow:hidden;max-width:650px}.ds-code-head{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:15px 20px;border-bottom:1px solid #495864}.ds-code-head [role=\"tablist\"]{display:flex;gap:5px}.ds-code-head button{font-family:Manrope,sans-serif;color:#bccbd6;background:transparent;font-size:12px;border:0;border-radius:4px;min-height:40px;padding:8px 14px;cursor:pointer}.ds-code-head button[aria-selected=\"true\"]{color:white;background:var(--accent,#43596b)}.ds-code-head button:hover{background:#354552;color:white}.ds-code-head .ds-copy{border:1px solid #687e8e;min-height:34px;padding:5px 10px}.ds-code-head button:focus-visible{outline:2px solid var(--result,#a3483d);outline-offset:5px}.ds-terminal pre{overflow:auto;margin:0;padding:28px 24px;font:12px/1.9 ui-monospace,SFMono-Regular,Consolas,monospace}.ds-terminal pre:focus-visible{outline:2px solid var(--result,#a3483d);outline-offset:5px}.ds-terminal footer{border-top:1px solid #495864;padding:17px 24px;font-size:11px;color:#bccbd6}",
+      "refersTo": "terminal"
+    },
+    {
+      "name": "Signal junction",
+      "kind": "custom",
+      "description": "Binding identity geometry, shared by website and portable exports.",
+      "html": "<div class=\"ds-mark\"><svg viewBox=\"0 0 64 64\" width=\"29\" height=\"29\" fill=\"none\" aria-hidden=\"true\"><g stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 15h12c17 0 9 34 26 34h12\"/><path d=\"M7 49h12c17 0 9-34 26-34h12\"/><path d=\"M7 32h18m14 0h18\"/></g><circle cx=\"32\" cy=\"32\" r=\"7\" fill=\"#f8f8f5\" stroke=\"currentColor\" stroke-width=\"3\"/></svg></div>",
+      "css": ".ds-mark{color:var(--accent,#43596b);padding:20px;background:var(--paper,#f8f8f5);display:inline-flex}.ds-mark svg{width:64px;height:64px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Many signals, one native path",
+    "overview": "Ambit extends the established Kerneloom family: quiet porcelain surfaces, graphite text, low-saturation slate controls and restrained warm-red emphasis. The shared palette and typographic character establish the relationship; Ambit's signal junction, package boundaries and native execution paths give it a distinct identity. The direction is code-led, as recorded in `artifacts/ambit-visual-direction.md`.\n\nThe visual language makes a technical handoff legible. Thin routes converge on a contained Runtime, while generous whitespace separates explanation from executable examples. Website typography is self-hosted Manrope. GitHub illustrations use portable Arial/Helvetica text and the sibling banner's export-paper surface. The homepage is an introduction; documentation and README prioritize reading. Product capability and limitation claims belong in `PRODUCT.md` and source documentation, not in decorative evidence.",
+    "keyCharacteristics": [
+      "Shared porcelain, graphite and slate family with restrained warm-red emphasis.",
+      "A signal-junction mark and explicit input \u2192 Runtime \u2192 output geometry.",
+      "Broad horizontal compositions that become readable vertical flows on mobile.",
+      "Flat surfaces, thin dividers, small control corners and generous section spacing.",
+      "Accessible, pausable concept motion with textual states and usable code examples."
+    ],
+    "rules": [],
+    "dos": [
+      "**Do** preserve the exact shared family palette and self-hosted Manrope on the website.",
+      "**Do** use Ambit's junction, explicit package boundaries and native execution routes to express its identity.",
+      "**Do** retain readable mobile labels, local code/table scrolling and access to every canonical route.",
+      "**Do** pair every availability state with text and preserve keyboard, focus and reduced-motion behavior.",
+      "**Do** keep concept illustrations and engineering evidence visibly scoped to what they demonstrate.",
+      "**Do** preserve the intentional Arial/Helvetica and export-paper treatment in portable README SVGs."
+    ],
+    "donts": [
+      "**Don't** copy Kerneloom's split text-and-art hero, woven hourglass or benchmark atlas into Ambit.",
+      "**Don't** add neon accents, glossy surfaces, decorative gradients, shadows or magazine imagery.",
+      "**Don't** present the mask demo or moving packets as actual inference, clock alignment or accuracy evidence.",
+      "**Don't** remove the footer's Approach, FAQ and documentation links when simplifying mobile navigation.",
+      "**Don't** confuse this root visual specification with the architecture in `docs/design.md`."
+    ]
+  }
+}

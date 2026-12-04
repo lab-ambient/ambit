@@ -14,3 +14,7 @@ dist/
 *.so
 *.dylib
 test-results.xml
+node_modules/
+.impeccable/review/
+web-tests/test-results/
+web-tests/playwright-report/

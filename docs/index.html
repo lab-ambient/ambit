@@ -1,13 +1,959 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ambit — Multimodal AI SDK &amp; Native C++ Inference | Lab Ambient</title><meta name="description" content="Train multimodal fusion models in Python, export validated ONNX packages, and run them in C++. Open-source Apache-2.0 toolkit by Lab Ambient; experimental alpha."><link rel="canonical" href="https://lab-ambient.github.io/ambit/"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:title" content="Ambit — Multimodal AI SDK &amp; Native C++ Inference | Lab Ambient"><meta property="og:description" content="Train multimodal fusion models in Python, export validated ONNX packages, and run them in C++. Open-source Apache-2.0 toolkit by Lab Ambient; experimental alpha."><meta property="og:url" content="https://lab-ambient.github.io/ambit/"><meta property="og:image" content="https://lab-ambient.github.io/ambit/assets/ambit-banner.png"><meta property="og:image:width" content="2172"><meta property="og:image:height" content="724"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://lab-ambient.github.io/ambit/assets/ambit-banner.png"><link rel="preload" href="assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="site.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Ambit", "description": "Train multimodal fusion models in Python, export validated ONNX packages, and run them in C++. Open-source Apache-2.0 toolkit by Lab Ambient; experimental alpha.", "url": "https://lab-ambient.github.io/ambit/", "codeRepository": "https://github.com/lab-ambient/ambit", "programmingLanguage": ["Python", "C++"], "license": "https://github.com/lab-ambient/ambit/blob/main/LICENSE", "author": {"@type": "Organization", "name": "Lab Ambient", "url": "https://github.com/lab-ambient"}, "runtimePlatform": "ONNX Runtime CPU", "developmentStatus": "Experimental alpha"}</script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><nav aria-label="Main navigation"><a class="brand" href="./" aria-label="Ambit home">ambit<span class="brand-divider"></span><small>Lab Ambient</small></a><div class="nav-links"><a href="guide.html">Documentation</a><a href="compare.html">Approach</a><a href="faq.html">FAQ</a></div><a class="nav-github" href="https://github.com/lab-ambient/ambit">GitHub <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5"/></svg></a></nav></header><main id="main" class="home-main">
-<section class="hero"><div class="hero-copy"><h1>Different signals.<br><span>One shared</span><br>understanding.</h1><p>A toolkit for multimodal model development.<br>Train in Python. Package with confidence.<br>Run natively in C++.</p><div class="actions"><a class="primary" href="guide.html">Start building <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5"/></svg></a><a class="text-link" href="#workflow">Explore Ambit <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5"/></svg></a></div><div class="hero-status"><span class="status-dot"></span>Open source · Experimental alpha</div></div><figure class="hero-art"><img src="assets/fusion-sculpture.png" alt="Fine sage, ivory and blue-gray ribbons converging into a continuous sculptural loop" width="1536" height="1024" fetchpriority="high"><figcaption><span>Independent inputs.</span><span>A shared representation.</span></figcaption></figure></section>
-<div class="spec-strip"><span>Built on open foundations</span><div>PyTorch <i>/</i> ONNX Runtime <i>/</i> C++17</div><a href="https://github.com/lab-ambient/ambit/blob/main/LICENSE">Apache-2.0 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
-<section id="workflow" class="workflow"><div class="section-intro"><h2>From model<br>to application.</h2><p>The handoff matters as much as the model. Ambit brings fusion, export and native execution into one explicit, testable workflow.</p></div><div class="pipeline"><article><div class="stage-label">Python SDK <span>01</span></div><h3>Bring your<br>representations.</h3><p>Train with pooled concatenation, quality gating or latent cross-attention. Your encoders and task heads stay yours.</p><div class="tokens" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div></article><article><div class="stage-label">Model package <span>02</span></div><h3>Make the<br>contract explicit.</h3><p>A self-contained ONNX graph, tensor schemas, artifact hashes and golden cases. A shared reference for both teams.</p><div class="package-files"><code>pipeline.onnx</code><code>manifest.json</code><code>validation cases</code></div></article><article><div class="stage-label">Native Runtime <span>03</span></div><h3>Take it into<br>your application.</h3><p>Execute through C++, the CLI or a local API. Classification and regression use the same Runtime. No Python on the inference path.</p><div class="runtime-signature"><span class="status-dot"></span><code>onnxruntime-cpu</code></div></article></div></section>
-<section class="contract-section"><div class="contract-copy"><h2>Missing is<br>meaningful.</h2><p>A missing input should never quietly become a plausible answer. Explicit masks carry validity through the supplied fusion components.</p><p>When all inputs are absent, the Runtime reports <code>unavailable</code>. Accuracy with partial inputs still requires training and evaluation.</p><a class="text-link" href="https://github.com/lab-ambient/ambit/blob/main/docs/model-package.md">Read the package contract <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5"/></svg></a></div><div class="contract-demo"><div class="demo-top"><span>Input availability</span><span class="demo-caption">Interactive contract illustration</span></div><div class="signal-row"><span>Input A</span><div class="signal-line" aria-hidden="true"></div><button class="signal-toggle" type="button" aria-pressed="true" data-input="a">Present</button></div><div class="signal-row"><span>Input B</span><div class="signal-line" aria-hidden="true"></div><button class="signal-toggle" type="button" aria-pressed="true" data-input="b">Present</button></div><div class="output-row" aria-live="polite"><div><span>Output status</span><strong id="demo-status">valid</strong></div><code id="demo-valid">valid: true</code></div><p class="demo-note">Toggle the inputs to explore validity. This illustrates the contract; no model is executed in your browser.</p></div></section>
-<section class="build-section"><div><h2>Start with<br>something runnable.</h2><p>Train two small synthetic models, export their packages, and validate both with the same native executable.</p><a class="primary" href="guide.html">Follow the quick start <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5"/></svg></a></div><div class="code-panel"><div class="code-header"><span>Validate. Then run.</span><button type="button" id="copy-command">Copy commands</button></div><pre><code id="commands"><span class="code-comment"># After building the Runtime</span>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Ambit — Multimodal AI SDK &amp; Native C++ Inference | Lab Ambient
+    </title>
+    <meta
+      name="description"
+      content="Train multimodal fusion models in Python, export validated ONNX packages, and run them in C++. Open-source Apache-2.0 toolkit by Lab Ambient; experimental alpha."
+    />
+    <link rel="canonical" href="https://lab-ambient.github.io/ambit/" />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Ambit — Multimodal AI SDK &amp; Native C++ Inference | Lab Ambient"
+    />
+    <meta
+      property="og:description"
+      content="Train multimodal fusion models in Python, export validated ONNX packages, and run them in C++. Open-source Apache-2.0 toolkit by Lab Ambient; experimental alpha."
+    />
+    <meta property="og:url" content="https://lab-ambient.github.io/ambit/" />
+    <meta
+      property="og:image"
+      content="https://lab-ambient.github.io/ambit/assets/ambit-social.png"
+    />
+    <meta property="og:image:width" content="1440" />
+    <meta property="og:image:height" content="430" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://lab-ambient.github.io/ambit/assets/ambit-social.png"
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/manrope.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="site.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "Ambit",
+        "description": "Train multimodal fusion models in Python, export validated ONNX packages, and run them in C++. Open-source Apache-2.0 toolkit by Lab Ambient; experimental alpha.",
+        "url": "https://lab-ambient.github.io/ambit/",
+        "codeRepository": "https://github.com/lab-ambient/ambit",
+        "programmingLanguage": ["Python", "C++"],
+        "license": "https://github.com/lab-ambient/ambit/blob/main/LICENSE",
+        "author": {
+          "@type": "Organization",
+          "name": "Lab Ambient",
+          "url": "https://github.com/lab-ambient"
+        },
+        "runtimePlatform": "ONNX Runtime CPU",
+        "developmentStatus": "Experimental alpha"
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="assets/ambit-favicon.svg" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="assets/favicon-32.png"
+    />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f8f8f5" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="./" aria-label="Ambit home"
+          ><img
+            class="brand-mark"
+            src="assets/ambit-mark.svg"
+            alt=""
+            width="29"
+            height="29"
+          />Ambit</a
+        >
+        <div class="nav-links">
+          <a href="guide.html">Docs</a><a href="compare.html">Approach</a
+          ><a href="faq.html">FAQ</a>
+        </div>
+        <a class="nav-github" href="https://github.com/lab-ambient/ambit"
+          >GitHub
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M5 12h14M13 6l6 6-6 6"
+              stroke="currentColor"
+              stroke-width="1.5"
+            /></svg
+        ></a>
+      </nav>
+    </header>
+    <main id="main" class="home-main">
+      <section class="hero">
+        <div class="hero-heading">
+          <h1>Many signals.<br /><span>One native runtime.</span></h1>
+          <div class="hero-intro">
+            <p>
+              Develop multimodal models in Python. Carry their contract into
+              C++. Keep your application in control.
+            </p>
+            <div class="actions">
+              <a class="primary" href="guide.html"
+                >Build with Ambit
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M5 12h14M13 6l6 6-6 6"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  /></svg></a
+              ><a class="text-link" href="https://github.com/lab-ambient/ambit"
+                >Explore the source</a
+              >
+            </div>
+            <p class="hero-status">Open source · Experimental alpha</p>
+          </div>
+        </div>
+        <figure class="flow-figure" data-motion="running">
+          <svg
+            class="signal-field"
+            viewBox="0 0 1120 340"
+            role="img"
+            aria-labelledby="flow-title flow-desc"
+          >
+            <title id="flow-title">
+              Multiple inputs, one native inference path
+            </title>
+            <desc id="flow-desc">
+              Caller-prealigned input tensors and explicit validity masks enter
+              a native runtime bound to an ONNX package. The output contains
+              tensors and per-sample status. Animated paths are a concept
+              illustration.
+            </desc>
+            <g fill="none" stroke-width="1.2">
+              <path class="route" d="M 110 67 C 280 67,300 143,470 143" />
+              <path
+                class="packet"
+                style="--delay: -0s"
+                d="M 110 67 C 280 67,300 143,470 143"
+              />
+              <path class="route" d="M 110 74 C 280 74,300 152,470 152" />
+              <path
+                class="packet"
+                style="--delay: -0.32s"
+                d="M 110 74 C 280 74,300 152,470 152"
+              />
+              <path class="route" d="M 110 81 C 280 81,300 161,470 161" />
+              <path
+                class="packet"
+                style="--delay: -0.64s"
+                d="M 110 81 C 280 81,300 161,470 161"
+              />
+              <path class="route" d="M 110 88 C 280 88,300 170,470 170" />
+              <path
+                class="packet"
+                style="--delay: -0.96s"
+                d="M 110 88 C 280 88,300 170,470 170"
+              />
+              <path class="route" d="M 110 95 C 280 95,300 179,470 179" />
+              <path
+                class="packet"
+                style="--delay: -1.28s"
+                d="M 110 95 C 280 95,300 179,470 179"
+              />
+              <path class="route" d="M 110 102 C 280 102,300 188,470 188" />
+              <path
+                class="packet"
+                style="--delay: -1.6s"
+                d="M 110 102 C 280 102,300 188,470 188"
+              />
+              <path class="route" d="M 110 109 C 280 109,300 197,470 197" />
+              <path
+                class="packet"
+                style="--delay: -1.92s"
+                d="M 110 109 C 280 109,300 197,470 197"
+              />
+              <path class="route" d="M 110 149 C 280 149,300 143,470 143" />
+              <path
+                class="packet"
+                style="--delay: -1.1s"
+                d="M 110 149 C 280 149,300 143,470 143"
+              />
+              <path class="route" d="M 110 156 C 280 156,300 152,470 152" />
+              <path
+                class="packet"
+                style="--delay: -1.4200000000000002s"
+                d="M 110 156 C 280 156,300 152,470 152"
+              />
+              <path class="route" d="M 110 163 C 280 163,300 161,470 161" />
+              <path
+                class="packet"
+                style="--delay: -1.7400000000000002s"
+                d="M 110 163 C 280 163,300 161,470 161"
+              />
+              <path class="route" d="M 110 170 C 280 170,300 170,470 170" />
+              <path
+                class="packet"
+                style="--delay: -2.06s"
+                d="M 110 170 C 280 170,300 170,470 170"
+              />
+              <path class="route" d="M 110 177 C 280 177,300 179,470 179" />
+              <path
+                class="packet"
+                style="--delay: -2.38s"
+                d="M 110 177 C 280 177,300 179,470 179"
+              />
+              <path class="route" d="M 110 184 C 280 184,300 188,470 188" />
+              <path
+                class="packet"
+                style="--delay: -2.7s"
+                d="M 110 184 C 280 184,300 188,470 188"
+              />
+              <path class="route" d="M 110 191 C 280 191,300 197,470 197" />
+              <path
+                class="packet"
+                style="--delay: -3.02s"
+                d="M 110 191 C 280 191,300 197,470 197"
+              />
+              <path class="route" d="M 110 231 C 280 231,300 143,470 143" />
+              <path
+                class="packet"
+                style="--delay: -2.2s"
+                d="M 110 231 C 280 231,300 143,470 143"
+              />
+              <path class="route" d="M 110 238 C 280 238,300 152,470 152" />
+              <path
+                class="packet"
+                style="--delay: -2.52s"
+                d="M 110 238 C 280 238,300 152,470 152"
+              />
+              <path class="route" d="M 110 245 C 280 245,300 161,470 161" />
+              <path
+                class="packet"
+                style="--delay: -2.8400000000000003s"
+                d="M 110 245 C 280 245,300 161,470 161"
+              />
+              <path class="route" d="M 110 252 C 280 252,300 170,470 170" />
+              <path
+                class="packet"
+                style="--delay: -3.16s"
+                d="M 110 252 C 280 252,300 170,470 170"
+              />
+              <path class="route" d="M 110 259 C 280 259,300 179,470 179" />
+              <path
+                class="packet"
+                style="--delay: -3.4800000000000004s"
+                d="M 110 259 C 280 259,300 179,470 179"
+              />
+              <path class="route" d="M 110 266 C 280 266,300 188,470 188" />
+              <path
+                class="packet"
+                style="--delay: -3.8000000000000003s"
+                d="M 110 266 C 280 266,300 188,470 188"
+              />
+              <path class="route" d="M 110 273 C 280 273,300 197,470 197" />
+              <path
+                class="packet"
+                style="--delay: -4.12s"
+                d="M 110 273 C 280 273,300 197,470 197"
+              />
+              <path class="route" d="M 660 134 C 775 134,760 102,900 102" />
+              <path
+                class="packet output-packet"
+                style="--delay: -0s"
+                d="M 660 134 C 775 134,760 102,900 102"
+              />
+              <path class="route" d="M 660 143 C 775 143,760 119,900 119" />
+              <path
+                class="packet output-packet"
+                style="--delay: -0.29s"
+                d="M 660 143 C 775 143,760 119,900 119"
+              />
+              <path class="route" d="M 660 152 C 775 152,760 136,900 136" />
+              <path
+                class="packet output-packet"
+                style="--delay: -0.58s"
+                d="M 660 152 C 775 152,760 136,900 136"
+              />
+              <path class="route" d="M 660 161 C 775 161,760 153,900 153" />
+              <path
+                class="packet output-packet"
+                style="--delay: -0.8699999999999999s"
+                d="M 660 161 C 775 161,760 153,900 153"
+              />
+              <path class="route" d="M 660 170 C 775 170,760 170,900 170" />
+              <path
+                class="packet output-packet"
+                style="--delay: -1.16s"
+                d="M 660 170 C 775 170,760 170,900 170"
+              />
+              <path class="route" d="M 660 179 C 775 179,760 187,900 187" />
+              <path
+                class="packet output-packet"
+                style="--delay: -1.45s"
+                d="M 660 179 C 775 179,760 187,900 187"
+              />
+              <path class="route" d="M 660 188 C 775 188,760 204,900 204" />
+              <path
+                class="packet output-packet"
+                style="--delay: -1.7399999999999998s"
+                d="M 660 188 C 775 188,760 204,900 204"
+              />
+              <path class="route" d="M 660 197 C 775 197,760 221,900 221" />
+              <path
+                class="packet output-packet"
+                style="--delay: -2.03s"
+                d="M 660 197 C 775 197,760 221,900 221"
+              />
+              <path class="route" d="M 660 206 C 775 206,760 238,900 238" />
+              <path
+                class="packet output-packet"
+                style="--delay: -2.32s"
+                d="M 660 206 C 775 206,760 238,900 238"
+              />
+            </g>
+            <g class="input-labels">
+              <text x="15" y="65">Input A</text>
+              <text x="15" y="147">Input B</text>
+              <text x="15" y="229">Validity</text>
+            </g>
+            <g fill="#43596b">
+              <circle cx="110" cy="88" r="4" />
+              <circle cx="110" cy="170" r="4" />
+              <circle cx="110" cy="252" r="4" />
+            </g>
+            <rect
+              class="runtime-outer"
+              x="452"
+              y="74"
+              width="226"
+              height="192"
+              rx="13"
+            />
+            <rect
+              class="runtime-inner"
+              x="470"
+              y="92"
+              width="190"
+              height="156"
+              rx="7"
+            />
+            <text class="runtime-title" x="565" y="157" text-anchor="middle">
+              Ambit
+            </text>
+            <text class="runtime-sub" x="565" y="187" text-anchor="middle">
+              Native Runtime
+            </text>
+            <text
+              class="runtime-sub small"
+              x="565"
+              y="217"
+              text-anchor="middle"
+            >
+              ONNX Runtime CPU
+            </text>
+            <path
+              d="M565 34V73M565 267V298"
+              stroke="#95a3ae"
+              stroke-dasharray="3 5"
+            />
+            <text class="package-label" x="565" y="24" text-anchor="middle">
+              Your validated model package
+            </text>
+            <text class="package-label" x="565" y="322" text-anchor="middle">
+              C++ · CLI · local HTTP
+            </text>
+            <g class="result-labels">
+              <text x="924" y="143">Output tensors</text>
+              <text x="924" y="177">Per-sample status</text>
+              <text x="924" y="211">Manifest hash</text>
+            </g>
+            <g fill="#a3483d">
+              <circle cx="901" cy="139" r="4" />
+              <circle cx="901" cy="173" r="4" />
+              <circle cx="901" cy="207" r="4" />
+            </g></svg
+          ><svg
+            class="signal-field-mobile"
+            viewBox="0 0 360 350"
+            role="img"
+            aria-label="Prealigned inputs and validity enter the native runtime; output tensors and status leave it"
+          >
+            <g
+              fill="#43596b"
+              font-family="Manrope, sans-serif"
+              font-size="13"
+              text-anchor="middle"
+            >
+              <text x="60" y="22">Input A</text>
+              <text x="180" y="22">Input B</text>
+              <text x="300" y="22">Validity</text>
+            </g>
+            <g fill="none" stroke-width="1.2">
+              <path class="route" d="M44 43 C44 95,154 75,154 122" />
+              <path
+                class="packet"
+                style="--delay: -0s"
+                d="M44 43 C44 95,154 75,154 122"
+              />
+              <path class="route" d="M52 43 C52 95,167 75,167 122" />
+              <path
+                class="packet"
+                style="--delay: -0.3s"
+                d="M52 43 C52 95,167 75,167 122"
+              />
+              <path class="route" d="M60 43 C60 95,180 75,180 122" />
+              <path
+                class="packet"
+                style="--delay: -0.6s"
+                d="M60 43 C60 95,180 75,180 122"
+              />
+              <path class="route" d="M68 43 C68 95,193 75,193 122" />
+              <path
+                class="packet"
+                style="--delay: -0.8999999999999999s"
+                d="M68 43 C68 95,193 75,193 122"
+              />
+              <path class="route" d="M76 43 C76 95,206 75,206 122" />
+              <path
+                class="packet"
+                style="--delay: -1.2s"
+                d="M76 43 C76 95,206 75,206 122"
+              />
+              <path class="route" d="M164 43 C164 95,154 75,154 122" />
+              <path
+                class="packet"
+                style="--delay: -1s"
+                d="M164 43 C164 95,154 75,154 122"
+              />
+              <path class="route" d="M172 43 C172 95,167 75,167 122" />
+              <path
+                class="packet"
+                style="--delay: -1.3s"
+                d="M172 43 C172 95,167 75,167 122"
+              />
+              <path class="route" d="M180 43 C180 95,180 75,180 122" />
+              <path
+                class="packet"
+                style="--delay: -1.6s"
+                d="M180 43 C180 95,180 75,180 122"
+              />
+              <path class="route" d="M188 43 C188 95,193 75,193 122" />
+              <path
+                class="packet"
+                style="--delay: -1.9s"
+                d="M188 43 C188 95,193 75,193 122"
+              />
+              <path class="route" d="M196 43 C196 95,206 75,206 122" />
+              <path
+                class="packet"
+                style="--delay: -2.2s"
+                d="M196 43 C196 95,206 75,206 122"
+              />
+              <path class="route" d="M284 43 C284 95,154 75,154 122" />
+              <path
+                class="packet"
+                style="--delay: -2s"
+                d="M284 43 C284 95,154 75,154 122"
+              />
+              <path class="route" d="M292 43 C292 95,167 75,167 122" />
+              <path
+                class="packet"
+                style="--delay: -2.3s"
+                d="M292 43 C292 95,167 75,167 122"
+              />
+              <path class="route" d="M300 43 C300 95,180 75,180 122" />
+              <path
+                class="packet"
+                style="--delay: -2.6s"
+                d="M300 43 C300 95,180 75,180 122"
+              />
+              <path class="route" d="M308 43 C308 95,193 75,193 122" />
+              <path
+                class="packet"
+                style="--delay: -2.9s"
+                d="M308 43 C308 95,193 75,193 122"
+              />
+              <path class="route" d="M316 43 C316 95,206 75,206 122" />
+              <path
+                class="packet"
+                style="--delay: -3.2s"
+                d="M316 43 C316 95,206 75,206 122"
+              />
+            </g>
+            <rect
+              x="83"
+              y="117"
+              width="194"
+              height="128"
+              rx="12"
+              fill="#edf0f2"
+              stroke="#d8dde0"
+            />
+            <rect
+              x="94"
+              y="128"
+              width="172"
+              height="106"
+              rx="6"
+              fill="#232e38"
+            />
+            <g font-family="Manrope, sans-serif" text-anchor="middle">
+              <text x="180" y="167" fill="#f8f8f5" font-size="29">Ambit</text>
+              <text x="180" y="193" fill="#d3dce3" font-size="13">
+                Native Runtime
+              </text>
+              <text x="180" y="216" fill="#b2c0ca" font-size="11">
+                ONNX Runtime CPU
+              </text>
+            </g>
+            <path
+              d="M180 245V287M85 287H275M85 287V306M275 287V306"
+              fill="none"
+              stroke="#95a3ae"
+            />
+            <circle cx="85" cy="306" r="4" fill="#a3483d" />
+            <circle cx="275" cy="306" r="4" fill="#a3483d" />
+            <g
+              fill="#43596b"
+              font-family="Manrope,sans-serif"
+              font-size="13"
+              text-anchor="middle"
+            >
+              <text x="85" y="335">Output tensors</text>
+              <text x="275" y="335">Explicit status</text>
+            </g>
+          </svg>
+          <figcaption>
+            <span>Prealigned inputs → native execution → explicit outputs</span
+            ><button class="motion-toggle" type="button" aria-pressed="false">
+              Pause signals
+            </button>
+          </figcaption>
+          <p class="figure-note">
+            Concept illustration. No model executes in the browser.
+          </p>
+        </figure>
+      </section>
+      <div class="definition">
+        <p>
+          <strong
+            >Ambit is a multimodal SDK, model-package contract and native
+            runtime.</strong
+          >
+          Train fusion models, export self-contained ONNX packages, and validate
+          the handoff before integration.
+        </p>
+        <span>By Lab Ambient</span>
+      </div>
+      <section class="workflow" id="workflow">
+        <div class="section-intro">
+          <h2>A contract that travels<br />with your model.</h2>
+          <p>
+            From development to deployment, the graph, its inputs and its
+            expected behavior stay together.
+          </p>
+        </div>
+        <div class="handoff">
+          <div class="handoff-description">
+            <article>
+              <span class="step">01 / Develop</span>
+              <h3>Bring your representations.</h3>
+              <p>
+                Concatenation, quality gating and latent cross-attention. Train
+                the fusion, keep your encoders and task heads.
+              </p>
+            </article>
+            <article>
+              <span class="step">02 / Package</span>
+              <h3>Make the handoff testable.</h3>
+              <p>
+                Export the graph, tensor schemas, SHA-256 records and reference
+                cases. Validate native results against the same expectations.
+              </p>
+            </article>
+            <article>
+              <span class="step">03 / Integrate</span>
+              <h3>Run where your application lives.</h3>
+              <p>
+                Use C++, the experimental C ABI, CLI or loopback API. The
+                inference process has no Python dependency.
+              </p>
+            </article>
+          </div>
+          <div class="package-view">
+            <div class="package-top">
+              <span>Model package</span><code>format 0.2</code>
+            </div>
+            <div class="package-core">
+              <svg viewBox="0 0 200 125" aria-hidden="true">
+                <g fill="none" stroke="#95a3ae">
+                  <path d="M12 31 100 5 188 31 100 57Z" />
+                  <path d="M12 52 100 26 188 52 100 78Z" />
+                  <path d="M12 73 100 47 188 73 100 99Z" />
+                  <path d="M12 94 100 68 188 94 100 120Z" />
+                </g>
+                <path
+                  d="M12 52 100 78 188 52"
+                  fill="none"
+                  stroke="#a3483d"
+                  stroke-width="2"
+                />
+              </svg>
+              <h3>Your model.<br />Its complete contract.</h3>
+            </div>
+            <dl class="file-list">
+              <div>
+                <dt>ONNX graph</dt>
+                <dd>Self-contained computation</dd>
+              </div>
+              <div>
+                <dt>Tensor schema</dt>
+                <dd>Names, shapes and dtypes</dd>
+              </div>
+              <div>
+                <dt>Artifact hashes</dt>
+                <dd>Package integrity</dd>
+              </div>
+              <div>
+                <dt>Golden cases</dt>
+                <dd>Cross-language agreement</dd>
+              </div>
+            </dl>
+            <a
+              class="text-link"
+              href="https://github.com/lab-ambient/ambit/blob/main/docs/model-package.md"
+              >Inspect the package format
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M5 12h14M13 6l6 6-6 6"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+      <section class="contract-section">
+        <div class="contract-copy">
+          <h2>Absence is<br />part of the input.</h2>
+          <p>
+            Validity masks keep missing modalities explicit. The supplied fusion
+            components mark all-empty inputs invalid; the Runtime reports
+            <code>unavailable</code>.
+          </p>
+          <p>
+            Partial inputs are not a promise of accuracy. Their quality still
+            depends on your model, training and evaluation.
+          </p>
+          <a class="text-link" href="faq.html"
+            >Understand the contract
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M5 12h14M13 6l6 6-6 6"
+                stroke="currentColor"
+                stroke-width="1.5"
+              /></svg
+          ></a>
+        </div>
+        <div class="contract-demo">
+          <div class="demo-top">
+            <span>Input availability</span
+            ><span class="demo-caption">Interactive illustration</span>
+          </div>
+          <div class="signal-row">
+            <span>Input A</span>
+            <div class="signal-line" aria-hidden="true"></div>
+            <button
+              class="signal-toggle"
+              type="button"
+              aria-label="Input A present"
+              aria-pressed="true"
+              data-input="a"
+            >
+              Present
+            </button>
+          </div>
+          <div class="signal-row">
+            <span>Input B</span>
+            <div class="signal-line" aria-hidden="true"></div>
+            <button
+              class="signal-toggle"
+              type="button"
+              aria-label="Input B present"
+              aria-pressed="true"
+              data-input="b"
+            >
+              Present
+            </button>
+          </div>
+          <div class="mask-view" aria-hidden="true">
+            <span>Validity mask</span><code id="mask-code">[true, true]</code>
+          </div>
+          <div class="output-row" aria-live="polite">
+            <div>
+              <span>Illustrated output status</span
+              ><strong id="demo-status">valid</strong>
+            </div>
+            <code id="demo-valid">valid: true</code>
+          </div>
+          <p class="demo-note">
+            Toggle either input. This demonstrates the supplied fusion
+            components’ validity behavior, not an inference result.
+          </p>
+        </div>
+      </section>
+      <section class="interfaces">
+        <div class="section-intro">
+          <h2>One runtime.<br />Your way in.</h2>
+          <p>
+            The model defines the task. The same executable runs classification
+            and regression, without application labels built into the framework.
+          </p>
+        </div>
+        <div class="integration-grid">
+          <div class="interface-copy">
+            <h3>Start with the CLI.<br />Embed when you’re ready.</h3>
+            <p>
+              These examples use the synthetic classification package produced
+              by the quick start.
+            </p>
+            <a class="text-link" href="guide.html"
+              >Build and export first
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M5 12h14M13 6l6 6-6 6"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                /></svg
+            ></a>
+            <p class="integration-boundary">
+              C++17 · ONNX Runtime CPU<br />Fixed shapes · Prealigned windows
+            </p>
+          </div>
+          <div class="code-panel">
+            <div class="code-header">
+              <div role="tablist" aria-label="Native integration examples">
+                <button
+                  role="tab"
+                  id="tab-cli"
+                  aria-controls="panel-cli"
+                  aria-selected="true"
+                  tabindex="0"
+                  data-tab="cli"
+                >
+                  CLI</button
+                ><button
+                  role="tab"
+                  id="tab-cpp"
+                  aria-controls="panel-cpp"
+                  aria-selected="false"
+                  tabindex="-1"
+                  data-tab="cpp"
+                >
+                  C++</button
+                ><button
+                  role="tab"
+                  id="tab-http"
+                  aria-controls="panel-http"
+                  aria-selected="false"
+                  tabindex="-1"
+                  data-tab="http"
+                >
+                  HTTP
+                </button>
+              </div>
+              <button type="button" id="copy-command">Copy code</button>
+            </div>
+            <div
+              id="panel-cli"
+              role="tabpanel"
+              aria-labelledby="tab-cli"
+              tabindex="0"
+            >
+              <pre
+                tabindex="0"
+                aria-label="Code example"
+              ><code># Validate the package’s reference cases
 ./build/ambit validate artifacts/classification
 
+# Run an input through the native backend
 ./build/ambit run artifacts/classification \
-  --input artifacts/classification/normal.request.json</code></pre><div class="code-footer"><span>Local execution</span><span>CPU · Fixed shapes · Prealigned windows</span></div><span class="copy-status" id="copy-status" role="status"></span></div></section>
-<section class="evidence-section"><h2>Small surface.<br>Visible evidence.</h2><div class="evidence-details"><p>At commit <a href="https://github.com/lab-ambient/ambit/commit/c2976a617ef736f98a6f6b8a403b9eabb55d4add">c2976a6</a>, 64 Python/conformance tests and 4 CTest cases passed on the verified Linux/macOS CI workflow, including installed-wheel export and native validation.</p><a class="text-link" href="https://github.com/lab-ambient/ambit/actions/runs/47200294399">Inspect the CI run <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5"/></svg></a><div class="boundary-note"><h3>An honest starting point.</h3><p>Ambit is an experimental alpha. Synthetic examples verify engineering behavior, not real-world sensing accuracy. Real paired-data benchmarks, automatic clock alignment and production serving remain on the roadmap.</p><a href="https://github.com/lab-ambient/ambit/blob/main/docs/roadmap.md">See implementation status</a></div></div></section>
-<section class="closing"><h2>Build what comes<br>between the signals.</h2><a href="https://github.com/lab-ambient/ambit" class="primary">Explore the source <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5"/></svg></a><div class="closing-links"><a href="compare.html">Compare approaches <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5"/></svg></a><a href="faq.html">Questions, answered <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5"/></svg></a></div></section>
-</main><footer class="site-footer"><a class="footer-brand" href="./">ambit</a><div><p>An open-source project by Lab Ambient.</p><p>Multimodal model development & native inference.</p></div><div class="footer-links"><a href="https://github.com/lab-ambient/ambit/tree/main/docs">Technical docs</a><a href="https://github.com/lab-ambient/ambit/issues">Issues</a><a href="https://github.com/lab-ambient/ambit/blob/main/SECURITY.md">Security</a><a href="sitemap.xml">Sitemap</a></div><p class="footer-bottom">Apache-2.0 · Experimental alpha<span>Updated December 3, 2026</span></p></footer><script src="site.js" defer></script></body></html>
+  --input artifacts/classification/normal.request.json</code></pre>
+            </div>
+            <div
+              id="panel-cpp"
+              role="tabpanel"
+              aria-labelledby="tab-cpp"
+              tabindex="0"
+              hidden
+            >
+              <pre
+                tabindex="0"
+                aria-label="Code example"
+              ><code>#include &lt;ambit/runtime.hpp&gt;
+#include &lt;fstream&gt;
+#include &lt;iterator&gt;
+#include &lt;iostream&gt;
+
+int main() {
+  ambit::Runtime runtime("artifacts/classification");
+  std::ifstream input("artifacts/classification/normal.request.json");
+  if (!input) return 1;
+  std::string request((std::istreambuf_iterator&lt;char&gt;(input)),
+                       std::istreambuf_iterator&lt;char&gt;());
+  std::cout &lt;&lt; runtime.infer(request) &lt;&lt; '\n';
+}</code></pre>
+            </div>
+            <div
+              id="panel-http"
+              role="tabpanel"
+              aria-labelledby="tab-http"
+              tabindex="0"
+              hidden
+            >
+              <pre
+                tabindex="0"
+                aria-label="Code example"
+              ><code># Terminal 1 — loopback development server
+./build/ambit serve artifacts/classification --port 8080
+
+# Terminal 2 — from the repository directory
+curl --fail http://127.0.0.1:8080/v1/infer \
+  -H 'Content-Type: application/json' \
+  --data-binary @artifacts/classification/normal.request.json</code></pre>
+            </div>
+            <div class="code-footer">
+              <span id="interface-note"
+                >Native execution; build the Runtime first.</span
+              ><a
+                href="https://github.com/lab-ambient/ambit/blob/main/docs/deployment.md"
+                >Deployment guide</a
+              >
+            </div>
+            <span class="copy-status" id="copy-status" role="status"></span>
+          </div>
+        </div>
+      </section>
+      <section class="evidence-section">
+        <div>
+          <h2>Check the handoff.<br />Then trust the result.</h2>
+          <p class="muted">
+            Engineering evidence comes before a deployment claim.
+          </p>
+        </div>
+        <div class="evidence-details">
+          <div class="evidence-row">
+            <strong>Python ↔ C++</strong
+            ><span>Shared reference cases check numerical agreement.</span>
+          </div>
+          <div class="evidence-row">
+            <strong>Linux + macOS</strong
+            ><span>CI covers native build, install and model execution.</span>
+          </div>
+          <div class="evidence-row">
+            <strong>No Python on PATH</strong
+            ><span
+              >Installed native validation runs in a clean environment.</span
+            >
+          </div>
+          <p class="evidence-source">
+            At
+            <a
+              href="https://github.com/lab-ambient/ambit/commit/c2976a617ef736f98a6f6b8a403b9eabb55d4add"
+              >c2976a6</a
+            >: 64 Python/conformance tests and 4 CTest cases passed in the
+            <a
+              href="https://github.com/lab-ambient/ambit/actions/runs/47200294399"
+              >verified Linux/macOS CI run</a
+            >.
+          </p>
+          <p class="boundary-note">
+            Experimental alpha. Synthetic cases verify implementation behavior,
+            not real-world sensing accuracy. Real paired-data benchmarks, clock
+            alignment and production serving remain
+            <a
+              href="https://github.com/lab-ambient/ambit/blob/main/docs/roadmap.md"
+              >future work</a
+            >.
+          </p>
+        </div>
+      </section>
+      <section class="ecosystem">
+        <div>
+          <h2>Built to work together.</h2>
+          <p>
+            Use
+            <a href="https://lab-ambient.github.io/kerneloom/">Kerneloom</a> for
+            offline ONNX optimization experiments. Use Ambit for model packages
+            and native inference. Export compatibility is checked per graph.
+          </p>
+        </div>
+        <a
+          class="text-link"
+          href="https://lab-ambient.github.io/kerneloom/docs/ambit/"
+          >Explore the integration
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M5 12h14M13 6l6 6-6 6"
+              stroke="currentColor"
+              stroke-width="1.5"
+            /></svg
+        ></a>
+      </section>
+      <section class="closing">
+        <h2>From the first signal<br />to your application.</h2>
+        <div class="actions">
+          <a href="guide.html" class="primary"
+            >Run the quick start
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M5 12h14M13 6l6 6-6 6"
+                stroke="currentColor"
+                stroke-width="1.5"
+              /></svg></a
+          ><a class="text-link" href="https://github.com/lab-ambient/ambit"
+            >Star on GitHub
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M5 12h14M13 6l6 6-6 6"
+                stroke="currentColor"
+                stroke-width="1.5"
+              /></svg
+          ></a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <a class="footer-brand" href="./">Ambit</a>
+      <div>
+        <p>Multimodal models. Native execution.</p>
+        <p>
+          Open source by
+          <a href="https://github.com/lab-ambient">Lab Ambient</a>.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="compare.html">Approach</a><a href="faq.html">FAQ</a>
+        <a href="guide.html">Documentation</a
+        ><a href="https://github.com/lab-ambient/ambit/issues">Contribute</a
+        ><a href="https://github.com/lab-ambient/ambit/blob/main/SECURITY.md"
+          >Security</a
+        ><a href="https://lab-ambient.github.io/kerneloom/">Kerneloom</a>
+      </div>
+      <p class="footer-bottom">
+        Apache-2.0 · Experimental alpha<span>Built to work together.</span>
+      </p>
+    </footer>
+    <script src="site.js" defer></script>
+  </body>
+</html>
