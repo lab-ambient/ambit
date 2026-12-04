@@ -28,5 +28,13 @@ jobs:
           cache: npm
           cache-dependency-path: web-tests/package-lock.json
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - name: Use the available Chrome or install the pinned Chromium
+        shell: bash
+        run: |
+          if command -v google-chrome >/dev/null 2>&1; then
+            google-chrome --version
+            echo "AMBIT_BROWSER_CHANNEL=chrome" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps chromium
+          fi
       - run: npm test
