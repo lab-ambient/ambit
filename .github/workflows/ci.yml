@@ -57,8 +57,8 @@ jobs:
       - name: Installation without Python on PATH
         run: |
           cmake --install build --prefix "$PWD/dist/ambit"
-          env -i PATH=/usr/bin:/bin "$PWD/dist/ambit/bin/ambit" validate artifacts/classification
-          env -i PATH=/usr/bin:/bin "$PWD/dist/ambit/bin/ambit" validate artifacts/regression
+          env -i PATH=/nonexistent "$PWD/dist/ambit/bin/ambit" validate artifacts/classification
+          env -i PATH=/nonexistent "$PWD/dist/ambit/bin/ambit" validate artifacts/regression
       - name: Build SDK distribution
         run: python -m build sdk/python
       - name: Test installed SDK outside the checkout

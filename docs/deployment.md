@@ -12,7 +12,7 @@ Follow README. `scripts/bootstrap_native.py` obtains checksum-pinned ONNX Runtim
 
 ```bash
 cmake --install build --prefix "$PWD/dist/ambit"
-env -i PATH=/usr/bin:/bin ./dist/ambit/bin/ambit validate artifacts/classification
+env -i PATH=/nonexistent ./dist/ambit/bin/ambit validate artifacts/classification
 ```
 
 The install includes the native executable, static library, public headers, ONNX Runtime library and third-party notices. OpenSSL 3 and system C++ libraries remain platform dependencies. Package on the same platform/architecture as the intended target. On macOS the OpenSSL install path is recorded by the linker; this is a developer install, not a relocatable signed macOS application.

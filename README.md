@@ -142,7 +142,7 @@ it is not a new inference engine or a pretrained sensing model.
 
 ```bash
 cmake --install build --prefix "$PWD/dist/ambit"
-env -i PATH=/usr/bin:/bin ./dist/ambit/bin/ambit validate artifacts/classification
+env -i PATH=/nonexistent ./dist/ambit/bin/ambit validate artifacts/classification
 ```
 
 The install includes the CLI, static library, public headers, ONNX Runtime library, and dependency notices. The target machine must have compatible OpenSSL 3 and system C++ libraries. Build for the target platform and architecture; see [native deployment](docs/deployment.md) for linking and installation constraints.
