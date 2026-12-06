@@ -1,0 +1,41 @@
+{
+  "protocol_version": 1,
+  "status": "frozen before first execution",
+  "date": "2026-12-06",
+  "question": "Which handoff faults are detected by package validation versus loading the same graph directly?",
+  "tasks": [
+    "classification",
+    "regression"
+  ],
+  "training_steps": 120,
+  "cases": [
+    "normal",
+    "missing",
+    "empty",
+    "missing_tensor",
+    "wrong_shape",
+    "wrong_dtype",
+    "extra_tensor",
+    "changed_graph_stale_hash",
+    "changed_model_card",
+    "changed_expected_stale_hash",
+    "changed_expected_rehashed",
+    "input_unit_scale"
+  ],
+  "expected_reject": [
+    "missing_tensor",
+    "wrong_shape",
+    "wrong_dtype",
+    "extra_tensor",
+    "changed_graph_stale_hash",
+    "changed_model_card",
+    "changed_expected_stale_hash",
+    "changed_expected_rehashed"
+  ],
+  "known_blind_spots": [
+    "input_unit_scale"
+  ],
+  "control": "Minimal direct Python ORT graph load/run using tensor payloads; no manifest or golden validation. Not an equally configured competitor. Runtime versions are recorded; no timing comparison.",
+  "primary": "Per-case accept/reject, native error and reference validation outcome.",
+  "limitations": "Synthetic engineering tasks. This tests accidental corruption and contract mismatches, not adversarial provenance or signatures. A self-consistent replacement package can pass; hashes do not authenticate its publisher."
+}
