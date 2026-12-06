@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "frozen_before_execution": true,
+  "question": "Does a checked native tensor API reduce JSON conversion overhead while preserving identical real-model results?",
+  "models": [
+    "ambit_concat_dropout-seed-7",
+    "ambit_gated_dropout-seed-7",
+    "ambit_latent_dropout-seed-7"
+  ],
+  "data": "DSADS frozen trained packages; subjects7-8 all2280 heldout windows; train1-4 validation5-6 unchanged.",
+  "arms": [
+    "Ambit JSON",
+    "Ambit tensors",
+    "direct ORT checked tensors",
+    "direct ORT resident tensors unchecked lower bound"
+  ],
+  "controls": "Same native ORT library CPU one thread, graph bytes, requests and outputs; checked adapter validates names/shapes/dtypes/finite floats/boolean bytes and copies outputs. All startup and request construction excluded. JSON encoding excluded but runtime parsing included.",
+  "timing": {
+    "rounds": 7,
+    "windows": 128,
+    "sampling": "seed20261206 shuffled test indices",
+    "warmup": 32,
+    "order": "shuffle arms each round"
+  },
+  "metrics": [
+    "all heldout output/status equivalence",
+    "golden missing/empty cases",
+    "per-request raw times p50/p95",
+    "model and dataset hashes"
+  ],
+  "limitations": [
+    "No ML accuracy improvement claimed",
+    "No faster-than-ORT claim",
+    "Native inputs require live correctly sized caller-owned buffers; C++ pointers cannot be memory-safety checked",
+    "Single host CPU experiment; lower bound has fewer checks"
+  ]
+}

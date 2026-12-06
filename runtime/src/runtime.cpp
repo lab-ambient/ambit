@@ -1,4 +1,5 @@
 #include "ambit/runtime.hpp"
+#include <map>
 #include <onnxruntime_cxx_api.h>
 #include <openssl/evp.h>
 #include <json.hpp>
@@ -198,6 +199,65 @@ struct Runtime::Impl {
         if (!manifest.at("outputs").contains("valid") || manifest.at("outputs").at("valid").at("dtype") != "bool") fail("E_GRAPH", "bool valid output required");
     }
 
+    TensorResult run_tensors(const std::vector<TensorView>& inputs) {
+        std::lock_guard<std::mutex> guard(mutex);
+        if (inputs.size() != names.size()) fail("E_INPUT", "exact graph inputs required");
+        std::map<std::string, const TensorView*> bound;
+        for (const auto& input : inputs)
+            if (!bound.emplace(input.name, &input).second) fail("E_INPUT", "duplicate input name");
+        auto memory = Ort::MemoryInfo::CreateCpu(OrtArenaAllocator, OrtMemTypeDefault);
+        std::vector<Ort::Value> tensors;
+        std::vector<const char*> input_ptrs, output_ptrs;
+        for (const auto& name : names) {
+            if (!bound.count(name)) fail("E_INPUT", "missing graph input");
+            const auto& input = *bound.at(name);
+            const auto& spec = manifest.at("inputs").at(name);
+            if (input.shape != spec.at("shape").get<std::vector<int64_t>>() || input.dtype != spec.at("dtype"))
+                fail("E_SHAPE", "input shape or dtype mismatch");
+            size_t n = count(spec.at("shape"));
+            auto kind = dtype(input.dtype);
+            size_t width = kind == ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT ? sizeof(float) :
+                           kind == ONNX_TENSOR_ELEMENT_DATA_TYPE_INT64 ? sizeof(int64_t) : sizeof(uint8_t);
+            if (!input.data || input.byte_size != n * width || reinterpret_cast<uintptr_t>(input.data) % width)
+                fail("E_SHAPE", "invalid buffer length or alignment");
+            if (kind == ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT) {
+                const auto* data = static_cast<const float*>(input.data);
+                for (size_t j=0; j<n; ++j) if (!std::isfinite(data[j])) fail("E_NUMERIC", "non-finite float input");
+            } else if (kind == ONNX_TENSOR_ELEMENT_DATA_TYPE_BOOL) {
+                const auto* data = static_cast<const uint8_t*>(input.data);
+                for (size_t j=0; j<n; ++j) if (data[j] > 1) fail("E_DTYPE", "boolean bytes must be 0 or 1");
+            }
+            tensors.push_back(Ort::Value::CreateTensor(memory, const_cast<void*>(input.data), input.byte_size,
+                                                     input.shape.data(), input.shape.size(), kind));
+            input_ptrs.push_back(name.c_str());
+        }
+        for (const auto& name : output_names) output_ptrs.push_back(name.c_str());
+        auto values = session->Run(Ort::RunOptions{nullptr}, input_ptrs.data(), tensors.data(), tensors.size(), output_ptrs.data(), output_ptrs.size());
+        TensorResult result;
+        result.manifest_sha256 = digest;
+        result.backend = "onnxruntime-cpu";
+        for (size_t i=0; i<values.size(); ++i) {
+            auto info = values[i].GetTensorTypeAndShapeInfo();
+            const auto& spec = manifest.at("outputs").at(output_names[i]);
+            if (info.GetShape() != spec.at("shape").get<std::vector<int64_t>>() || info.GetElementType() != dtype(spec.at("dtype")))
+                fail("E_GRAPH", "actual output contract mismatch");
+            TensorOutput output;
+            output.name = output_names[i]; output.dtype = spec.at("dtype"); output.shape = info.GetShape();
+            size_t n = count(spec.at("shape"));
+            if (info.GetElementType() == ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT) {
+                const auto* data = values[i].GetTensorData<float>();
+                for (size_t j=0; j<n; ++j) if (!std::isfinite(data[j])) fail("E_NUMERIC", "non-finite model output");
+                output.floats.assign(data, data+n);
+            } else if (info.GetElementType() == ONNX_TENSOR_ELEMENT_DATA_TYPE_BOOL) {
+                const auto* data = values[i].GetTensorData<bool>();
+                for (size_t j=0; j<n; ++j) output.booleans.push_back(data[j] ? 1 : 0);
+                if (output.name == "valid") for (size_t j=0; j<n; ++j) result.status.push_back(data[j] ? "valid" : "unavailable");
+            } else fail("E_DTYPE", "unsupported output dtype");
+            result.outputs.push_back(std::move(output));
+        }
+        return result;
+    }
+
     json run(const json& request) {
         std::lock_guard<std::mutex> guard(mutex);
         if (!request.is_object() || request.size() != 1 || !request.contains("inputs")) fail("E_INPUT", "request must contain only inputs");
@@ -275,6 +335,7 @@ Runtime::Runtime(const std::string& directory) try : impl_(std::make_unique<Impl
 catch (const json::exception&) { fail("E_MANIFEST", "missing or malformed manifest field"); }
 catch (const Ort::Exception& e) { fail("E_GRAPH", e.what()); }
 Runtime::~Runtime() = default;
+TensorResult Runtime::infer_tensors(const std::vector<TensorView>& inputs) { return impl_->run_tensors(inputs); }
 std::string Runtime::metadata() const { return impl_->manifest.dump(2); }
 std::string Runtime::infer(const std::string& request) { return impl_->run(parse(request)).dump(); }
 std::string Runtime::validate_vectors() {

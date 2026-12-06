@@ -1,5 +1,7 @@
 # Ambit documentation
 
+New: [Checked native tensor inference](native-tensors.md), with real-data comparisons and explicit limitations.
+
 Ambit connects Python model development to native C++ inference through a versioned model package. Start with the [repository quick start](../README.md#quick-start) to train the synthetic examples and execute them locally.
 
 ## Use Ambit

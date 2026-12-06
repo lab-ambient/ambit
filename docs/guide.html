@@ -182,11 +182,12 @@ env -i PATH=/usr/bin:/bin ./dist/ambit/bin/ambit \
           >inspect the complete training example</a
         >.
       </p>
+      <h2>Native tensor inputs</h2>
+      <p>C++ callers can use <code>Runtime::infer_tensors</code> with contiguous, caller-owned buffers. Shape, dtype and finite-value checks still apply; outputs are owned. <a href="https://github.com/lab-ambient/ambit/blob/main/docs/native-tensors.md">Read the interface and lifetime contract</a>.</p>
       <h2>Current boundaries</h2>
       <p>
         CPU execution, fixed shapes and prealigned windows are the supported
-        profile. Automatic clock synchronization, real-data benchmarks and
-        production server controls are not implemented. See the
+        profile. Automatic clock synchronization and production server controls are not implemented. Real trained DSADS models are covered by the <a href="benchmarks.html#native-tensors">native tensor comparison</a>. See the
         <a href="https://github.com/lab-ambient/ambit/blob/main/docs/roadmap.md"
           >implementation status</a
         >.

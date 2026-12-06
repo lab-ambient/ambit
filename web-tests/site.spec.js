@@ -169,7 +169,8 @@ test("benchmark visualizations retain both platforms and the matched manual cont
   await section
     .getByRole("link", { name: "Explore every result and runtime cost" })
     .click();
-  await expect(page.locator("table")).toHaveCount(6);
+  await expect(page.locator("table")).toHaveCount(7);
+  await expect(page.locator("#native-tensors")).toContainText("Checked ORT");
   await expect(page.locator("main")).toContainText(
     "not a per-framework memory comparison",
   );

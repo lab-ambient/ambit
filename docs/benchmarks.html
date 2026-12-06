@@ -42,6 +42,8 @@
       </nav>
     </header>
     <main id="main" class="reading-main">
+<section class="section" id="native-tensors"><h2>Native tensors. The same checks.</h2><p>New C++ tensor inputs remove JSON parsing while retaining shape, dtype, finite-value and output checks. Three trained DSADS models agreed on all 6,840 heldout windows and packaged missing/empty cases; maximum output difference was zero.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Native tensor timing comparison"><table><thead><tr><th>Model</th><th>Ambit JSON p50</th><th>Ambit tensors p50</th><th>Checked ORT p50</th></tr></thead><tbody><tr><th>Concat</th><td>0.6895 ms</td><td>0.0994 ms</td><td>0.0995 ms</td></tr><tr><th>Gated</th><td>0.6879 ms</td><td>0.1068 ms</td><td>0.1062 ms</td></tr><tr><th>Latent</th><td>0.6804 ms</td><td>0.0971 ms</td><td>0.0968 ms</td></tr></tbody></table></div><p>Same ORT 1.23.2, graph bytes, CPU thread count and 128 seeded heldout timing windows; seven shuffled rounds. Package loading and input construction excluded. The benefit is less conversion overhead than our JSON path. Typed Ambit is approximately tied with an equally checked direct adapter; no model-accuracy or faster-than-ORT claim.</p><p><a href="https://github.com/lab-ambient/ambit/blob/main/docs/native-tensors.md">Interface, methods and reproduction</a> · <a href="https://github.com/lab-ambient/ambit/tree/main/benchmarks/tensor-native">Frozen protocol and all raw timing samples</a></p></section>
+
       <h1>Measure the handoff.<br />Keep every outcome.</h1>
       <p>
         Five fusion/training controls, two seeds, real paired sensors. The same

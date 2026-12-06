@@ -20,7 +20,13 @@ The package and checks are the integration layer; ONNX Runtime executes the grap
 [Explore the website](https://lab-ambient.github.io/ambit/) · [Quick start](#quick-start) ·
 [Documentation](docs/README.md) · [Package format](docs/model-package.md) · [FAQ](https://lab-ambient.github.io/ambit/faq.html)
 
-## Workflow experiment
+## Core improvement with real data
+
+New: **checked native tensor inputs** avoid JSON parsing. Three trained DSADS models matched all 6,840 heldout outputs exactly. Typed calls measured 0.097–0.107 ms p50 versus 0.680–0.689 ms through our JSON interface; an equally checked direct ORT adapter measured 0.097–0.106 ms. No faster-than-ORT or accuracy gain is claimed.
+
+[Implementation, fair controls, full results and reproduction](docs/native-tensors.md).
+
+## Earlier workflow experiment
 
 16/16 injected contract or package faults were rejected across two synthetic tasks. All six normal, missing-input and empty-input controls passed the handoff. Both unit-scale errors were accepted: valid tensor shapes and hashes do not establish correct physical units.
 

@@ -17,3 +17,5 @@ Ambit combines a Python/PyTorch fusion SDK, versioned ONNX model packages and a 
 
 ## Important boundaries
 Fixed shapes, prealigned windows, CPU inference. A scoped DSADS paired-sensor study and matched ORT runtime measurements are published. No unique learning algorithm or faster-kernel claim. Production service hardening, automatic clock synchronization and mobile/GPU backends remain future work. Synthetic examples validate engineering behavior. The design document includes proposed capabilities, not all implemented features.
+
+- [Checked native tensors and real-data comparison](https://github.com/lab-ambient/ambit/blob/main/docs/native-tensors.md): typed C++ calls retain checks and remove JSON parsing; approximately tied with an equally checked ORT adapter.

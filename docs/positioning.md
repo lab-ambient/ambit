@@ -57,3 +57,7 @@ Have an external developer package an existing model and embed it in a native ap
 16/16 injected contract or package faults were rejected across two synthetic tasks. All six normal, missing-input and empty-input controls passed the handoff. Both unit-scale errors were accepted: valid tensor shapes and hashes do not establish correct physical units.
 
 Synthetic engineering cases. [Protocol and complete outcomes](positioning-experiment.md). External adoption and time-saving claims still need external validation.
+
+## Implemented core improvement (December 6, 2026)
+
+See [native-tensors](native-tensors.md) for the shipped feature, real-data comparison, measured costs and explicit limits. Preserve the earlier synthetic audits as separate engineering evidence.

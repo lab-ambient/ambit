@@ -978,6 +978,7 @@ curl --fail http://127.0.0.1:8080/v1/infer \
               >Installed native validation runs in a clean environment.</span
             >
           </div>
+          <p class="evidence-source"><strong>Now: checked native tensors.</strong> Across three trained DSADS models and 6,840 heldout windows, typed and JSON outputs matched exactly. Typed calls measured 0.097–0.107 ms p50 versus 0.680–0.689 ms through JSON; an equally checked ORT adapter was approximately tied with typed Ambit. <a href="benchmarks.html#native-tensors">Inspect the new interface and fair comparison.</a></p>
           <p class="evidence-source">New synthetic handoff audit: 16/16 injected package or contract faults rejected; six valid controls accepted. Two unit-scale errors still pass, making the boundary explicit. <a href="benchmarks.html">Inspect all 24 cases.</a></p>
           <p class="evidence-source">
             77 Python/conformance tests and 4 CTest cases cover the current
