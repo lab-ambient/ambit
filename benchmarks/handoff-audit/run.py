@@ -59,7 +59,7 @@ def main():
                         if a['path']=='normal.expected.json':
                             b=(package/a['path']).read_bytes(); a.update(size_bytes=len(b),sha256=hashlib.sha256(b).hexdigest())
                     (package/'manifest.json').write_text(json.dumps(manifest))
-            req=package/'audit.request.json'; req.write_text(json.dumps(request))
+            req=args.out/f'{task}-{case}.request.json'; req.write_text(json.dumps(request))
             checked=subprocess.run([str(ROOT/'build/ambit'),'validate',str(package)],capture_output=True,text=True)
             ran=subprocess.run([str(ROOT/'build/ambit'),'run',str(package),'--input',str(req)],capture_output=True,text=True)
             row={'task':task,'case':case,'expected_reject':case in protocol['expected_reject'],
