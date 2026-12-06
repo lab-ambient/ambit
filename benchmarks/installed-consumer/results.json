@@ -1,0 +1,36 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "scope": "Relocated CMake consumer; package reference cases, not a user study",
+  "packages": [
+    {
+      "package": "ambit/artifacts/classification",
+      "backend": "onnxruntime-cpu",
+      "manifest_sha256": "cd9192ac5cec3a235fd50b439aa68b50a74b2fd7b1f64e90824ed4ef47358786",
+      "passed": 3
+    },
+    {
+      "package": "ambit/artifacts/regression",
+      "backend": "onnxruntime-cpu",
+      "manifest_sha256": "a07bcd7f74f77a792e258f430b71ce0d710dda11376e843eb7618333cc69d955",
+      "passed": 3
+    },
+    {
+      "package": "ambit/artifacts/fusion-study-v2/ambit_concat_dropout-seed-7/package",
+      "backend": "onnxruntime-cpu",
+      "manifest_sha256": "3baa931b720375c11e51b2210246051276d77a6c41869b3d1a4b2ecc0059a924",
+      "passed": 3
+    },
+    {
+      "package": "ambit/artifacts/fusion-study-v2/ambit_gated_dropout-seed-7/package",
+      "backend": "onnxruntime-cpu",
+      "manifest_sha256": "a92ddb6f07778b4f0a8ed5e973d05b47ec78c0c00d7d299e995ca9dc53c12d02",
+      "passed": 3
+    },
+    {
+      "package": "ambit/artifacts/fusion-study-v2/ambit_latent_dropout-seed-7/package",
+      "backend": "onnxruntime-cpu",
+      "manifest_sha256": "a91fc06e0304073b3ad3a28fa35d1ca07b2be0203cc51e2f901d3d840add843a",
+      "passed": 3
+    }
+  ]
+}

@@ -249,3 +249,7 @@ ctest --test-dir build --output-on-failure
 
 Built by **[Lab Ambient](https://github.com/lab-ambient)**. Code is [Apache-2.0](LICENSE).
 Models, datasets and [third-party dependencies](THIRD_PARTY_NOTICES.md) retain their own licenses.
+
+## Integration improvements
+
+[Install and relocate the native CMake SDK](docs/cmake-consumer.md). Includes reproducible checks, current limitations and an external comparison protocol that has not yet been run.

@@ -1,0 +1,5 @@
+# Installed CMake consumer check
+
+Build and install the native SDK, then run `python scripts/check_installed_native.py dist/ambit artifacts/classification artifacts/regression artifacts/fusion-study-v2/ambit_concat_dropout-seed-7/package artifacts/fusion-study-v2/ambit_gated_dropout-seed-7/package artifacts/fusion-study-v2/ambit_latent_dropout-seed-7/package --report benchmarks/installed-consumer/results.json` from the repository root. CMake must be on PATH.
+
+The published run compiled an independent consumer against a copied installation in a directory containing spaces. All five packages passed three reference cases each. The three DSADS packages are previously trained real models; the classification/regression fixtures are synthetic. The results include manifest hashes. This establishes relocation and reference-case execution on macOS ARM, not accuracy superiority or external developer time savings. CI repeats relocation on Linux/macOS with the synthetic packages; real model weights are supplied separately.

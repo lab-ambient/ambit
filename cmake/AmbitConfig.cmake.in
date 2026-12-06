@@ -1,0 +1,13 @@
+@PACKAGE_INIT@
+set(_ambit_prefix "${PACKAGE_PREFIX_DIR}")
+include(CMakeFindDependencyMacro)
+find_dependency(OpenSSL 3 COMPONENTS Crypto)
+find_dependency(Threads)
+if(NOT TARGET Ambit::onnxruntime)
+  unset(_ambit_ort CACHE)
+  find_library(_ambit_ort NAMES onnxruntime PATHS "${_ambit_prefix}/lib" NO_DEFAULT_PATH REQUIRED)
+  add_library(Ambit::onnxruntime SHARED IMPORTED)
+  set_target_properties(Ambit::onnxruntime PROPERTIES IMPORTED_LOCATION "${_ambit_ort}")
+endif()
+include("${CMAKE_CURRENT_LIST_DIR}/AmbitTargets.cmake")
+check_required_components(Ambit)

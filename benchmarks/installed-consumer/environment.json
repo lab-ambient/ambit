@@ -1,0 +1,18 @@
+{
+  "python": "3.12.13",
+  "packages": {
+    "numpy": "2.5.5",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "torch": "2.15.0"
+  },
+  "base_commit": "7e6fec92cbe3f033381e978d570c17c3d2320bf9",
+  "implementation_sha256": {
+    "runtime/src/c_api.cpp": "4e7af4aa99982a780bcff005dc55ef4edfaac7512e0a611819290b872b304638",
+    "runtime/src/cli.cpp": "664f37dc126d9ebc0a276dedfdcf6c057f855e94f6bef3caf866be49ea812934",
+    "runtime/src/runtime.cpp": "47401e06cc42be8bd1622548d04ea7df9da676938f3b40be32297367a8d681e6",
+    "cmake/AmbitConfig.cmake.in": "2f3d0ea849793d9e68b092fe6a7b5bf3d36667fdf0d513358961bbc5a110cb3c",
+    "CMakeLists.txt": "d2d8ffd016dd69ad691416963866db14fdab61c3d5bcc57fe75c7fc2530f4a77",
+    "scripts/check_installed_native.py": "88f25daa79ba256422a512fdcf3079d0f952bc7ea559e3f4e7805ccc4a2efc17"
+  }
+}

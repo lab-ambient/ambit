@@ -59,6 +59,8 @@ jobs:
           cmake --install build --prefix "$PWD/dist/ambit"
           env -i PATH=/nonexistent "$PWD/dist/ambit/bin/ambit" validate artifacts/classification
           env -i PATH=/nonexistent "$PWD/dist/ambit/bin/ambit" validate artifacts/regression
+      - name: Relocated native CMake consumer
+        run: python scripts/check_installed_native.py dist/ambit artifacts/classification artifacts/regression
       - name: Build SDK distribution
         run: python -m build sdk/python
       - name: Test installed SDK outside the checkout
