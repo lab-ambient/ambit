@@ -20,6 +20,12 @@ The package and checks are the integration layer; ONNX Runtime executes the grap
 [Explore the website](https://lab-ambient.github.io/ambit/) · [Quick start](#quick-start) ·
 [Documentation](docs/README.md) · [Package format](docs/model-package.md) · [FAQ](https://lab-ambient.github.io/ambit/faq.html)
 
+## Workflow experiment
+
+16/16 injected contract or package faults were rejected across two synthetic tasks. All six normal, missing-input and empty-input controls passed the handoff. Both unit-scale errors were accepted: valid tensor shapes and hashes do not establish correct physical units.
+
+Synthetic engineering cases; no user-adoption or general superiority claim. [Protocol, all outcomes and reproduction](docs/positioning-experiment.md).
+
 ## Who this is for
 
 Developers moving fixed-shape sensor-fusion models from Python into a native application, with input windows already aligned by the caller.

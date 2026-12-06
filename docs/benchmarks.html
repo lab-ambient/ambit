@@ -61,6 +61,12 @@
           >Reproduce every experiment ↗</a
         >
       </p>
+      <section>
+        <h2>Handoff audit: faults caught, and a boundary retained</h2>
+        <p>16/16 injected contract or package faults were rejected across two synthetic tasks. All six normal, missing-input and empty-input controls passed the handoff. Both unit-scale errors were accepted: valid tensor shapes and hashes do not establish correct physical units.</p>
+        <p>The minimal direct ORT adapter rejected 6/16 faults. It deliberately omits package and reference checks; this is an ablation of those checks, not an equally configured competitor or a speed comparison. Synthetic classification and regression fixtures only.</p>
+        <p><a href="https://github.com/lab-ambient/ambit/blob/main/docs/positioning-experiment.md">Frozen protocol, all 24 cases and reproduction ↗</a></p>
+      </section>
       <h2>fusion-linux</h2>
       <p>Linux-7.0.0-1018-aws-x86_64-with-glibc2.39</p>
       <div

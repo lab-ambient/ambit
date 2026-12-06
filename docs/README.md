@@ -35,3 +35,5 @@ including the equivalent hand-written dropout control, native JSON overhead and 
 observations. [Run the studies](../benchmarks/README.md) without a GPU or private data.
 
 - [Positioning, audience and reusable public copy](positioning.md)
+
+- [Positioning experiment: protocol and complete outcomes](positioning-experiment.md)

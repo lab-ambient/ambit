@@ -51,3 +51,9 @@ Describe implemented capabilities as implemented, repository measurements as sco
 ## Next validation priority
 
 Have an external developer package an existing model and embed it in a native application; document the integration errors caught and work still required.
+
+## New workflow experiment
+
+16/16 injected contract or package faults were rejected across two synthetic tasks. All six normal, missing-input and empty-input controls passed the handoff. Both unit-scale errors were accepted: valid tensor shapes and hashes do not establish correct physical units.
+
+Synthetic engineering cases. [Protocol and complete outcomes](positioning-experiment.md). External adoption and time-saving claims still need external validation.

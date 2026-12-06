@@ -1,0 +1,493 @@
+{
+  "protocol_sha256": "1b720cc34fe008e0af53a887a11af9a9ea44e3ee448d05a3abe6762575936d41",
+  "source_commit": "1193661bfd75baf397cd3d6e8b2e4cefd04a6b6e",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python_ort": "1.32.0",
+  "native_binary_sha256": "e6f45f88afc6de599a86009f1b241fd542a7af11e74af6d4b3a5e2ed240b63f0",
+  "scope": "Synthetic engineering tasks. This tests accidental corruption and contract mismatches, not adversarial provenance or signatures. A self-consistent replacement package can pass; hashes do not authenticate its publisher.",
+  "rows": [
+    {
+      "task": "classification",
+      "case": "normal",
+      "expected_reject": false,
+      "native_validate_code": 0,
+      "native_run_code": 0,
+      "native_validate_output": "{\"backend\":\"onnxruntime-cpu\",\"manifest_sha256\":\"ab8b04354c7d62c1b2e9c8b46ea2a96dd6839bb97bd49aadace015b505b2adac\",\"passed\":3}\n",
+      "native_run_output": "{\"backend\":\"onnxruntime-cpu\",\"manifest_sha256\":\"ab8b04354c7d62c1b2e9c8b46ea2a96dd6839bb97bd49aadace015b505b2adac\",\"outputs\":{\"valid\":{\"data\":[true],\"dtype\":\"bool\",\"shape\":[1]},\"values\":{\"data\":[1.8306130170822144,-2.4946842193603516],\"dtype\":\"float32\",\"shape\":[1,2]}},\"status\":[\"valid\"]}\n",
+      "native_handoff_accepted": true,
+      "direct_graph_accepted": true,
+      "direct_outputs": [
+        [
+          [
+            1.8306130170822144,
+            -2.4946842193603516
+          ]
+        ],
+        [
+          true
+        ]
+      ],
+      "matches_declared_expectation": true
+    },
+    {
+      "task": "classification",
+      "case": "missing",
+      "expected_reject": false,
+      "native_validate_code": 0,
+      "native_run_code": 0,
+      "native_validate_output": "{\"backend\":\"onnxruntime-cpu\",\"manifest_sha256\":\"ab8b04354c7d62c1b2e9c8b46ea2a96dd6839bb97bd49aadace015b505b2adac\",\"passed\":3}\n",
+      "native_run_output": "{\"backend\":\"onnxruntime-cpu\",\"manifest_sha256\":\"ab8b04354c7d62c1b2e9c8b46ea2a96dd6839bb97bd49aadace015b505b2adac\",\"outputs\":{\"valid\":{\"data\":[true],\"dtype\":\"bool\",\"shape\":[1]},\"values\":{\"data\":[0.050978466868400574,-0.4053598940372467],\"dtype\":\"float32\",\"shape\":[1,2]}},\"status\":[\"valid\"]}\n",
+      "native_handoff_accepted": true,
+      "direct_graph_accepted": true,
+      "direct_outputs": [
+        [
+          [
+            0.050978466868400574,
+            -0.4053598940372467
+          ]
+        ],
+        [
+          true
+        ]
+      ],
+      "matches_declared_expectation": true
+    },
+    {
+      "task": "classification",
+      "case": "empty",
+      "expected_reject": false,
+      "native_validate_code": 0,
+      "native_run_code": 0,
+      "native_validate_output": "{\"backend\":\"onnxruntime-cpu\",\"manifest_sha256\":\"ab8b04354c7d62c1b2e9c8b46ea2a96dd6839bb97bd49aadace015b505b2adac\",\"passed\":3}\n",
+      "native_run_output": "{\"backend\":\"onnxruntime-cpu\",\"manifest_sha256\":\"ab8b04354c7d62c1b2e9c8b46ea2a96dd6839bb97bd49aadace015b505b2adac\",\"outputs\":{\"valid\":{\"data\":[false],\"dtype\":\"bool\",\"shape\":[1]},\"values\":{\"data\":[0.0,0.0],\"dtype\":\"float32\",\"shape\":[1,2]}},\"status\":[\"unavailable\"]}\n",
+      "native_handoff_accepted": true,
+      "direct_graph_accepted": true,
+      "direct_outputs": [
+        [
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          false
+        ]
+      ],
+      "matches_declared_expectation": true
+    },
+    {
+      "task": "classification",
+      "case": "missing_tensor",
+      "expected_reject": true,
+      "native_validate_code": 0,
+      "native_run_code": 2,
+      "native_validate_output": "{\"backend\":\"onnxruntime-cpu\",\"manifest_sha256\":\"ab8b04354c7d62c1b2e9c8b46ea2a96dd6839bb97bd49aadace015b505b2adac\",\"passed\":3}\n",
+      "native_run_output": "{\"error\":\"E_INPUT: exact graph inputs required\"}\n",
+      "native_handoff_accepted": false,
+      "direct_graph_accepted": false,
+      "direct_error": "'b'",
+      "matches_declared_expectation": true
+    },
+    {
+      "task": "classification",
+      "case": "wrong_shape",
+      "expected_reject": true,
+      "native_validate_code": 0,
+      "native_run_code": 2,
+      "native_validate_output": "{\"backend\":\"onnxruntime-cpu\",\"manifest_sha256\":\"ab8b04354c7d62c1b2e9c8b46ea2a96dd6839bb97bd49aadace015b505b2adac\",\"passed\":3}\n",
+      "native_run_output": "{\"error\":\"E_SHAPE: input shape or dtype mismatch\"}\n",
+      "native_handoff_accepted": false,
+      "direct_graph_accepted": false,
+      "direct_error": "[ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Got invalid dimensions for input: a for the following indices\n index: 1 Got: 4 Expected: 8\n index: 2 Got: 6 Expected: 3\n Please fix either the inputs/outputs or the model.",
+      "matches_declared_expectation": true
+    },
+    {
+      "task": "classification",
+      "case": "wrong_dtype",
+      "expected_reject": true,
+      "native_validate_code": 0,
+      "native_run_code": 2,
+      "native_validate_output": "{\"backend\":\"onnxruntime-cpu\",\"manifest_sha256\":\"ab8b04354c7d62c1b2e9c8b46ea2a96dd6839bb97bd49aadace015b505b2adac\",\"passed\":3}\n",
+      "native_run_output": "{\"error\":\"E_SHAPE: input shape or dtype mismatch\"}\n",
+      "native_handoff_accepted": false,
+      "direct_graph_accepted": false,
+      "direct_error": "[ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Unexpected input data type. Actual: (tensor(int64)) , expected: (tensor(float))",
+      "matches_declared_expectation": true
+    },
+    {
+      "task": "classification",
+      "case": "extra_tensor",
+      "expected_reject": true,
+      "native_validate_code": 0,
+      "native_run_code": 2,
+      "native_validate_output": "{\"backend\":\"onnxruntime-cpu\",\"manifest_sha256\":\"ab8b04354c7d62c1b2e9c8b46ea2a96dd6839bb97bd49aadace015b505b2adac\",\"passed\":3}\n",
+      "native_run_output": "{\"error\":\"E_INPUT: exact graph inputs required\"}\n",
+      "native_handoff_accepted": false,
+      "direct_graph_accepted": true,
+      "direct_outputs": [
+        [
+          [
+            1.8306130170822144,
+            -2.4946842193603516
+          ]
+        ],
+        [
+          true
+        ]
+      ],
+      "matches_declared_expectation": true
+    },
+    {
+      "task": "classification",
+      "case": "changed_graph_stale_hash",
+      "expected_reject": true,
+      "native_validate_code": 2,
+      "native_run_code": 2,
+      "native_validate_output": "{\"error\":\"E_INTEGRITY: artifact size or hash mismatch\"}\n",
+      "native_run_output": "{\"error\":\"E_INTEGRITY: artifact size or hash mismatch\"}\n",
+      "native_handoff_accepted": false,
+      "direct_graph_accepted": true,
+      "direct_outputs": [
+        [
+          [
+            1.9218579530715942,
+            -2.5827887058258057
+          ]
+        ],
+        [
+          true
+        ]
+      ],
+      "matches_declared_expectation": true
+    },
+    {
+      "task": "classification",
+      "case": "changed_model_card",
+      "expected_reject": true,
+      "native_validate_code": 2,
+      "native_run_code": 2,
+      "native_validate_output": "{\"error\":\"E_INTEGRITY: artifact size or hash mismatch\"}\n",
+      "native_run_output": "{\"error\":\"E_INTEGRITY: artifact size or hash mismatch\"}\n",
+      "native_handoff_accepted": false,
+      "direct_graph_accepted": true,
+      "direct_outputs": [
+        [
+          [
+            1.8306130170822144,
+            -2.4946842193603516
+          ]
+        ],
+        [
+          true
+        ]
+      ],
+      "matches_declared_expectation": true
+    },
+    {
+      "task": "classification",
+      "case": "changed_expected_stale_hash",
+      "expected_reject": true,
+      "native_validate_code": 2,
+      "native_run_code": 2,
+      "native_validate_output": "{\"error\":\"E_INTEGRITY: artifact size or hash mismatch\"}\n",
+      "native_run_output": "{\"error\":\"E_INTEGRITY: artifact size or hash mismatch\"}\n",
+      "native_handoff_accepted": false,
+      "direct_graph_accepted": true,
+      "direct_outputs": [
+        [
+          [
+            1.8306130170822144,
+            -2.4946842193603516
+          ]
+        ],
+        [
+          true
+        ]
+      ],
+      "matches_declared_expectation": true
+    },
+    {
+      "task": "classification",
+      "case": "changed_expected_rehashed",
+      "expected_reject": true,
+      "native_validate_code": 2,
+      "native_run_code": 0,
+      "native_validate_output": "{\"error\":\"E_VALIDATION: numerical mismatch\"}\n",
+      "native_run_output": "{\"backend\":\"onnxruntime-cpu\",\"manifest_sha256\":\"6e1076f60bb466b3174fcca40da3e9ad86464bb13863899c8fa0e62a8ea11f86\",\"outputs\":{\"valid\":{\"data\":[true],\"dtype\":\"bool\",\"shape\":[1]},\"values\":{\"data\":[1.8306130170822144,-2.4946842193603516],\"dtype\":\"float32\",\"shape\":[1,2]}},\"status\":[\"valid\"]}\n",
+      "native_handoff_accepted": false,
+      "direct_graph_accepted": true,
+      "direct_outputs": [
+        [
+          [
+            1.8306130170822144,
+            -2.4946842193603516
+          ]
+        ],
+        [
+          true
+        ]
+      ],
+      "matches_declared_expectation": true
+    },
+    {
+      "task": "classification",
+      "case": "input_unit_scale",
+      "expected_reject": false,
+      "native_validate_code": 0,
+      "native_run_code": 0,
+      "native_validate_output": "{\"backend\":\"onnxruntime-cpu\",\"manifest_sha256\":\"ab8b04354c7d62c1b2e9c8b46ea2a96dd6839bb97bd49aadace015b505b2adac\",\"passed\":3}\n",
+      "native_run_output": "{\"backend\":\"onnxruntime-cpu\",\"manifest_sha256\":\"ab8b04354c7d62c1b2e9c8b46ea2a96dd6839bb97bd49aadace015b505b2adac\",\"outputs\":{\"valid\":{\"data\":[true],\"dtype\":\"bool\",\"shape\":[1]},\"values\":{\"data\":[37.517269134521484,-49.93159866333008],\"dtype\":\"float32\",\"shape\":[1,2]}},\"status\":[\"valid\"]}\n",
+      "native_handoff_accepted": true,
+      "direct_graph_accepted": true,
+      "direct_outputs": [
+        [
+          [
+            37.517269134521484,
+            -49.93159866333008
+          ]
+        ],
+        [
+          true
+        ]
+      ],
+      "matches_declared_expectation": true
+    },
+    {
+      "task": "regression",
+      "case": "normal",
+      "expected_reject": false,
+      "native_validate_code": 0,
+      "native_run_code": 0,
+      "native_validate_output": "{\"backend\":\"onnxruntime-cpu\",\"manifest_sha256\":\"73227108a49bf3c565df8b1e7773a192b64b7159f5eef662b08effd5298a108e\",\"passed\":3}\n",
+      "native_run_output": "{\"backend\":\"onnxruntime-cpu\",\"manifest_sha256\":\"73227108a49bf3c565df8b1e7773a192b64b7159f5eef662b08effd5298a108e\",\"outputs\":{\"valid\":{\"data\":[true],\"dtype\":\"bool\",\"shape\":[1]},\"values\":{\"data\":[-0.629875123500824],\"dtype\":\"float32\",\"shape\":[1,1]}},\"status\":[\"valid\"]}\n",
+      "native_handoff_accepted": true,
+      "direct_graph_accepted": true,
+      "direct_outputs": [
+        [
+          [
+            -0.629875123500824
+          ]
+        ],
+        [
+          true
+        ]
+      ],
+      "matches_declared_expectation": true
+    },
+    {
+      "task": "regression",
+      "case": "missing",
+      "expected_reject": false,
+      "native_validate_code": 0,
+      "native_run_code": 0,
+      "native_validate_output": "{\"backend\":\"onnxruntime-cpu\",\"manifest_sha256\":\"73227108a49bf3c565df8b1e7773a192b64b7159f5eef662b08effd5298a108e\",\"passed\":3}\n",
+      "native_run_output": "{\"backend\":\"onnxruntime-cpu\",\"manifest_sha256\":\"73227108a49bf3c565df8b1e7773a192b64b7159f5eef662b08effd5298a108e\",\"outputs\":{\"valid\":{\"data\":[true],\"dtype\":\"bool\",\"shape\":[1]},\"values\":{\"data\":[-0.5124890208244324],\"dtype\":\"float32\",\"shape\":[1,1]}},\"status\":[\"valid\"]}\n",
+      "native_handoff_accepted": true,
+      "direct_graph_accepted": true,
+      "direct_outputs": [
+        [
+          [
+            -0.5124890208244324
+          ]
+        ],
+        [
+          true
+        ]
+      ],
+      "matches_declared_expectation": true
+    },
+    {
+      "task": "regression",
+      "case": "empty",
+      "expected_reject": false,
+      "native_validate_code": 0,
+      "native_run_code": 0,
+      "native_validate_output": "{\"backend\":\"onnxruntime-cpu\",\"manifest_sha256\":\"73227108a49bf3c565df8b1e7773a192b64b7159f5eef662b08effd5298a108e\",\"passed\":3}\n",
+      "native_run_output": "{\"backend\":\"onnxruntime-cpu\",\"manifest_sha256\":\"73227108a49bf3c565df8b1e7773a192b64b7159f5eef662b08effd5298a108e\",\"outputs\":{\"valid\":{\"data\":[false],\"dtype\":\"bool\",\"shape\":[1]},\"values\":{\"data\":[0.0],\"dtype\":\"float32\",\"shape\":[1,1]}},\"status\":[\"unavailable\"]}\n",
+      "native_handoff_accepted": true,
+      "direct_graph_accepted": true,
+      "direct_outputs": [
+        [
+          [
+            0.0
+          ]
+        ],
+        [
+          false
+        ]
+      ],
+      "matches_declared_expectation": true
+    },
+    {
+      "task": "regression",
+      "case": "missing_tensor",
+      "expected_reject": true,
+      "native_validate_code": 0,
+      "native_run_code": 2,
+      "native_validate_output": "{\"backend\":\"onnxruntime-cpu\",\"manifest_sha256\":\"73227108a49bf3c565df8b1e7773a192b64b7159f5eef662b08effd5298a108e\",\"passed\":3}\n",
+      "native_run_output": "{\"error\":\"E_INPUT: exact graph inputs required\"}\n",
+      "native_handoff_accepted": false,
+      "direct_graph_accepted": false,
+      "direct_error": "'b'",
+      "matches_declared_expectation": true
+    },
+    {
+      "task": "regression",
+      "case": "wrong_shape",
+      "expected_reject": true,
+      "native_validate_code": 0,
+      "native_run_code": 2,
+      "native_validate_output": "{\"backend\":\"onnxruntime-cpu\",\"manifest_sha256\":\"73227108a49bf3c565df8b1e7773a192b64b7159f5eef662b08effd5298a108e\",\"passed\":3}\n",
+      "native_run_output": "{\"error\":\"E_SHAPE: input shape or dtype mismatch\"}\n",
+      "native_handoff_accepted": false,
+      "direct_graph_accepted": false,
+      "direct_error": "[ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Got invalid dimensions for input: a for the following indices\n index: 1 Got: 4 Expected: 8\n index: 2 Got: 6 Expected: 3\n Please fix either the inputs/outputs or the model.",
+      "matches_declared_expectation": true
+    },
+    {
+      "task": "regression",
+      "case": "wrong_dtype",
+      "expected_reject": true,
+      "native_validate_code": 0,
+      "native_run_code": 2,
+      "native_validate_output": "{\"backend\":\"onnxruntime-cpu\",\"manifest_sha256\":\"73227108a49bf3c565df8b1e7773a192b64b7159f5eef662b08effd5298a108e\",\"passed\":3}\n",
+      "native_run_output": "{\"error\":\"E_SHAPE: input shape or dtype mismatch\"}\n",
+      "native_handoff_accepted": false,
+      "direct_graph_accepted": false,
+      "direct_error": "[ONNXRuntimeError] : 2 : INVALID_ARGUMENT : Unexpected input data type. Actual: (tensor(int64)) , expected: (tensor(float))",
+      "matches_declared_expectation": true
+    },
+    {
+      "task": "regression",
+      "case": "extra_tensor",
+      "expected_reject": true,
+      "native_validate_code": 0,
+      "native_run_code": 2,
+      "native_validate_output": "{\"backend\":\"onnxruntime-cpu\",\"manifest_sha256\":\"73227108a49bf3c565df8b1e7773a192b64b7159f5eef662b08effd5298a108e\",\"passed\":3}\n",
+      "native_run_output": "{\"error\":\"E_INPUT: exact graph inputs required\"}\n",
+      "native_handoff_accepted": false,
+      "direct_graph_accepted": true,
+      "direct_outputs": [
+        [
+          [
+            -0.629875123500824
+          ]
+        ],
+        [
+          true
+        ]
+      ],
+      "matches_declared_expectation": true
+    },
+    {
+      "task": "regression",
+      "case": "changed_graph_stale_hash",
+      "expected_reject": true,
+      "native_validate_code": 2,
+      "native_run_code": 2,
+      "native_validate_output": "{\"error\":\"E_INTEGRITY: artifact size or hash mismatch\"}\n",
+      "native_run_output": "{\"error\":\"E_INTEGRITY: artifact size or hash mismatch\"}\n",
+      "native_handoff_accepted": false,
+      "direct_graph_accepted": true,
+      "direct_outputs": [
+        [
+          [
+            -0.6373082399368286
+          ]
+        ],
+        [
+          true
+        ]
+      ],
+      "matches_declared_expectation": true
+    },
+    {
+      "task": "regression",
+      "case": "changed_model_card",
+      "expected_reject": true,
+      "native_validate_code": 2,
+      "native_run_code": 2,
+      "native_validate_output": "{\"error\":\"E_INTEGRITY: artifact size or hash mismatch\"}\n",
+      "native_run_output": "{\"error\":\"E_INTEGRITY: artifact size or hash mismatch\"}\n",
+      "native_handoff_accepted": false,
+      "direct_graph_accepted": true,
+      "direct_outputs": [
+        [
+          [
+            -0.629875123500824
+          ]
+        ],
+        [
+          true
+        ]
+      ],
+      "matches_declared_expectation": true
+    },
+    {
+      "task": "regression",
+      "case": "changed_expected_stale_hash",
+      "expected_reject": true,
+      "native_validate_code": 2,
+      "native_run_code": 2,
+      "native_validate_output": "{\"error\":\"E_INTEGRITY: artifact size or hash mismatch\"}\n",
+      "native_run_output": "{\"error\":\"E_INTEGRITY: artifact size or hash mismatch\"}\n",
+      "native_handoff_accepted": false,
+      "direct_graph_accepted": true,
+      "direct_outputs": [
+        [
+          [
+            -0.629875123500824
+          ]
+        ],
+        [
+          true
+        ]
+      ],
+      "matches_declared_expectation": true
+    },
+    {
+      "task": "regression",
+      "case": "changed_expected_rehashed",
+      "expected_reject": true,
+      "native_validate_code": 2,
+      "native_run_code": 0,
+      "native_validate_output": "{\"error\":\"E_VALIDATION: numerical mismatch\"}\n",
+      "native_run_output": "{\"backend\":\"onnxruntime-cpu\",\"manifest_sha256\":\"03529c7f663f480d15d7d97cb2a891f356e30be49baf40cd573d2725c2be8eb2\",\"outputs\":{\"valid\":{\"data\":[true],\"dtype\":\"bool\",\"shape\":[1]},\"values\":{\"data\":[-0.629875123500824],\"dtype\":\"float32\",\"shape\":[1,1]}},\"status\":[\"valid\"]}\n",
+      "native_handoff_accepted": false,
+      "direct_graph_accepted": true,
+      "direct_outputs": [
+        [
+          [
+            -0.629875123500824
+          ]
+        ],
+        [
+          true
+        ]
+      ],
+      "matches_declared_expectation": true
+    },
+    {
+      "task": "regression",
+      "case": "input_unit_scale",
+      "expected_reject": false,
+      "native_validate_code": 0,
+      "native_run_code": 0,
+      "native_validate_output": "{\"backend\":\"onnxruntime-cpu\",\"manifest_sha256\":\"73227108a49bf3c565df8b1e7773a192b64b7159f5eef662b08effd5298a108e\",\"passed\":3}\n",
+      "native_run_output": "{\"backend\":\"onnxruntime-cpu\",\"manifest_sha256\":\"73227108a49bf3c565df8b1e7773a192b64b7159f5eef662b08effd5298a108e\",\"outputs\":{\"valid\":{\"data\":[true],\"dtype\":\"bool\",\"shape\":[1]},\"values\":{\"data\":[-12.052314758300781],\"dtype\":\"float32\",\"shape\":[1,1]}},\"status\":[\"valid\"]}\n",
+      "native_handoff_accepted": true,
+      "direct_graph_accepted": true,
+      "direct_outputs": [
+        [
+          [
+            -12.052314758300781
+          ]
+        ],
+        [
+          true
+        ]
+      ],
+      "matches_declared_expectation": true
+    }
+  ]
+}
