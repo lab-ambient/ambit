@@ -1,0 +1,37 @@
+{
+  "protocol_sha256": "3423e6917e092b110316237ecfe2840b5a0b802fcad9b0f555e5f7af5d4cbc92",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "operator": "agent; not independent human",
+  "build": [
+    {
+      "command": [
+        "uv",
+        "tool",
+        "run",
+        "--from"
+      ],
+      "seconds": 0.8059904580004513,
+      "returncode": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "uv",
+        "tool",
+        "run",
+        "--from"
+      ],
+      "seconds": 1.6316862080129795,
+      "returncode": 0,
+      "error": null
+    }
+  ],
+  "cases": [],
+  "failures": [
+    {
+      "type": "FileNotFoundError",
+      "message": "Harness assumed missing.request.json; actual golden names are manifest-defined. Two initial invocations stopped before case execution."
+    }
+  ],
+  "status": "incomplete"
+}

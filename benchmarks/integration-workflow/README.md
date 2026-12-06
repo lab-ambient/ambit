@@ -1,0 +1,11 @@
+# Outside-checkout consumer study
+
+An agent built a C++ consumer against a relocated installed SDK in a temporary directory outside the repository, including spaces in its path. One binary loaded three DSADS classification packages and one synthetic regression package without recompilation. All 12 valid requests produced exactly equal outputs with Ambit and a direct ONNX Runtime adapter. Both rejected the 19 malformed or altered-package cases. The direct adapter independently implements the checks exercised here; it is not a complete substitute for all package-loader hardening.
+
+This establishes a working reusable package-consumer boundary, not predictive or latency superiority. The approximately 38 MB installed SDK includes runtime dependencies. Moving checks into that dependency shifts maintenance; it does not eliminate implementation complexity. Source inventory and the roughly 2.7 seconds of configure/build machine time are not estimates of human effort. Training, producer export and SDK installation are outside the measured consumer build interval. A producer must still export supported graphs, bind accurate semantics and generate representative golden cases.
+
+`protocol.json` defines the tasks; `results.json` contains every outcome. `attempt-1.json` preserves the initial harness failure: two invocations assumed a generic missing-case filename instead of reading the package manifest. The corrected harness reads declared cases; no product success was inferred from those failed invocations.
+
+To reproduce after creating the packages from `benchmarks/semantic-handoff` and `artifacts/regression`, install the native SDK to `artifacts/integration-install`, then run `python benchmarks/integration-workflow/run.py`. The `consumer/` CMake project is the runnable integration example. Use the same ORT headers/library for both arms.
+
+An independent C++ developer trial remains unperformed. Such a trial should give both approaches the same four package/input tasks, alternate task order, record active developer time and interventions separately from machine build time, and retain failed integrations. No external developer was contacted or represented by this agent-operated run.

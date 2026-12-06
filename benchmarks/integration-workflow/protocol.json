@@ -1,0 +1,10 @@
+{
+  "version":1,
+  "question":"Does an installed Ambit SDK support the same independent CMake consumer tasks as a checked direct ORT adapter?",
+  "packages":["DSADS concat seed 7", "DSADS gated seed 7", "DSADS latent seed 7", "synthetic regression"],
+  "arms":["installed Ambit", "independent checked ORT adapter"],
+  "tasks":["configure/build outside checkout with relocated installation", "normal/missing/empty inference", "swap model without rebuilding consumer", "reject wrong shape/dtype/semantic declaration", "reject changed graph bytes", "detect wrong golden output"],
+  "measures":["build success", "output parity", "task outcome", "wall-clock configure/build as machine cost only", "application and adapter source inventory"],
+  "controls":"Same ORT library and inputs, same exercised contract checks, no performance comparison with different checks",
+  "limitations":["Agent-operated integration, not an external-human usability trial", "Code size is not a developer-time measurement", "Direct adapter covers exercised clauses, not full security conformance", "Packaging and dependencies are not free; producer work and runtime footprint are reported separately", "All failures retained; no claim of general adoption benefit"]
+}

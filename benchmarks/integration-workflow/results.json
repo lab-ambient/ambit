@@ -1,0 +1,534 @@
+{
+  "protocol_sha256": "3423e6917e092b110316237ecfe2840b5a0b802fcad9b0f555e5f7af5d4cbc92",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "operator": "agent; not independent human",
+  "build": [
+    {
+      "command": [
+        "uv",
+        "tool",
+        "run",
+        "--from"
+      ],
+      "seconds": 0.837269457988441,
+      "returncode": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "uv",
+        "tool",
+        "run",
+        "--from"
+      ],
+      "seconds": 1.8840222909930162,
+      "returncode": 0,
+      "error": null
+    }
+  ],
+  "cases": [
+    {
+      "model": "concat",
+      "scenario": "normal",
+      "expected_accept": true,
+      "outcomes": {
+        "ambit": {
+          "accepted": true,
+          "returncode": 0
+        },
+        "ort": {
+          "accepted": true,
+          "returncode": 0
+        }
+      },
+      "outputs_equal": true
+    },
+    {
+      "model": "concat",
+      "scenario": "missing_arms",
+      "expected_accept": true,
+      "outcomes": {
+        "ambit": {
+          "accepted": true,
+          "returncode": 0
+        },
+        "ort": {
+          "accepted": true,
+          "returncode": 0
+        }
+      },
+      "outputs_equal": true
+    },
+    {
+      "model": "concat",
+      "scenario": "empty",
+      "expected_accept": true,
+      "outcomes": {
+        "ambit": {
+          "accepted": true,
+          "returncode": 0
+        },
+        "ort": {
+          "accepted": true,
+          "returncode": 0
+        }
+      },
+      "outputs_equal": true
+    },
+    {
+      "model": "concat",
+      "scenario": "wrong_shape",
+      "expected_accept": false,
+      "outcomes": {
+        "ambit": {
+          "accepted": false,
+          "returncode": 2
+        },
+        "ort": {
+          "accepted": false,
+          "returncode": 2
+        }
+      },
+      "outputs_equal": null
+    },
+    {
+      "model": "concat",
+      "scenario": "wrong_dtype",
+      "expected_accept": false,
+      "outcomes": {
+        "ambit": {
+          "accepted": false,
+          "returncode": 2
+        },
+        "ort": {
+          "accepted": false,
+          "returncode": 2
+        }
+      },
+      "outputs_equal": null
+    },
+    {
+      "model": "concat",
+      "scenario": "wrong_semantics",
+      "expected_accept": false,
+      "outcomes": {
+        "ambit": {
+          "accepted": false,
+          "returncode": 2
+        },
+        "ort": {
+          "accepted": false,
+          "returncode": 2
+        }
+      },
+      "outputs_equal": null
+    },
+    {
+      "model": "concat",
+      "scenario": "changed_graph",
+      "expected_accept": false,
+      "outcomes": {
+        "ambit": {
+          "accepted": false,
+          "returncode": 2
+        },
+        "ort": {
+          "accepted": false,
+          "returncode": 2
+        }
+      },
+      "outputs_equal": null
+    },
+    {
+      "model": "concat",
+      "scenario": "wrong_golden",
+      "expected_accept": false,
+      "outcomes": {
+        "ambit": {
+          "accepted": false,
+          "returncode": 2
+        },
+        "ort": {
+          "accepted": false,
+          "returncode": 2
+        }
+      },
+      "outputs_equal": null
+    },
+    {
+      "model": "gated",
+      "scenario": "normal",
+      "expected_accept": true,
+      "outcomes": {
+        "ambit": {
+          "accepted": true,
+          "returncode": 0
+        },
+        "ort": {
+          "accepted": true,
+          "returncode": 0
+        }
+      },
+      "outputs_equal": true
+    },
+    {
+      "model": "gated",
+      "scenario": "missing_arms",
+      "expected_accept": true,
+      "outcomes": {
+        "ambit": {
+          "accepted": true,
+          "returncode": 0
+        },
+        "ort": {
+          "accepted": true,
+          "returncode": 0
+        }
+      },
+      "outputs_equal": true
+    },
+    {
+      "model": "gated",
+      "scenario": "empty",
+      "expected_accept": true,
+      "outcomes": {
+        "ambit": {
+          "accepted": true,
+          "returncode": 0
+        },
+        "ort": {
+          "accepted": true,
+          "returncode": 0
+        }
+      },
+      "outputs_equal": true
+    },
+    {
+      "model": "gated",
+      "scenario": "wrong_shape",
+      "expected_accept": false,
+      "outcomes": {
+        "ambit": {
+          "accepted": false,
+          "returncode": 2
+        },
+        "ort": {
+          "accepted": false,
+          "returncode": 2
+        }
+      },
+      "outputs_equal": null
+    },
+    {
+      "model": "gated",
+      "scenario": "wrong_dtype",
+      "expected_accept": false,
+      "outcomes": {
+        "ambit": {
+          "accepted": false,
+          "returncode": 2
+        },
+        "ort": {
+          "accepted": false,
+          "returncode": 2
+        }
+      },
+      "outputs_equal": null
+    },
+    {
+      "model": "gated",
+      "scenario": "wrong_semantics",
+      "expected_accept": false,
+      "outcomes": {
+        "ambit": {
+          "accepted": false,
+          "returncode": 2
+        },
+        "ort": {
+          "accepted": false,
+          "returncode": 2
+        }
+      },
+      "outputs_equal": null
+    },
+    {
+      "model": "gated",
+      "scenario": "changed_graph",
+      "expected_accept": false,
+      "outcomes": {
+        "ambit": {
+          "accepted": false,
+          "returncode": 2
+        },
+        "ort": {
+          "accepted": false,
+          "returncode": 2
+        }
+      },
+      "outputs_equal": null
+    },
+    {
+      "model": "gated",
+      "scenario": "wrong_golden",
+      "expected_accept": false,
+      "outcomes": {
+        "ambit": {
+          "accepted": false,
+          "returncode": 2
+        },
+        "ort": {
+          "accepted": false,
+          "returncode": 2
+        }
+      },
+      "outputs_equal": null
+    },
+    {
+      "model": "latent",
+      "scenario": "normal",
+      "expected_accept": true,
+      "outcomes": {
+        "ambit": {
+          "accepted": true,
+          "returncode": 0
+        },
+        "ort": {
+          "accepted": true,
+          "returncode": 0
+        }
+      },
+      "outputs_equal": true
+    },
+    {
+      "model": "latent",
+      "scenario": "missing_arms",
+      "expected_accept": true,
+      "outcomes": {
+        "ambit": {
+          "accepted": true,
+          "returncode": 0
+        },
+        "ort": {
+          "accepted": true,
+          "returncode": 0
+        }
+      },
+      "outputs_equal": true
+    },
+    {
+      "model": "latent",
+      "scenario": "empty",
+      "expected_accept": true,
+      "outcomes": {
+        "ambit": {
+          "accepted": true,
+          "returncode": 0
+        },
+        "ort": {
+          "accepted": true,
+          "returncode": 0
+        }
+      },
+      "outputs_equal": true
+    },
+    {
+      "model": "latent",
+      "scenario": "wrong_shape",
+      "expected_accept": false,
+      "outcomes": {
+        "ambit": {
+          "accepted": false,
+          "returncode": 2
+        },
+        "ort": {
+          "accepted": false,
+          "returncode": 2
+        }
+      },
+      "outputs_equal": null
+    },
+    {
+      "model": "latent",
+      "scenario": "wrong_dtype",
+      "expected_accept": false,
+      "outcomes": {
+        "ambit": {
+          "accepted": false,
+          "returncode": 2
+        },
+        "ort": {
+          "accepted": false,
+          "returncode": 2
+        }
+      },
+      "outputs_equal": null
+    },
+    {
+      "model": "latent",
+      "scenario": "wrong_semantics",
+      "expected_accept": false,
+      "outcomes": {
+        "ambit": {
+          "accepted": false,
+          "returncode": 2
+        },
+        "ort": {
+          "accepted": false,
+          "returncode": 2
+        }
+      },
+      "outputs_equal": null
+    },
+    {
+      "model": "latent",
+      "scenario": "changed_graph",
+      "expected_accept": false,
+      "outcomes": {
+        "ambit": {
+          "accepted": false,
+          "returncode": 2
+        },
+        "ort": {
+          "accepted": false,
+          "returncode": 2
+        }
+      },
+      "outputs_equal": null
+    },
+    {
+      "model": "latent",
+      "scenario": "wrong_golden",
+      "expected_accept": false,
+      "outcomes": {
+        "ambit": {
+          "accepted": false,
+          "returncode": 2
+        },
+        "ort": {
+          "accepted": false,
+          "returncode": 2
+        }
+      },
+      "outputs_equal": null
+    },
+    {
+      "model": "regression",
+      "scenario": "normal",
+      "expected_accept": true,
+      "outcomes": {
+        "ambit": {
+          "accepted": true,
+          "returncode": 0
+        },
+        "ort": {
+          "accepted": true,
+          "returncode": 0
+        }
+      },
+      "outputs_equal": true
+    },
+    {
+      "model": "regression",
+      "scenario": "missing",
+      "expected_accept": true,
+      "outcomes": {
+        "ambit": {
+          "accepted": true,
+          "returncode": 0
+        },
+        "ort": {
+          "accepted": true,
+          "returncode": 0
+        }
+      },
+      "outputs_equal": true
+    },
+    {
+      "model": "regression",
+      "scenario": "empty",
+      "expected_accept": true,
+      "outcomes": {
+        "ambit": {
+          "accepted": true,
+          "returncode": 0
+        },
+        "ort": {
+          "accepted": true,
+          "returncode": 0
+        }
+      },
+      "outputs_equal": true
+    },
+    {
+      "model": "regression",
+      "scenario": "wrong_shape",
+      "expected_accept": false,
+      "outcomes": {
+        "ambit": {
+          "accepted": false,
+          "returncode": 2
+        },
+        "ort": {
+          "accepted": false,
+          "returncode": 2
+        }
+      },
+      "outputs_equal": null
+    },
+    {
+      "model": "regression",
+      "scenario": "wrong_dtype",
+      "expected_accept": false,
+      "outcomes": {
+        "ambit": {
+          "accepted": false,
+          "returncode": 2
+        },
+        "ort": {
+          "accepted": false,
+          "returncode": 2
+        }
+      },
+      "outputs_equal": null
+    },
+    {
+      "model": "regression",
+      "scenario": "changed_graph",
+      "expected_accept": false,
+      "outcomes": {
+        "ambit": {
+          "accepted": false,
+          "returncode": 2
+        },
+        "ort": {
+          "accepted": false,
+          "returncode": 2
+        }
+      },
+      "outputs_equal": null
+    },
+    {
+      "model": "regression",
+      "scenario": "wrong_golden",
+      "expected_accept": false,
+      "outcomes": {
+        "ambit": {
+          "accepted": false,
+          "returncode": 2
+        },
+        "ort": {
+          "accepted": false,
+          "returncode": 2
+        }
+      },
+      "outputs_equal": null
+    }
+  ],
+  "failures": [],
+  "inventory": {
+    "shared_main_lines": 19,
+    "direct_adapter_lines": 195,
+    "installed_sdk_bytes": 38066557,
+    "note": "Adapter lines are maintained here for this bounded study. Ambit moves implementation to a dependency; it does not eliminate it. Build time is machine time, not human integration effort."
+  }
+}

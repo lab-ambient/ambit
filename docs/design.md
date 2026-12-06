@@ -331,7 +331,7 @@ Source code uses Apache-2.0. Weights, datasets, and backend dependencies retain 
 
 A package is a versioned directory; compression is a transport concern. Local loading must not depend on a registry.
 
-The current format `0.2` uses a self-contained ONNX graph and JSON golden cases. The target design may add binary tensors with explicit dtype, shape, offset, byte length, byte order, and hashes. Such an addition requires format versioning and overflow/bounds checks; it is not implemented now.
+Current formats `0.2` and `0.3` use a self-contained ONNX graph and JSON golden cases; `0.3` also requires declared input semantics. The target design may add binary tensors with explicit dtype, shape, offset, byte length, byte order, and hashes. Such an addition requires format versioning and overflow/bounds checks; it is not implemented now.
 
 Target manifest categories:
 
