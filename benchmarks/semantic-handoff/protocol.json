@@ -1,0 +1,28 @@
+{
+  "question": "Can identical-shape semantic mismatches be rejected before model execution?",
+  "models": "Three frozen DSADS concat/gated/latent seed7 packages, packaged normal/missing/empty reference inputs",
+  "arms": [
+    "Ambit format0.2",
+    "Ambit semantic format0.3",
+    "direct ORT with equivalent tensor and semantic checks"
+  ],
+  "faults": [
+    "wrong unit",
+    "wrong preprocessing ID",
+    "wrong feature schema ID",
+    "missing semantics",
+    "changed values with unchanged declared semantics (negative control)"
+  ],
+  "outcomes": [
+    "accept/refuse agreement",
+    "valid numerical output equality",
+    "native typed API conformance"
+  ],
+  "limits": [
+    "Faults injected into real-model requests; not naturally observed device failures",
+    "No speed claim across languages/transports",
+    "Declarations do not attest actual units"
+  ],
+  "version": 1,
+  "fixed_before_execution": true
+}

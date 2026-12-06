@@ -20,6 +20,12 @@ The package and checks are the integration layer; ONNX Runtime executes the grap
 [Explore the website](https://lab-ambient.github.io/ambit/) · [Quick start](#quick-start) ·
 [Documentation](docs/README.md) · [Package format](docs/model-package.md) · [FAQ](https://lab-ambient.github.io/ambit/faq.html)
 
+## Declared input semantics
+
+Format 0.3 checks units, preprocessing IDs and feature-schema IDs at both JSON and typed native boundaries. On three trained DSADS models it rejected all 36 declared faults, matching an equally checked ORT adapter. Three hidden value-scale changes with unchanged declarations still passed.
+
+[Use the feature, inspect the controls and all outcomes](docs/input-semantics.md).
+
 ## Core improvement with real data
 
 New: **checked native tensor inputs** avoid JSON parsing. Three trained DSADS models matched all 6,840 heldout outputs exactly. Typed calls measured 0.097–0.107 ms p50 versus 0.680–0.689 ms through our JSON interface; an equally checked direct ORT adapter measured 0.097–0.106 ms. No faster-than-ORT or accuracy gain is claimed.

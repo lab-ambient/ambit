@@ -16,7 +16,7 @@ def tensor_json(tensor):
     return {'dtype': dtype, 'shape': list(tensor.shape), 'data': tensor.reshape(-1).tolist()}
 
 
-def export_package(model, inputs, destination, *, name, task, cases=None, profile="end_to_end", model_card=None):
+def export_package(model, inputs, destination, *, name, task, cases=None, profile="end_to_end", model_card=None, input_semantics=None):
     """Export an eval CPU model. Inputs map ordered graph names to tensors.
 
     The model is deep-copied; caller weights, devices, modes and inputs are preserved.
@@ -71,6 +71,9 @@ def export_package(model, inputs, destination, *, name, task, cases=None, profil
         # Export may eliminate unused quality inputs; use actual graph inputs.
         active_names = [item.name for item in session.get_inputs()]
         specifications = {key: {k: v for k, v in tensor_json(inputs[key]).items() if k != 'data'} for key in active_names}
+        if input_semantics is not None:
+            from .package import validate_semantics
+            validate_semantics(input_semantics, specifications)
         for case_name, case in all_cases.items():
             with torch.no_grad():
                 expected = model(*(case[key].cpu() for key in inputs))
@@ -85,6 +88,8 @@ def export_package(model, inputs, destination, *, name, task, cases=None, profil
             np.testing.assert_allclose(actual[0], expected[0].numpy(), atol=1e-5, rtol=1e-4)
             np.testing.assert_array_equal(actual[1], expected[1].numpy())
             request = {'inputs': {key: tensor_json(case[key]) for key in active_names}}
+            if input_semantics is not None:
+                request['semantics'] = input_semantics
             (temporary / f'{case_name}.request.json').write_text(json.dumps(request, allow_nan=False) + '\n')
             (temporary / f'{case_name}.expected.json').write_text(json.dumps({'values': tensor_json(expected[0]), 'valid': tensor_json(expected[1])}, allow_nan=False) + '\n')
         card = model_card if model_card is not None else f'# {name}\n\nTask: {task}\n\nEvaluation and training provenance: not supplied by the model author.\nCPU float32; fixed input shapes; ONNX opset 18.\n'
@@ -104,6 +109,9 @@ def export_package(model, inputs, destination, *, name, task, cases=None, profil
             'task': task,
             'validation': {'cases': list(all_cases), 'atol': 1e-5, 'rtol': 1e-4},
         }
+        if input_semantics is not None:
+            manifest['package_format_version'] = '0.3'
+            manifest['input_semantics'] = input_semantics
         (temporary / 'manifest.json').write_text(json.dumps(manifest, indent=2, allow_nan=False) + '\n')
         from .package import validate_package
         validate_package(temporary)

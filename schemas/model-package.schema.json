@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:lab-ambient:ambit:model-package:0.2",
+  "$id": "urn:lab-ambient:ambit:model-package:0.3",
   "title": "Ambit model package draft",
   "type": "object",
   "required": [
@@ -23,7 +23,10 @@
   ],
   "properties": {
     "package_format_version": {
-      "const": "0.2"
+      "enum": [
+        "0.2",
+        "0.3"
+      ]
     },
     "name": {
       "type": "string",
@@ -254,7 +257,55 @@
     },
     "task": {
       "type": "object"
+    },
+    "input_semantics": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "unit",
+          "preprocessing_id",
+          "feature_schema_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[^\\u0000-\\u001f]+$"
+          },
+          "preprocessing_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[^\\u0000-\\u001f]+$"
+          },
+          "feature_schema_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[^\\u0000-\\u001f]+$"
+          }
+        }
+      }
     }
   },
-  "additionalProperties": true
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "package_format_version": {
+            "const": "0.3"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "input_semantics"
+        ]
+      }
+    }
+  ]
 }

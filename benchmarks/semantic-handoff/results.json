@@ -1,0 +1,558 @@
+{
+  "protocol_sha256": "b236ffee8b1456319ad650ad4ef7996a7f081f430aa06f04e25438939493944b",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "runs": [
+    {
+      "strategy": "concat",
+      "graph_sha256": "6c4334ac6f454481d0f0557b3dacdd6a72fd98f19e3cd3ea11959be895b5ac63",
+      "manifest_sha256": "45bece4a187bfad02843276fa3695955318d1b02e34ebeb838a22b7747d59e6c",
+      "cases": [
+        {
+          "reference_case": "normal",
+          "fault": "valid",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "allowed",
+            "checked_ort": "allowed"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": 0.0
+        },
+        {
+          "reference_case": "normal",
+          "fault": "wrong_unit",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "normal",
+          "fault": "wrong_preprocessing_id",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "normal",
+          "fault": "wrong_feature_schema_id",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "normal",
+          "fault": "missing_semantics",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "normal",
+          "fault": "changed_values_unchanged_declaration",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "allowed",
+            "checked_ort": "allowed"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": 0.0
+        },
+        {
+          "reference_case": "missing_arms",
+          "fault": "valid",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "allowed",
+            "checked_ort": "allowed"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": 0.0
+        },
+        {
+          "reference_case": "missing_arms",
+          "fault": "wrong_unit",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "missing_arms",
+          "fault": "wrong_preprocessing_id",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "missing_arms",
+          "fault": "wrong_feature_schema_id",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "missing_arms",
+          "fault": "missing_semantics",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "empty",
+          "fault": "valid",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "allowed",
+            "checked_ort": "allowed"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": 0.0
+        },
+        {
+          "reference_case": "empty",
+          "fault": "wrong_unit",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "empty",
+          "fault": "wrong_preprocessing_id",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "empty",
+          "fault": "wrong_feature_schema_id",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "empty",
+          "fault": "missing_semantics",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        }
+      ],
+      "typed_conformance": "passed"
+    },
+    {
+      "strategy": "gated",
+      "graph_sha256": "50849c78fabb21c092ba1fdc8cd3a4f106b9cc2234d888107d6bd587a2c619e3",
+      "manifest_sha256": "46ee0c8990ce52c09acadb4e0fbe296727eca7dfd7e1e1723822068f1236f3e3",
+      "cases": [
+        {
+          "reference_case": "normal",
+          "fault": "valid",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "allowed",
+            "checked_ort": "allowed"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": 0.0
+        },
+        {
+          "reference_case": "normal",
+          "fault": "wrong_unit",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "normal",
+          "fault": "wrong_preprocessing_id",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "normal",
+          "fault": "wrong_feature_schema_id",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "normal",
+          "fault": "missing_semantics",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "normal",
+          "fault": "changed_values_unchanged_declaration",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "allowed",
+            "checked_ort": "allowed"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": 0.0
+        },
+        {
+          "reference_case": "missing_arms",
+          "fault": "valid",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "allowed",
+            "checked_ort": "allowed"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": 0.0
+        },
+        {
+          "reference_case": "missing_arms",
+          "fault": "wrong_unit",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "missing_arms",
+          "fault": "wrong_preprocessing_id",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "missing_arms",
+          "fault": "wrong_feature_schema_id",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "missing_arms",
+          "fault": "missing_semantics",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "empty",
+          "fault": "valid",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "allowed",
+            "checked_ort": "allowed"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": 0.0
+        },
+        {
+          "reference_case": "empty",
+          "fault": "wrong_unit",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "empty",
+          "fault": "wrong_preprocessing_id",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "empty",
+          "fault": "wrong_feature_schema_id",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "empty",
+          "fault": "missing_semantics",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        }
+      ],
+      "typed_conformance": "passed"
+    },
+    {
+      "strategy": "latent",
+      "graph_sha256": "614da83586ae20f416ae4dcaf227bbdb5a6f74103915eb54b21836c17a01810a",
+      "manifest_sha256": "2b30c90bce242aeb6b078b52a1479a84d0b6bd79effd419de0ac09be76482cfc",
+      "cases": [
+        {
+          "reference_case": "normal",
+          "fault": "valid",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "allowed",
+            "checked_ort": "allowed"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": 0.0
+        },
+        {
+          "reference_case": "normal",
+          "fault": "wrong_unit",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "normal",
+          "fault": "wrong_preprocessing_id",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "normal",
+          "fault": "wrong_feature_schema_id",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "normal",
+          "fault": "missing_semantics",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "normal",
+          "fault": "changed_values_unchanged_declaration",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "allowed",
+            "checked_ort": "allowed"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": 0.0
+        },
+        {
+          "reference_case": "missing_arms",
+          "fault": "valid",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "allowed",
+            "checked_ort": "allowed"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": 0.0
+        },
+        {
+          "reference_case": "missing_arms",
+          "fault": "wrong_unit",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "missing_arms",
+          "fault": "wrong_preprocessing_id",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "missing_arms",
+          "fault": "wrong_feature_schema_id",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "missing_arms",
+          "fault": "missing_semantics",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "empty",
+          "fault": "valid",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "allowed",
+            "checked_ort": "allowed"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": 0.0
+        },
+        {
+          "reference_case": "empty",
+          "fault": "wrong_unit",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "empty",
+          "fault": "wrong_preprocessing_id",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "empty",
+          "fault": "wrong_feature_schema_id",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        },
+        {
+          "reference_case": "empty",
+          "fault": "missing_semantics",
+          "outcomes": {
+            "legacy": "allowed",
+            "semantic": "refused",
+            "checked_ort": "refused"
+          },
+          "matched_control_agreement": true,
+          "max_output_difference": null
+        }
+      ],
+      "typed_conformance": "passed"
+    }
+  ]
+}

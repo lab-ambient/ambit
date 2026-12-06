@@ -118,7 +118,7 @@ struct Runtime::Impl {
         auto raw = read(safe_path(root, "manifest.json"), 1024 * 1024);
         digest = sha256(raw);
         manifest = parse(raw);
-        if (manifest.at("package_format_version") != "0.2") fail("E_VERSION", "runtime requires package format 0.2");
+        if (manifest.at("package_format_version") != "0.2" && manifest.at("package_format_version") != "0.3") fail("E_VERSION", "runtime requires package format 0.2 or 0.3");
         if (manifest.at("runtime_compatibility").at("api") != "0.2" || manifest.at("runtime_compatibility").at("backend") != "onnxruntime") fail("E_VERSION", "incompatible runtime");
         if (manifest.at("opset") != 18 || manifest.at("preprocessing").at("mode") != "in_graph" || manifest.at("temporal_policy").at("mode") != "prealigned_window") fail("E_UNSUPPORTED", "only opset 18, in-graph preprocessing and prealigned windows are supported");
         if (manifest.at("profile") != "end_to_end" && manifest.at("profile") != "feature_only") fail("E_MANIFEST", "invalid profile");
@@ -133,6 +133,22 @@ struct Runtime::Impl {
                 count(spec.at("shape"));
                 auto kind = dtype(spec.at("dtype"));
                 if (std::string(side) == "outputs" && kind == ONNX_TENSOR_ELEMENT_DATA_TYPE_INT64) fail("E_DTYPE", "outputs support float32 or bool");
+            }
+        }
+        if (manifest.contains("input_semantics") && manifest.at("package_format_version") != "0.3") fail("E_VERSION", "input semantics require format 0.3");
+        if (manifest.at("package_format_version") == "0.3") {
+            if (!manifest.contains("input_semantics")) fail("E_SEMANTICS", "missing input semantics");
+            const auto& semantic = manifest.at("input_semantics");
+            if (!semantic.is_object() || semantic.size() != manifest.at("inputs").size()) fail("E_SEMANTICS", "exact input semantics required");
+            for (auto it = manifest.at("inputs").begin(); it != manifest.at("inputs").end(); ++it) {
+                if (!semantic.contains(it.key())) fail("E_SEMANTICS", "missing input semantics");
+                const auto& value = semantic.at(it.key());
+                if (!value.is_object() || value.size() != 3) fail("E_SEMANTICS", "invalid semantic fields");
+                for (const auto& key : {"unit", "preprocessing_id", "feature_schema_id"}) {
+                    if (!value.contains(key) || !value.at(key).is_string()) fail("E_SEMANTICS", "semantic text required");
+                    const auto text = value.at(key).get<std::string>();
+                    if (text.empty() || text.size() > 200 || std::any_of(text.begin(), text.end(), [](unsigned char c){ return c < 32; })) fail("E_SEMANTICS", "invalid semantic text");
+                }
             }
         }
         const auto& outputs = manifest.at("outputs");
@@ -211,6 +227,10 @@ struct Runtime::Impl {
         for (const auto& name : names) {
             if (!bound.count(name)) fail("E_INPUT", "missing graph input");
             const auto& input = *bound.at(name);
+            if (manifest.at("package_format_version") == "0.3") {
+                const auto& expected = manifest.at("input_semantics").at(name);
+                if (input.semantics.unit != expected.at("unit") || input.semantics.preprocessing_id != expected.at("preprocessing_id") || input.semantics.feature_schema_id != expected.at("feature_schema_id")) fail("E_SEMANTICS", "input semantic contract mismatch");
+            }
             const auto& spec = manifest.at("inputs").at(name);
             if (input.shape != spec.at("shape").get<std::vector<int64_t>>() || input.dtype != spec.at("dtype"))
                 fail("E_SHAPE", "input shape or dtype mismatch");
@@ -260,7 +280,9 @@ struct Runtime::Impl {
 
     json run(const json& request) {
         std::lock_guard<std::mutex> guard(mutex);
-        if (!request.is_object() || request.size() != 1 || !request.contains("inputs")) fail("E_INPUT", "request must contain only inputs");
+        const bool semantic = manifest.at("package_format_version") == "0.3";
+        if (semantic && (!request.is_object() || !request.contains("semantics") || request.at("semantics") != manifest.at("input_semantics"))) fail("E_SEMANTICS", "input semantic contract mismatch");
+        if (!request.is_object() || request.size() != (semantic ? 2u : 1u) || !request.contains("inputs")) fail("E_INPUT", "request fields do not match package profile");
         const auto& inputs = request.at("inputs");
         if (!inputs.is_object() || inputs.size() != names.size()) fail("E_INPUT", "exact graph inputs required");
         std::vector<Buffer> buffers(names.size());

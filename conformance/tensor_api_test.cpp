@@ -22,6 +22,10 @@ int main(int argc,char** argv) try {
             else{o.i=v["data"].get<std::vector<int64_t>>();data=o.i.data();bytes=o.i.size()*sizeof(int64_t);}
             views.push_back({it.key(),v["dtype"],v["shape"].get<std::vector<int64_t>>(),data,bytes});
         }
+        if(manifest["package_format_version"]=="0.3") {
+            for(auto& view:views){const auto& sem=request["semantics"][view.name];view.semantics={sem["unit"],sem["preprocessing_id"],sem["feature_schema_id"]};}
+            for(int field=0;field<3;++field){auto bad=views;if(field==0)bad[0].semantics.unit="wrong";if(field==1)bad[0].semantics.preprocessing_id="wrong";if(field==2)bad[0].semantics.feature_schema_id="wrong";fails(bad);}
+        }
         auto actual=runtime.infer_tensors(views);auto expected=json::parse(runtime.infer(request.dump()));
         if(actual.status!=expected["status"].get<std::vector<std::string>>())throw std::runtime_error("status differs");
         for(const auto& output:actual.outputs){const auto& e=expected["outputs"][output.name];

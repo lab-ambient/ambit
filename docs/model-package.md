@@ -1,8 +1,10 @@
-# Model-package contract: implemented profile 0.2
+# Model-package contract: formats 0.2 and 0.3
 
 The package is a local immutable directory, not executable Python. It includes `manifest.json`, one self-contained `pipeline.onnx`, request/expected-output JSON test cases and a model card. Every non-manifest file must be declared with a normalized relative path, byte size and SHA-256.
 
-The manifest includes package name/version, format `0.2`, profile, opset 18, graph path, tensor input/output maps, runtime API `0.2`, resource profile, `in_graph` preprocessing, `prealigned_window` temporal policy, task metadata and golden-vector tolerances. See [the schema](../schemas/model-package.schema.json). SDK and native loading reject unsupported minimum backend versions, malformed tensor specifications, invalid tolerances, duplicate/unsafe golden-case names, and undeclared golden files. Output tensors share a batch dimension; `valid` must be bool `[B]`. Tensor element limits apply to the product of dimensions, not only each dimension.
+Format 0.3 adds mandatory [declared input semantics](input-semantics.md) to every graph input and request. The example below is the legacy 0.2 request; 0.3 also requires the `semantics` map. Rebuild C++ consumers against the updated header/runtime when adopting the extended TensorView.
+
+The base manifest includes package name/version, format `0.2` or `0.3`, profile, opset 18, graph path, tensor input/output maps, runtime API `0.2`, resource profile, `in_graph` preprocessing, `prealigned_window` temporal policy, task metadata and golden-vector tolerances. See [the schema](../schemas/model-package.schema.json). SDK and native loading reject unsupported minimum backend versions, malformed tensor specifications, invalid tolerances, duplicate/unsafe golden-case names, and undeclared golden files. Output tensors share a batch dimension; `valid` must be bool `[B]`. Tensor element limits apply to the product of dimensions, not only each dimension.
 
 Input/request representation:
 

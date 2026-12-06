@@ -8,12 +8,18 @@
 namespace ambit {
 // Non-owning input view. Buffers must be contiguous, aligned, and remain alive
 // and unchanged until infer_tensors returns. Bool buffers use bytes 0 or 1.
+struct InputSemantics {
+    std::string unit;
+    std::string preprocessing_id;
+    std::string feature_schema_id;
+};
 struct TensorView {
     std::string name;
     std::string dtype;
     std::vector<int64_t> shape;
     const void* data = nullptr;
     size_t byte_size = 0;
+    InputSemantics semantics = {};
 };
 struct TensorOutput {
     std::string name;

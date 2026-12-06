@@ -60,7 +60,7 @@ def _validate(root):
     for field in ('name', 'package_version', 'graph'):
         if not isinstance(manifest.get(field), str) or not manifest[field]:
             raise PackageError(f'E_MANIFEST: invalid {field}')
-    if manifest.get('package_format_version') not in ('0.1', '0.2'):
+    if manifest.get('package_format_version') not in ('0.1', '0.2', '0.3'):
         raise PackageError('E_VERSION: unsupported package format')
     if manifest.get('profile') not in ('end_to_end', 'feature_only'):
         raise PackageError('E_MANIFEST: invalid profile')
@@ -72,8 +72,12 @@ def _validate(root):
     artifacts = manifest.get('artifacts')
     if not isinstance(artifacts, list) or not artifacts:
         raise PackageError('E_MANIFEST: artifacts must be a nonempty list')
-    if manifest['package_format_version'] == '0.2':
+    if manifest['package_format_version'] in ('0.2', '0.3'):
         _profile(manifest)
+    if 'input_semantics' in manifest and manifest['package_format_version'] != '0.3':
+        raise PackageError('E_VERSION: input semantics require format 0.3')
+    if manifest['package_format_version'] == '0.3':
+        validate_semantics(manifest.get('input_semantics'), manifest['inputs'])
     declared = set()
     total = 0
     for artifact in artifacts:
@@ -98,7 +102,7 @@ def _validate(root):
                 actual.update(chunk)
         if actual.hexdigest() != digest:
             raise PackageError(f'E_INTEGRITY: hash mismatch {name}')
-    if manifest['package_format_version'] == '0.2':
+    if manifest['package_format_version'] in ('0.2', '0.3'):
         for case in manifest['validation']['cases']:
             if any(case + suffix not in declared for suffix in ('.request.json', '.expected.json')):
                 raise PackageError('E_VALIDATION: golden files must be declared')
@@ -151,3 +155,15 @@ def _profile(manifest):
     for field in ('atol', 'rtol'):
         value = validation.get(field)
         require(type(value) in (float, int) and math.isfinite(value) and 0 <= value <= 1e-3, 'invalid tolerance')
+
+
+def validate_semantics(semantics, inputs):
+    """Exact declared units and representation identities; no inferred conversion."""
+    if not isinstance(semantics, dict) or set(semantics) != set(inputs):
+        raise PackageError('E_SEMANTICS: every input needs a semantic contract')
+    for value in semantics.values():
+        if not isinstance(value, dict) or set(value) != {'unit', 'preprocessing_id', 'feature_schema_id'}:
+            raise PackageError('E_SEMANTICS: unit, preprocessing_id and feature_schema_id required')
+        if any(not isinstance(v, str) or not 1 <= len(v.encode('utf-8')) <= 200 or any(ord(c) < 32 for c in v) for v in value.values()):
+            raise PackageError('E_SEMANTICS: bounded non-control text required')
+    return semantics
