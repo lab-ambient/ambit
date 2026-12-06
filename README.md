@@ -1,20 +1,34 @@
 <a href="https://lab-ambient.github.io/ambit/">
-  <img src="docs/assets/ambit-readme.svg" alt="Ambit — many signals, one native path. Multimodal development and native inference by Lab Ambient." width="100%">
+  <img src="docs/assets/ambit-readme.svg" alt="Ambit — ONNX model packages and native validation by Lab Ambient." width="100%">
 </a>
 
 # Ambit
 
-**Many signals. One native runtime. Your application.**
+**Ship the model. Check the handoff.**
 
 [![CI](https://github.com/lab-ambient/ambit/actions/workflows/ci.yml/badge.svg)](https://github.com/lab-ambient/ambit/actions/workflows/ci.yml)
 [Apache-2.0](LICENSE) · [Experimental alpha](docs/roadmap.md)
 
-Ambit brings **multimodal model development, validated ONNX packages and native inference**
-into one workflow. Train fusion models in Python. Export their graph and contract together.
-Run them through C++, the CLI or a local HTTP API — **without Python on the inference path**.
+Ambit helps developers **carry a sensor-fusion model from Python into a native application
+with its contract intact**. Export a self-contained ONNX graph with tensor schemas, artifact
+hashes and reference cases. Validate the handoff and run inference through C++, the CLI or
+a local HTTP API using ONNX Runtime CPU, without Python on the inference path.
+
+The Python SDK also provides trainable fusion components and explicit validity masks.
+The package and checks are the integration layer; ONNX Runtime executes the graph.
 
 [Explore the website](https://lab-ambient.github.io/ambit/) · [Quick start](#quick-start) ·
 [Documentation](docs/README.md) · [Package format](docs/model-package.md) · [FAQ](https://lab-ambient.github.io/ambit/faq.html)
+
+## Who this is for
+
+Developers moving fixed-shape sensor-fusion models from Python into a native application, with input windows already aligned by the caller.
+
+Use it when a shared package contract and reference checks would help your model and application teams work together. Direct ONNX Runtime is a simpler choice if your application already owns these checks and interfaces.
+
+**Current scope:** Experimental alpha, built from source. Current execution is ORT CPU with fixed shapes. Capture, automatic clock alignment, mobile accelerators and production HTTP serving are outside the current implementation. Native execution still requires native dependencies.
+
+[Positioning and reusable public copy](docs/positioning.md)
 
 ## Quick start
 

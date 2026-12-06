@@ -1,6 +1,6 @@
 # Ambit by Lab Ambient
 
-> Open-source multimodal model development and native inference. Experimental alpha, Apache-2.0.
+> ONNX model packages and native validation for sensor-fusion workflows. Experimental alpha, Apache-2.0.
 
 Ambit combines a Python/PyTorch fusion SDK, versioned ONNX model packages and a C++ Runtime using ONNX Runtime CPU. It is not a foundation model or a replacement inference engine. Task classes belong to each model package.
 

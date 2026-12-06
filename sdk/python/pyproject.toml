@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "lab-ambient-ambit-sdk"
 version = "0.1.0a1"
-description = "Train and export multimodal models for the Ambit native runtime"
+description = "ONNX model packages and native validation for sensor-fusion workflows."
 readme = "README.md"
 requires-python = ">=3.12,<3.15"
 license = "Apache-2.0"

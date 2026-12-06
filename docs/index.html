@@ -4,22 +4,22 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>
-      Ambit — Multimodal AI SDK &amp; Native C++ Inference | Lab Ambient
+      Ambit — ONNX packages and native validation | Lab Ambient
     </title>
     <meta
       name="description"
-      content="Train multimodal fusion models in Python, export validated ONNX packages, and run them in C++. Open-source Apache-2.0 toolkit by Lab Ambient; experimental alpha."
+      content="Package ONNX models with tensor contracts, artifact hashes and reference cases, then validate and run them through C++ using ONNX Runtime. Experimental alpha; fixed shapes and ORT CPU."
     />
     <link rel="canonical" href="https://lab-ambient.github.io/ambit/" />
     <meta name="robots" content="index,follow" />
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
-      content="Ambit — Multimodal AI SDK &amp; Native C++ Inference | Lab Ambient"
+      content="Ambit — ONNX packages and native validation | Lab Ambient"
     />
     <meta
       property="og:description"
-      content="Train multimodal fusion models in Python, export validated ONNX packages, and run them in C++. Open-source Apache-2.0 toolkit by Lab Ambient; experimental alpha."
+      content="Package ONNX models with tensor contracts, artifact hashes and reference cases, then validate and run them through C++ using ONNX Runtime. Experimental alpha; fixed shapes and ORT CPU."
     />
     <meta property="og:url" content="https://lab-ambient.github.io/ambit/" />
     <meta
@@ -46,7 +46,7 @@
         "@context": "https://schema.org",
         "@type": "SoftwareSourceCode",
         "name": "Ambit",
-        "description": "Train multimodal fusion models in Python, export validated ONNX packages, and run them in C++. Open-source Apache-2.0 toolkit by Lab Ambient; experimental alpha.",
+        "description": "Package ONNX models with tensor contracts, artifact hashes and reference cases, then validate and run them through C++ using ONNX Runtime. Experimental alpha; fixed shapes and ORT CPU.",
         "url": "https://lab-ambient.github.io/ambit/",
         "codeRepository": "https://github.com/lab-ambient/ambit",
         "programmingLanguage": ["Python", "C++"],
@@ -101,11 +101,11 @@
     <main id="main" class="home-main">
       <section class="hero">
         <div class="hero-heading">
-          <h1>Many signals.<br /><span>One native runtime.</span></h1>
+          <h1>Ship the model.<br /><span>Check the handoff.</span></h1>
           <div class="hero-intro">
             <p>
-              Develop multimodal models in Python. Carry their contract into
-              C++. Keep your application in control.
+              Carry your ONNX model, input contract and reference cases from
+              Python into C++. Validate the package, then run it using ONNX Runtime.
             </p>
             <div class="actions">
               <a class="primary" href="guide.html"
@@ -120,7 +120,7 @@
                 >Explore the source</a
               >
             </div>
-            <p class="hero-status">Open source · Experimental alpha</p>
+            <p class="hero-status">Experimental alpha · Fixed shapes · Prealigned inputs · ORT CPU</p>
           </div>
         </div>
         <figure class="flow-figure" data-motion="running">
@@ -958,7 +958,7 @@ curl --fail http://127.0.0.1:8080/v1/infer \
       <!-- BENCHMARK END -->
       <section class="evidence-section">
         <div>
-          <h2>Check the handoff.<br />Then trust the result.</h2>
+          <h2>Check the handoff.<br />Inspect the result.</h2>
           <p class="muted">
             Engineering evidence comes before a deployment claim.
           </p>
@@ -1003,6 +1003,13 @@ curl --fail http://127.0.0.1:8080/v1/infer \
         </div>
       </section>
       <section class="ecosystem">
+        <div><h2>When the package helps.</h2>
+          <p>Use Ambit when Python model authors and native application developers need the same tensor schemas, missing-input rules and reference cases. A changed artifact or an incompatible request should fail explicitly.</p>
+          <p>If your application already implements these checks around ONNX Runtime, direct integration may be simpler. Ambit adds a package contract, not faster inference kernels.</p>
+        </div><a class="text-link" href="compare.html">Compare the integration choices ↗</a>
+      </section>
+
+      <section class="ecosystem">
         <div>
           <h2>Built to work together.</h2>
           <p>
@@ -1025,7 +1032,7 @@ curl --fail http://127.0.0.1:8080/v1/infer \
         ></a>
       </section>
       <section class="closing">
-        <h2>From the first signal<br />to your application.</h2>
+        <h2>Try a package<br />in your application.</h2>
         <div class="actions">
           <a href="guide.html" class="primary"
             >Run the quick start
@@ -1036,7 +1043,7 @@ curl --fail http://127.0.0.1:8080/v1/infer \
                 stroke-width="1.5"
               /></svg></a
           ><a class="text-link" href="https://github.com/lab-ambient/ambit"
-            >Star on GitHub
+            >Explore the source
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path
                 d="M5 12h14M13 6l6 6-6 6"
@@ -1050,7 +1057,7 @@ curl --fail http://127.0.0.1:8080/v1/infer \
     <footer class="site-footer">
       <a class="footer-brand" href="./">Ambit</a>
       <div>
-        <p>Multimodal models. Native execution.</p>
+        <p>Model packages. Native validation.</p>
         <p>
           Open source by
           <a href="https://github.com/lab-ambient">Lab Ambient</a>.

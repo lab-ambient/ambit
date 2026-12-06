@@ -62,7 +62,7 @@
             "name": "What is Ambit?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Ambit is an open-source multimodal model development toolkit and native inference runtime from Lab Ambient. It combines a Python/PyTorch fusion SDK, versioned ONNX model packages, and a C++ Runtime."
+              "text": "Ambit packages ONNX models with tensor contracts, hashes and reference cases for the handoff from Python to C++. It includes a fusion SDK and a native Runtime using ONNX Runtime CPU. Use it when shared package checks help your integration; direct ORT may be simpler when your application already owns those checks."
             }
           },
           {
@@ -171,10 +171,11 @@
       <section>
         <h2>What is Ambit?</h2>
         <p>
-          Ambit is an open-source multimodal model development toolkit and
-          native inference runtime from Lab Ambient. It combines a
-          Python/PyTorch fusion SDK, versioned ONNX model packages, and a C++
-          Runtime.
+          Ambit packages ONNX models with tensor contracts, hashes and reference
+          cases for the handoff from Python to C++. It includes a fusion SDK
+          and a native Runtime using ONNX Runtime CPU. Use it when shared
+          package checks help your integration; direct ORT may be simpler when
+          your application already owns those checks.
         </p>
       </section>
       <section>
@@ -243,7 +244,7 @@
     <footer class="site-footer">
       <a class="footer-brand" href="./">Ambit</a>
       <div>
-        <p>Multimodal models. Native execution.</p>
+        <p>Model packages. Native validation.</p>
         <p>
           Open source by
           <a href="https://github.com/lab-ambient">Lab Ambient</a>.

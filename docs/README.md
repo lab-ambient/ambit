@@ -33,3 +33,5 @@ The project validates its execution path with synthetic classification/regressio
 [Full results](https://lab-ambient.github.io/ambit/benchmarks.html) cover every arm and seed,
 including the equivalent hand-written dropout control, native JSON overhead and recovery/RSS
 observations. [Run the studies](../benchmarks/README.md) without a GPU or private data.
+
+- [Positioning, audience and reusable public copy](positioning.md)

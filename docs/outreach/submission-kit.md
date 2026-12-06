@@ -17,15 +17,17 @@ Use this factual description for directories that allow project submissions. Ada
 
 ## Short description
 
-Multimodal model development in Python, validated ONNX packages, and native C++ inference.
+Package ONNX models with tensor contracts, artifact hashes and reference cases, then validate and run them through C++ using ONNX Runtime.
 
 ## Directory description
 
-Ambit is an open-source multimodal model development toolkit and native inference runtime from Lab Ambient. It provides trainable fusion components, explicit validity masks, a versioned ONNX package format, and a C++ Runtime with CLI and local API interfaces. Exported packages include artifact hashes and reference cases for Python-to-native numerical checks.
+Carry the graph, tensor schema, validity rules and reference outputs through the Python-to-native handoff. Explicit missing-input behavior and package checks make integration assumptions inspectable.
 
-The current experimental alpha supports fixed shapes, prealigned windows and CPU execution. Synthetic classification and regression examples demonstrate the workflow; real-data benchmarks, automatic temporal alignment and production serving remain future work. Source code is Apache-2.0.
+Experimental alpha, built from source. Current execution is ORT CPU with fixed shapes. Capture, automatic clock alignment, mobile accelerators and production HTTP serving are outside the current implementation. Native execution still requires native dependencies.
 
-## Verified evidence
+A published DSADS paired-sensor study includes a matching manual-dropout control. Native measurements report package overhead and recovery checks. See [maintained positioning](../positioning.md) and [all results](../../benchmarks/README.md).
+
+## Historical CI evidence
 
 At commit c2976a6, Linux and macOS CI passed source builds, 64 Python/conformance tests, 4 CTest cases, native installation checks and installed-wheel training/export outside the checkout.
 
