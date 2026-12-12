@@ -45,3 +45,19 @@ sdk/python/.venv/bin/python benchmarks/tensor-native/run.py
 ```
 
 Use a fresh `artifacts/tensor-native-v1` directory. The JSONL input file consumes about 242 MiB; the study is a reproducibility harness, not a recommended application transport.
+
+## Stream requests from another process
+
+Run one CPU session for a sequence of compact JSON requests over stdin. Each successful request emits one JSON line immediately. This path uses the same validation and JSON parsing as single-file inference.
+
+```sh
+python3 -c 'import json,sys
+for path in sys.argv[1:]:
+    with open(path) as f:
+        print(json.dumps(json.load(f)))' artifacts/classification/*.request.json |
+    ./build/ambit stream artifacts/classification
+```
+
+Use one request per line (maximum 16 MiB). Empty lines, embedded NULs and invalid requests stop the process with a nonzero exit and a one-based line number on stderr. Previously emitted results remain valid. A parent application should read each result before sending the next request or drain stdout concurrently.
+
+After building the CLI and preparing the [DSADS tensor study](../benchmarks/tensor-native/run.py), run `python benchmarks/tensor-native/stream_parity.py` from the repository root. [Observed results](../benchmarks/tensor-native/stream-results.json) cover 2,280 held-out windows per model across concat, gated and latent seed 7. All 6,840 responses matched direct Python ONNX Runtime CPU values and validity masks exactly after dtype conversion. This checks output parity only. It does not measure integration time or throughput.

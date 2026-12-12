@@ -28,6 +28,8 @@ Format 0.3 checks units, preprocessing IDs and feature-schema IDs at both JSON a
 
 ## Core improvement with real data
 
+For applications that can pipe JSON lines, `ambit stream PACKAGE` keeps one CPU session open. It emits one result per request and stops on the first invalid line. [Pipe integration and DSADS parity](docs/native-tensors.md#stream-requests-from-another-process).
+
 New: **checked native tensor inputs** avoid JSON parsing. Three trained DSADS models matched all 6,840 heldout outputs exactly. Typed calls measured 0.097–0.107 ms p50 versus 0.680–0.689 ms through our JSON interface; an equally checked direct ORT adapter measured 0.097–0.106 ms. No faster-than-ORT or accuracy gain is claimed.
 
 [Implementation, fair controls, full results and reproduction](docs/native-tensors.md).

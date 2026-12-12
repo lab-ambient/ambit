@@ -179,3 +179,19 @@ def test_strict_request_structure(tmp_path, mutation):
     result = command('run', ARTIFACTS / 'classification', '--input', path)
     assert result.returncode == 2
     assert json.loads(result.stderr)['error'].startswith('E_')
+
+
+def test_stream_matches_single_calls_and_stops_on_invalid_line():
+    package = ARTIFACTS / 'classification'
+    path = package / 'normal.request.json'
+    line = json.dumps(json.loads(path.read_text()))
+    expected = json.loads(command('run', package, '--input', path).stdout)
+    def stream(data):
+        return subprocess.run([str(BINARY), 'stream', str(package)], text=True, input=data,
+                              capture_output=True, timeout=30)
+    pair = stream(line + '\n' + line)
+    assert pair.returncode == 0 and list(map(json.loads, pair.stdout.splitlines())) == [expected]*2
+    for invalid in ('', '{}', line + '\0', ' ' * (16 * 1024 * 1024 + 1)):
+        failed = stream(line + '\n' + invalid + '\n' + line)
+        assert failed.returncode and 'line 2' in failed.stderr
+        assert json.loads(failed.stdout) == expected

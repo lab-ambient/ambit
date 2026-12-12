@@ -1,0 +1,23 @@
+{
+  "python_ort": "1.32.0",
+  "results": [
+    {
+      "model": "ambit_concat_dropout-seed-7",
+      "requests": 2280,
+      "different": 0,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "ambit_gated_dropout-seed-7",
+      "requests": 2280,
+      "different": 0,
+      "max_abs_error": 0.0
+    },
+    {
+      "model": "ambit_latent_dropout-seed-7",
+      "requests": 2280,
+      "different": 0,
+      "max_abs_error": 0.0
+    }
+  ]
+}
