@@ -16,11 +16,18 @@ int main(int argc,char** argv) try {
         std::ifstream stream(std::string(argv[1])+"/"+c.get<std::string>()+".request.json");json request;stream>>request;
         std::vector<Owned> owned(request["inputs"].size());std::vector<ambit::TensorView> views;size_t k=0;
         for(auto it=request["inputs"].begin();it!=request["inputs"].end();++it,++k){
-            auto& v=it.value();auto& o=owned[k];const void* data=nullptr;size_t bytes=0;
-            if(v["dtype"]=="float32"){o.f=v["data"].get<std::vector<float>>();data=o.f.data();bytes=o.f.size()*sizeof(float);}
-            else if(v["dtype"]=="bool"){for(const auto& x:v["data"])o.b.push_back(x.get<bool>());data=o.b.data();bytes=o.b.size();}
-            else{o.i=v["data"].get<std::vector<int64_t>>();data=o.i.data();bytes=o.i.size()*sizeof(int64_t);}
-            views.push_back({it.key(),v["dtype"],v["shape"].get<std::vector<int64_t>>(),data,bytes});
+            auto& v=it.value();auto& o=owned[k];
+            auto shape = v["shape"].get<std::vector<int64_t>>();
+            if (v["dtype"] == "float32") {
+                o.f = v["data"].get<std::vector<float>>();
+                views.push_back(ambit::tensor_view(it.key(), shape, o.f));
+            } else if (v["dtype"] == "bool") {
+                for (const auto& x : v["data"]) o.b.push_back(x.get<bool>());
+                views.push_back(ambit::tensor_view(it.key(), shape, o.b));
+            } else if (v["dtype"] == "int64") {
+                o.i = v["data"].get<std::vector<int64_t>>();
+                views.push_back(ambit::tensor_view(it.key(), shape, o.i));
+            } else throw std::runtime_error("unexpected test dtype");
         }
         if(manifest["package_format_version"]=="0.3") {
             for(auto& view:views){const auto& sem=request["semantics"][view.name];view.semantics={sem["unit"],sem["preprocessing_id"],sem["feature_schema_id"]};}

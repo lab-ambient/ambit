@@ -9,10 +9,12 @@ ambit::Runtime runtime("model-package");
 // Supply every input declared in runtime.metadata(), including validity masks.
 std::vector<float> signal(128); // Replace with actual aligned measurements.
 std::vector<ambit::TensorView> inputs{
-    {"signal", "float32", {1, 128}, signal.data(), signal.size()*sizeof(float)}
+    ambit::tensor_view("signal", {1, 128}, signal)
 };
 auto result = runtime.infer_tensors(inputs);
 ```
+
+The helper borrows a named vector and derives the byte count and dtype. Use float for float32, uint8_t for boolean masks (0 or 1), and int64_t for int64. Temporary vectors are rejected at compile time. Do not resize the vector while using its view. Pass required InputSemantics as the fourth argument.
 
 The example shape/name are illustrative; use your package's exact schema. Caller-owned inputs must remain alive and unchanged until return. A C++ pointer's actual allocation size cannot be verified by the library: correct lifetime and truthful buffer length are caller obligations. Outputs have named `floats` or `booleans` storage and shape metadata. There is no promise of zero-copy output or a stable binary ABI for these experimental C++ structs.
 

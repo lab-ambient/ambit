@@ -1,5 +1,7 @@
 #pragma once
 #include <memory>
+#include <type_traits>
+#include <utility>
 #include <string>
 #include <vector>
 #include <cstdint>
@@ -21,6 +23,22 @@ struct TensorView {
     size_t byte_size = 0;
     InputSemantics semantics = {};
 };
+// Borrow a named vector. Byte vectors represent boolean masks, checked at inference.
+// Keep the vector alive and do not resize it while the view is in use.
+template<class T>
+TensorView tensor_view(std::string name, std::vector<int64_t> shape,
+                       const std::vector<T>& values, InputSemantics semantics = {}) {
+    static_assert(std::is_same_v<T, float> || std::is_same_v<T, uint8_t> ||
+                  std::is_same_v<T, int64_t>, "Expected float, uint8_t mask or int64_t");
+    const char* dtype = std::is_same_v<T, float> ? "float32" :
+                        std::is_same_v<T, uint8_t> ? "bool" : "int64";
+    return {std::move(name), dtype, std::move(shape), values.data(),
+            values.size() * sizeof(T), std::move(semantics)};
+}
+template<class T>
+TensorView tensor_view(std::string, std::vector<int64_t>,
+                       const std::vector<T>&&, InputSemantics = {}) = delete;
+
 struct TensorOutput {
     std::string name;
     std::string dtype;
